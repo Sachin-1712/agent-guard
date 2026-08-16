@@ -1,0 +1,88 @@
+# AgentGuard — product context
+
+Reference material for anyone (human or agent) working in this repo.
+
+## The problem
+
+AI agents discover and call tools at runtime — via MCP or plain REST — with no
+compile-time contract check. When a tool's schema drifts, the agent does not
+throw an error. It adapts and returns wrong output. The failure is silent, and
+the engineer finds out from a customer, not a pager.
+
+Existing tooling misses this:
+
+- **CI tools** (oasdiff, openapi-changes) only catch changes when *you* deploy,
+  not when the *other side* changes.
+- **Uptime monitors** return 200 OK while the payload silently drifts.
+- **MCP tool catalogs** ship breaking changes with no semver and no changelog.
+
+## Supporting evidence
+
+- 10,000+ active public MCP servers; 97M+ monthly SDK downloads (Anthropic,
+  Dec 2025).
+- ~41% of APIs experience schema drift within 30 days, ~63% within 90; field
+  additions are ~86% of drift events (KushoAI, Mar 2026 — vendor-published,
+  treat as directional).
+- 17.2% of "live" remote MCP servers in public registries are actually dead
+  (MCP Queen, Jul 2026).
+
+## Who pays
+
+Humans, not agents. Agent-native payment rails (x402, Stripe MPP) exist but
+real commercial volume is negligible as of 2026. Monetise the human engineer
+on the hook for the outage; be agent-ready as a distribution wedge.
+
+## Product shape (target, not current scope)
+
+Register a dependency (REST endpoint or MCP server URL) → learn a baseline
+schema fingerprint from multiple samples → poll on a schedule → classify any
+change as breaking / warning / info → alert via Slack or webhook with the exact
+dot-notation field path that changed.
+
+### Eventual API surface
+
+- `POST /v1/monitors` — create a monitor
+- `GET  /v1/monitors/:id` — status + current baseline
+- `GET  /v1/monitors/:id/drift` — drift event history
+- `POST /v1/monitors/:id/baseline` — re-learn baseline
+- `POST /v1/check/:id` — force an immediate check
+
+### Drift event shape
+
+```json
+{
+  "event": "drift",
+  "monitor_id": "mon_123",
+  "severity": "breaking",
+  "changes": [
+    {
+      "path": "tools.refund.inputSchema.amount.type",
+      "from": "number",
+      "to": "integer",
+      "note": "type changed"
+    }
+  ],
+  "detected_at": "2026-08-15T09:22:00Z"
+}
+```
+
+## Pricing (fake-door test)
+
+- Free — 5 monitors, daily checks, 7-day history
+- Pro $29/mo — 25 monitors, 15-min checks, 90-day history, Slack
+- Team $99/mo — 100 monitors, 5-min checks, PagerDuty, 1-yr history
+
+## Known risks
+
+- Competitors exist (FlareCanary, DriftGuard, Diffmon, API Drift Alert). The
+  moat is not the diff engine; it is accumulated historical drift data plus
+  workflow lock-in.
+- Willingness to pay is unproven. Phase 1 exists to test exactly this.
+- Kill criteria: if no team connects a real production dependency and nobody
+  pays within ~6–8 weeks of a focused launch, stop.
+
+## Security notes for later phases
+
+- User-supplied URLs must be SSRF-protected (deny internal ranges and cloud
+  metadata endpoints).
+- Stored upstream credentials encrypted at rest; never logged.
