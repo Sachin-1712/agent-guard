@@ -81,8 +81,42 @@ dot-notation field path that changed.
 - Kill criteria: if no team connects a real production dependency and nobody
   pays within ~6–8 weeks of a focused launch, stop.
 
-## Security notes for later phases
+## Security notes
 
-- User-supplied URLs must be SSRF-protected (deny internal ranges and cloud
-  metadata endpoints).
-- Stored upstream credentials encrypted at rest; never logged.
+- **Implemented (Phase 2):** every fetch of a user-supplied URL goes through
+  `safeFetch` in `lib/ssrf.ts`. It rejects non-HTTP(S) protocols and embedded
+  credentials, resolves the hostname and refuses any private, loopback,
+  link-local (including `169.254.169.254` and `metadata.google.internal`),
+  CGNAT, multicast or reserved address across IPv4, IPv6 and IPv4-mapped
+  forms, and re-validates every redirect hop. Requests are capped at 10s and
+  2MB.
+- **Known residual risk:** a DNS rebind between the address check and the
+  socket connect (TOCTOU) is not closed. Closing it requires pinning the
+  connection to the already-validated IP via a custom undici agent. Worth
+  doing before any untrusted public signup.
+- **Still outstanding:** stored upstream credentials encrypted at rest and
+  never logged (no credential storage exists yet — monitors are unauthenticated
+  GETs only).
+- The public `/health-check` route runs a probe for anonymous callers and has
+  no rate limiting yet. Add one before promoting it publicly.
+
+## Phase 2 implementation notes
+
+What the prototype actually does, as distinct from the target product above:
+
+- Schema inference flattens a JSON document to a sorted map of dot-notation
+  path to type (`refund.tags[]` -> `string`). The fingerprint is a sha256 over
+  those pairs — **structure only**, so value churn never looks like drift.
+- Severity: field added -> `info`; field removed or a concrete type change ->
+  `breaking`; a change where either side is `null` or an unpopulated array ->
+  `warning`, since one sample cannot distinguish a nullable field from a
+  changed one.
+- One `drift_event` row per check that found changes, holding the full
+  `changes[]` array with the worst severity promoted to the event.
+- Baselines are learned from a **single** sample on the first successful check.
+  Multi-sample baselines are the obvious next accuracy win.
+- MCP monitoring normalizes `tools/list` output into the same path map, so tool
+  schemas diff through the identical engine. Experimental: it assumes
+  Streamable HTTP with no auth.
+- A per-user demo endpoint (`/api/demo/<id>`) serves one of two payloads and
+  can be toggled from the dashboard, so drift can be produced on demand.

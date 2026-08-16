@@ -20,32 +20,59 @@ See `docs/product-context.md` for the full product context.
 - Stripe or Lemon Squeezy for billing (NOT in current phase)
 - Tailwind for styling
 
-## Current phase: PHASE 1 — VALIDATION ONLY
+## Current phase: PHASE 2 — WORKING PROTOTYPE
 
-The only goal right now is a landing page with a fake-door pricing test.
-We are measuring whether anyone wants this before building the product.
+Phase 1 (landing page + fake-door waitlist) shipped and stays live. Phase 2
+turns the fake door into a working demo: authenticated users register REST
+dependencies, AgentGuard learns a baseline schema and diffs later checks
+against it. Checks are run manually — there is no scheduler yet.
 
-### In scope for Phase 1
+### In scope for Phase 2
 
-- Marketing landing page (single route)
-- Email waitlist capture writing to Supabase
-- Pricing section where the paid tier opens a waitlist modal (fake door)
-- Basic analytics event on pricing-button click
+- Everything from Phase 1, unchanged (landing page, waitlist, fake-door pricing)
+- Supabase Auth (email + password) and a logged-in dashboard
+- Monitors with name, type (`rest` / `mcp`), URL and check interval
+- Full REST JSON monitoring: fetch, normalize, fingerprint, baseline, diff
+- MCP monitoring via the official SDK — **experimental**
+- Manual "Run check", drift events classified info / warning / breaking
+- Monitor status, latest schema hash, check history and drift timeline
+- Public `/health-check` page (no auth) for a one-shot probe
+- A per-user demo endpoint whose schema can be toggled to produce drift
+- SSRF protection on every fetch of a user-supplied URL
 
 ### Explicitly OUT of scope — do not build these yet
 
-- Any monitoring poller or cron job
-- Schema diff engine
-- Dashboard, monitors list, or drift timeline
+- Scheduled checks: cron jobs, Vercel Cron, background workers
+  (`check_interval_seconds` is stored and displayed, but nothing acts on it)
 - API routes for the product API (`/v1/monitors` etc.)
-- API key generation or auth beyond the waitlist form
+- API key generation
 - Stripe / billing / usage metering
-- Slack or PagerDuty integrations
+- Teams, org accounts, or seat management
+- Slack, PagerDuty, email or webhook alert delivery
 - SDKs, CLI, or GitHub Action
 - Admin dashboard
+- Multi-sample baselines and value-level (as opposed to structural) diffing
 
 If a task seems to require something on this list, stop and ask instead of
 building it.
+
+## Architecture notes
+
+- **Two Supabase clients, deliberately.** `lib/supabase.ts` uses the
+  service-role key and is limited to the waitlist insert and the public demo
+  endpoint lookup. Everything user-facing goes through `lib/supabase/server.ts`
+  (or `client.ts`), which carries the user's session so RLS is the isolation
+  boundary. Never widen the service-role client's usage to dashboard queries.
+- **Next.js 16 renamed middleware to `proxy.ts`** (nodejs runtime, no edge).
+  It only refreshes the Supabase session; the auth gate is
+  `supabase.auth.getUser()` in `app/dashboard/layout.tsx`. Do not treat proxy
+  as an authorization boundary.
+- **Fingerprints hash structure, never values** (`lib/schema.ts`). This is what
+  stops ordinary data churn from registering as drift. Do not add values to
+  the hash.
+- **Every fetch of a user-supplied URL goes through `safeFetch`**
+  (`lib/ssrf.ts`) — including MCP, which gets it injected into the SDK
+  transport. Never call bare `fetch` on a user-supplied URL.
 
 ## Conventions
 
