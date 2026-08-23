@@ -19,6 +19,7 @@ export const DEMO_PAYLOADS: Record<DemoVariant, JsonValue> = {
   v1: {
     refund: {
       id: "rf_10021",
+      // integer cents, the usual payments convention: 4250 == $42.50
       amount: 4250,
       currency: "usd",
       legacy_id: "LEG-4471",
@@ -36,8 +37,10 @@ export const DEMO_PAYLOADS: Record<DemoVariant, JsonValue> = {
   v2: {
     refund: {
       id: "rf_77400",
-      // number -> string: the classic silent coercion an agent will not notice
-      amount: "6100",
+      // number -> string, AND the units move from cents to dollars. An agent
+      // still applying the v1 rule ("divide by 100") now reports $0.61 for a
+      // $61.00 refund: a silent 100x error, stated confidently.
+      amount: "61.00",
       currency: "eur",
       status: "pending",
       tags: ["priority", "manual-review"],
