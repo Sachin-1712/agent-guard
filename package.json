@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "demo": "node --experimental-strip-types demo/agent-drift-demo.ts"
+    "demo": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types demo/agent-drift-demo.mts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0",

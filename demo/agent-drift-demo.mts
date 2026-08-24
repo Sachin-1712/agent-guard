@@ -15,7 +15,7 @@
  * Then AgentGuard diffs the two schemas and names the exact field.
  *
  * Run:
- *   GEMINI_API_KEY=... node --experimental-strip-types demo/agent-drift-demo.ts
+ *   GEMINI_API_KEY=... npm run demo
  *
  * No dependencies — talks to the Gemini REST API with plain fetch.
  */
@@ -25,7 +25,7 @@ import { diffSchemas, worstSeverity, countBySeverity } from "../lib/diff.ts";
 import { DEMO_PAYLOADS, type DemoVariant } from "../lib/demo.ts";
 
 const API_KEY = process.env.GEMINI_API_KEY;
-const MODEL = process.env.GEMINI_MODEL ?? "gemini-2.5-flash";
+const MODEL = process.env.GEMINI_MODEL ?? "gemini-3.6-flash";
 const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 
 // The agent was built against v1 and correctly told how v1 encodes money.
@@ -73,7 +73,7 @@ async function callModel(contents: Content[]): Promise<Content> {
     throw new Error(
       `Gemini returned HTTP ${response.status}.\n${body}\n\n` +
         `If the model name is the problem, set GEMINI_MODEL to one you have ` +
-        `access to (e.g. gemini-2.0-flash) and re-run.`
+        `access to (e.g. gemini-3.6-flash) and re-run.`
     );
   }
 
@@ -126,7 +126,7 @@ async function main(): Promise<void> {
         "Get a free key at https://aistudio.google.com (no card required), then:\n" +
         "  echo 'GEMINI_API_KEY=your-key-here' >> .env.local\n" +
         "  export $(grep GEMINI .env.local | xargs)\n" +
-        "  node --experimental-strip-types demo/agent-drift-demo.ts"
+        "  node --experimental-strip-types demo/agent-drift-demo.mts"
     );
     process.exit(1);
   }
