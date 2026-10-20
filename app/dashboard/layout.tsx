@@ -30,6 +30,7 @@ export default async function DashboardLayout({
             <Link href="/health-check" className="text-sm text-zinc-400 hover:text-zinc-100">
               Health check
             </Link>
+            <Link href="/finance" className="text-sm text-sky-300 hover:text-sky-100">Finance</Link>
           </div>
           <div className="flex items-center gap-4">
             <span className="hidden text-sm text-zinc-500 sm:inline">{user.email}</span>

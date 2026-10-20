@@ -119,6 +119,7 @@ export default async function MonitorPage({ params }: { params: Promise<{ id: st
 
       <section className="mt-10">
         <h2 className="text-lg font-semibold text-zinc-100">Drift events</h2>
+        {drifts.length > 0 ? <Link href={`/finance?monitor=${encodeURIComponent(m.id)}`} className="mt-3 inline-block text-sm text-sky-300">Test Finance impact from recorded drift →</Link> : null}
         {drifts.length === 0 ? (
           <p className="mt-3 text-sm text-zinc-500">No drift detected yet.</p>
         ) : (

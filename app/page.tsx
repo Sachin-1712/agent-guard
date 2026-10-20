@@ -11,6 +11,7 @@ export default function Home() {
           agent<span className="text-emerald-400">guard</span>
         </span>
         <nav className="flex items-center gap-5">
+          <Link href="/finance" className="text-sm text-sky-300 hover:text-sky-100">Finance</Link>
           <Link href="/compatibility" className="text-sm text-emerald-400 transition-colors hover:text-emerald-200">Compatibility Lab</Link>
           <Link
             href="/health-check"
