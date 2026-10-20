@@ -2,6 +2,14 @@
 
 Reference material for anyone (human or agent) working in this repo.
 
+**Hackathon extension:** The original context below is preserved for attribution.
+As of 20 October 2026, `/compatibility` adds a bounded task-level testing
+workspace with deterministic assertions and an optional Nemotron-on-Nebius
+runner. MCP contract comparison has been corrected to retain schema literals.
+See `HACKATHON_BASELINE.md`, `HACKATHON_ADDITIONS.md` and the README for current
+behavior and limitations; the old MCP normalization paragraph below describes
+the baseline implementation, not the fixed comparator.
+
 ## The problem
 
 AI agents discover and call tools at runtime — via MCP or plain REST — with no

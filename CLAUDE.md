@@ -20,7 +20,25 @@ See `docs/product-context.md` for the full product context.
 - Stripe or Lemon Squeezy for billing (NOT in current phase)
 - Tailwind for styling
 
-## Current phase: PHASE 2 — WORKING PROTOTYPE
+## Hackathon extension (20 October 2026)
+
+The owner explicitly authorized task-level compatibility testing on
+`codex/task-compatibility`. See `docs/IMPLEMENTATION_PLAN.md` and
+`docs/HACKATHON_BASELINE.md` before changing scope. The new `/compatibility`
+workspace uses synthetic fixtures and deterministic task assertions, separate
+from the original REST structure-only fingerprints. MCP advertised schemas
+now use the literal comparator in `lib/mcp-contract.ts`, not REST inference.
+This supersedes the old experimental MCP normalization note below.
+
+Preserve the Phase 2 app, RLS and service-role boundaries. Do not deploy, push,
+migrate production databases or perform real refunds without asking. The
+owner approved MIT licensing but explicitly deferred live model calls.
+
+The rest of this file describes the original Phase 2 scope. Task-level value
+assertions are authorized by the hackathon request; changing the REST hash
+to include ordinary values, scheduling, billing and product API work are not.
+
+## Original phase: PHASE 2 — WORKING PROTOTYPE
 
 Phase 1 (landing page + fake-door waitlist) shipped and stays live. Phase 2
 turns the fake door into a working demo: authenticated users register REST

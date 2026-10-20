@@ -1,5 +1,6 @@
 import { safeFetch } from "@/lib/ssrf";
 import { inferSchema, fingerprint, parseJson, type JsonValue, type SchemaMap } from "@/lib/schema";
+import { snapshotMcpTools, fingerprintMcpSnapshot, type McpToolContract } from "@/lib/mcp-contract";
 
 export type MonitorType = "rest" | "mcp";
 
@@ -90,23 +91,26 @@ export async function probeMcp(url: string): Promise<ProbeResult> {
 
   try {
     await client.connect(transport);
-    const { tools } = await client.listTools();
-
-    // Normalize to a stable document so tool schemas diff exactly like a REST
-    // body: paths come out as tools.<name>.inputSchema.properties.<field>.type
-    const document: JsonValue = {
-      tools: Object.fromEntries(
-        tools
-          .slice()
-          .sort((a, b) => a.name.localeCompare(b.name))
-          .map((tool) => [
-            tool.name,
-            { inputSchema: (tool.inputSchema ?? {}) as JsonValue },
-          ])
-      ),
-    };
-
-    return summarize(document, null, Date.now() - startedAt);
+    const tools: McpToolContract[] = [];
+    const cursors = new Set<string>();
+    let cursor: string | undefined;
+    for (let page = 0; page < 20; page++) {
+      const result = await client.listTools(cursor ? { cursor } : undefined);
+      tools.push(...result.tools.map((tool) => ({
+        name: tool.name, description: tool.description,
+        inputSchema: tool.inputSchema as Record<string, JsonValue>,
+        outputSchema: tool.outputSchema as Record<string, JsonValue> | undefined,
+        annotations: tool.annotations as Record<string, JsonValue> | undefined,
+      })));
+      if (tools.length > 200) throw new Error("MCP snapshot exceeds 200 tools.");
+      cursor = result.nextCursor;
+      if (!cursor) break;
+      if (cursors.has(cursor) || page === 19) throw new Error("MCP pagination exceeded bounds or repeated a cursor.");
+      cursors.add(cursor);
+    }
+    const schema = snapshotMcpTools(tools);
+    return { ok: true, schema, hash: fingerprintMcpSnapshot(schema), fieldCount: Object.keys(schema).length - 1,
+      httpStatus: null, latencyMs: Date.now() - startedAt };
   } catch (error) {
     return {
       ok: false,

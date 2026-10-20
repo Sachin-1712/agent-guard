@@ -8,6 +8,7 @@ import { runProbe, type MonitorType } from "@/lib/probe";
 import { diffSchemas, worstSeverity } from "@/lib/diff";
 import type { SchemaMap } from "@/lib/schema";
 import { CHECK_INTERVALS } from "@/lib/monitors";
+import { compareMcpSnapshots } from "@/lib/mcp-contract";
 
 export type ActionState = { status: "idle" } | { status: "error"; message: string };
 
@@ -119,7 +120,9 @@ export async function runCheck(formData: FormData): Promise<void> {
       monitorUpdate.baseline_hash = probe.hash;
       monitorUpdate.baseline_captured_at = new Date().toISOString();
     } else if (probe.hash !== monitor.baseline_hash && check) {
-      const changes = diffSchemas(baseline, probe.schema);
+      const changes = monitor.type === "mcp"
+        ? compareMcpSnapshots(baseline, probe.schema).changes
+        : diffSchemas(baseline, probe.schema);
       if (changes.length > 0) {
         await supabase.from("drift_events").insert({
           monitor_id: monitor.id,
