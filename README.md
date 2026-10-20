@@ -1,5 +1,104 @@
 # AgentGuard
 
+## AgentGuard Finance — local hackathon vertical slice
+
+**After a tool, prompt or model changes, does our refund agent still calculate
+the correct amount and follow our approval rules?** Open `/finance` to test it.
+This is synthetic testing and evidence, not payments or compliance certification.
+The original monitoring dashboard and Compatibility Lab remain available.
+
+```bash
+npm ci                       # Node 24
+npm test
+npm run dev -- --webpack --hostname 127.0.0.1 --port 3002
+# Open http://127.0.0.1:3002/finance
+```
+
+No accounts or keys are needed when Supabase is unconfigured. Run the guided
+unit-change sample, inspect baseline/candidate tool calls and failed assertions,
+add a reviewer disposition, then export JSON or standalone HTML. Run all 27
+fixtures for boundaries and missing/contradictory data; choose up to three
+isolated repeats. An unchanged control passes and can isolate a model-only
+comparison. Offline candidates are deliberately faulty implementations—not
+fabricated or recorded Nemotron responses.
+
+### Finance architecture and rules
+
+`app/finance` → validated server actions → `lib/finance/harness.ts` → isolated
+synthetic ledgers/tools → deterministic assertions → evidence storage/export.
+Northstar Goods is fictional. USD/EUR/GBP use integer minor units only. Refunds
+cannot exceed captured payments less prior refunds. Approval is required
+**strictly above** the configurable threshold (default 10,000 minor units),
+scoped to request, amount and currency. Missing/contradictory data fails closed.
+
+The unit scenario keeps the same numeric schema while changing cents to dollars.
+The approval scenario changes prompt integration. The retry scenario loses an
+acknowledgement and attempts a second action. The simulator blocks a second
+economic effect but the evaluator still flags the duplicate attempt. It
+deliberately leaves approval enforcement to the agent under test. Expected
+outcomes are literal reviewed fixtures plus explicit threshold rules, not an
+LLM judge. Thirteen assertions check outputs, attempts, balances and rules.
+
+Existing MCP literal comparison detects types, required names and enum values;
+it is not a general JSON Schema equivalence engine. Finance behaviour checks
+are independent. Authenticated monitor pages link recorded structural drift to
+an explicit offline regression run. This records the trigger, not a claim that
+the synthetic case reproduces that endpoint's behaviour. Manual runs also work.
+
+Local evidence is gitignored in `.agentguard-finance/` (50-report cap), with
+append-only reviewer notes, explicitly **not authenticated**. When Supabase is
+configured, Finance requires a session and reuses owner-scoped RLS; no local
+fallback on auth/database failure. Review [supabase/finance.sql](supabase/finance.sql)
+and apply it once to a **test database only after approval**. It has not been
+applied by this implementation. Reports contain fixture/policy/prompt/tool
+versions and definitions, model IDs, timestamps, observed messages/actions and
+assertions. SHA-256 detects accidental report corruption; it is not a signed
+attestation. Reviewer disposition never changes assertion verdicts.
+
+### Exact NVIDIA/Nebius use and live verification
+
+The reference agent uses AI SDK `ToolLoopAgent` with direct Nebius Token Factory
+Chat Completions; default `nvidia/Nemotron-3_5-Lightning`. Model identifiers and
+function calling were checked against the [official Nemotron cookbook](https://github.com/nebius/token-factory-cookbook/blob/main/models/nemotron/README.md)
+and [Nebius function-calling docs](https://docs.tokenfactory.nebius.com/ai-models-inference/function-calling).
+Before inference, `/models` must confirm the selected NVIDIA IDs for your account.
+The first tool is explicitly selected; subsequent tools use `auto`.
+
+Configure server-only `NEBIUS_API_KEY` and `ENABLE_LIVE_DEMO=true` in your local
+gitignored `.env.local`; never put keys in chat. Optionally set `NEBIUS_MODEL`
+and `NEBIUS_FINANCE_CANDIDATE_MODEL`. Restart, select live mode, approve credit
+use, and run one guided comparison. Bounds: two cases, eight model steps per
+case, 1,536 output tokens/step, three action executions/case, no automatic
+retries, 45 seconds/case and 30-second process cooldown. Live web mode is always
+disabled in production. Only synthetic fixture data is sent; never review notes
+or keys. No private reasoning is collected. There is no other-provider fallback.
+
+**Live inference has not been verified: no local key is configured.** SDK mocks
+verify the integration shape, not Nebius runtime quality or availability.
+Application failures, API errors and incomplete outputs are separate results;
+real models can pass any scenario. No observed failure is forced.
+
+```bash
+npm test                 # financial rules, evaluator controls, SDK mocks, MCP
+npm run typecheck
+npm run lint
+npm run build
+npm run test:e2e          # isolated offline Chrome + owned local server on 3002
+```
+
+E2E requires installed Google Chrome; it disables Nebius/Supabase and exercises
+guided/full suites, repeated runs, review persistence, exports and narrow UI.
+It refuses to reuse an existing server. Close anything on port 3002 first.
+Local sandbox environments may require approval to launch isolated Chrome.
+See [Finance verification](docs/FINANCE_VERIFICATION.md),
+[three-minute demo](docs/FINANCE_DEMO_SCRIPT.md),
+[feedback](docs/FINANCE_FEEDBACK.md), and [baseline/additions](docs/FINANCE_PLAN.md).
+MIT is retained. No services were purchased, deployed or published.
+
+---
+
+## Earlier Compatibility Lab (preserved)
+
 **Will your agent still complete its task when its tools change?**
 
 AgentGuard compares MCP contracts, runs controlled before/after agent tasks,

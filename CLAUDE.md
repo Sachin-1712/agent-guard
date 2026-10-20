@@ -103,6 +103,13 @@ building it.
 
 ## Working agreement
 
+- The owner authorized AgentGuard Finance on `codex/agentguard-finance`: a
+  synthetic refund compatibility-testing slice, additive session/RLS evidence
+  storage, reviewer notes and offline/live Nemotron test runners. Preserve the
+  original monitoring features and the separate PatchProof project. No real
+  payment integrations, production migrations, deployment or publishing without
+  approval. Live calls require local configuration and explicit credit consent.
+
 - Make a plan before writing code for anything structural
 - Do not add dependencies without saying why
 - Do not scaffold files "for later" — build only what the current task needs

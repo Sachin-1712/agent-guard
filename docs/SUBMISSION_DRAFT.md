@@ -89,3 +89,25 @@ and behavioral descriptions are surfaced for review.
 **Video URL:** pending recording and publication.
 
 Official requirements: https://nebiusglobalaihackathon.devpost.com/rules
+
+# Current submission direction: AgentGuard Finance
+
+Track: Coding and Agentic Engineering. A synthetic task-level compatibility
+test tool for refund agents: compare isolated baseline/candidate ledgers after
+unit, approval or retry changes; evaluate reviewed expectations with integer
+code; inspect observable tool/action traces; record reviewer notes and export
+versioned evidence. Not financial advice or compliance certification.
+
+NVIDIA/Nebius path: direct Token Factory Chat Completions with native tools,
+default `nvidia/Nemotron-3_5-Lightning`, catalog-checked at runtime. Live use
+remains unverified until a local key and explicit credit consent are supplied.
+Do not submit offline controls as evidence of NVIDIA inference.
+
+Deliverables prepared: working local Finance UI, MIT repository, setup and
+architecture, baseline attribution, tests, evidence export, three-minute outline,
+documentation-based platform observations. Still required before submission:
+genuine live verification/feedback, owner-approved publication/working demo URL,
+public ≤3-minute YouTube recording and final Devpost fields. Existing-project
+disclosure must include both prior compatibility work and new Finance additions.
+
+---
