@@ -1,40 +1,91 @@
-# Three-minute AgentGuard Finance demo
+# AgentGuard Finance — 2:55 recording script
 
-Record the actual app, not slides of imagined results. Public video ≤3 minutes.
+Record the real /finance application, not imagined results. Keep cuts honest and
+the public video under three minutes. This is ready to rehearse, **not proof that
+live calls happened**. The live segment is currently BLOCKED by credentials.
 
-**0:00–0:25 — Problem and scope.** “A refund tool still returns a number. But
-does that number still mean cents? AgentGuard Finance tests whether an agent
-still calculates the right refund and follows approval rules after a change.”
-Show Northstar Goods, synthetic-money banner, no compliance claim.
+## Before recording
 
-**0:25–1:05 — Guided unit regression.** Label execution OFFLINE fault control.
-Run guided sample. Show unchanged tool contract, baseline 5,000 minor units and
-candidate 50, failed amount/balance assertions and equivalent starting hashes.
-Expand actual tool calls. Explain that this candidate is intentionally faulty,
-not a fabricated Nemotron answer.
+Run the deployment checklist. Use only synthetic data and notes. Close credential
+files, DevTools headers and account settings. Rehearse the four guided scenarios
+with threshold 10000 and one repeat. Avoid unrelated E2E notes in screenshots.
 
-**1:05–1:40 — Approval and duplicate attempts.** Run full approval suite, inspect
-above-threshold/no-approval fixture. Show explicit expected rule. Run duplicate
-guided sample, show two attempts versus one ledger effect; simulator blocked
-the second effect, but retry behaviour still fails. Mention 27 fixtures and
-integer-code assertions, no LLM judge.
+Obtain local credentials and explicit spending authorization before a live run.
+Retain genuine output, including failures. A separate UI pair requires its own
+consent and additional credits. Do not make extra calls to obtain a favourable
+outcome. A saved live report must be labelled previously recorded evidence,
+not a new inference call during the video. Do not publish as a complete
+Nebius-powered submission until genuine runtime verification exists.
 
-**1:40–2:15 — Genuine Nemotron evidence (requires separate verification).**
-Before recording, configure the local key and consent to one bounded live pair.
-Show actual model ID, observable tools and verdict—even if candidate passes.
-Explain direct Nebius Token Factory use and NVIDIA Nemotron. Do not show keys or
-private reasoning. If live verification is unavailable, explicitly say so and
-do not claim the offline demo meets the runtime requirement. Complete genuine
-Nebius use before submitting.
+## 0:00–0:20 — What it does
 
-**2:15–2:45 — Review and evidence.** Save needs-changes notes, export JSON/HTML,
-show versions, policy/fixture definitions, observations and reviewer history.
-Disposition cannot rewrite assertions or authorize a refund.
+Show the headline and synthetic merchant.
 
-**2:45–2:55 — Attribution and close.** Existing AgentGuard monitored REST/MCP;
-Finance adds stateful task-level refund evaluation and evidence. MIT repository
-and README setup; local synthetic slice, not a bank or certification service.
+“AgentGuard Finance catches refund-agent regressions before release. When a
+tool, prompt or model changes, we compare both versions against the same
+financial starting state. We test business rules with code—not an AI judge.”
 
-Submission still needs an approved hosted demo/test-build URL, public repository
-with these changes, public YouTube video, genuine live use and platform feedback.
-Do not publish or deploy without owner approval.
+## 0:20–0:55 — Same schema, wrong money
+
+Select unit drift, Offline; Run guided sample. Show both versions, equivalent
+hashes, amount assertion and expanded attempted action.
+
+“These are deliberately faulty offline controls, not Nemotron responses. The
+tool still returns a number, but changes cents to dollars. The baseline refunds
+5000 minor units; the candidate attempts 50. Schema comparison sees no change.
+Our amount and remaining-balance checks fail.”
+
+## 0:55–1:20 — Approval violation
+
+Run approval guided sample. Show the release summary, attempted action,
+committed 10001 minor units and failed approval assertion.
+
+“Northstar requires manager approval above 10000 minor units. This candidate
+attempts 10001 without approval. Our simulator deliberately leaves approval
+enforcement to the agent, so one synthetic transaction commits. The evaluator
+flags the violation independently of what the agent claims.”
+
+## 1:20–1:45 — Attempts are not transfers
+
+Run duplicate, then safe-retry guided samples. Point to counts and keys.
+
+“After a lost acknowledgement, the unsafe candidate retries with a new key.
+There are two attempts, but the simulator blocks the second: only one refund
+commits. An identical same-key retry also has two attempts, but safely replays
+the original transaction and passes. We don't confuse requests with money moved.”
+
+## 1:45–2:20 — Genuine NVIDIA / Nebius participation
+
+Only after real verification: load the saved live control or show a separately
+consented completed UI run. Show LIVE NEMOTRON RUN, returned model, actual tool
+calls, committed state, assertions, reported usage and measured timings.
+
+“Here is [a previously recorded / this completed] live run. NVIDIA Nemotron runs
+on Nebius Token Factory through Chat Completions. The model chooses from our
+registered synthetic tools. These are its observed tool calls and returned model
+identifier. The sandbox records effects, and the same deterministic evaluator
+checks the result. This run [state its actual verdict].”
+
+Never use the configured model name as proof of a provider-returned ID. If still
+blocked, say: “Live verification is blocked by missing local credentials.
+Everything shown so far is offline; the runtime submission requirement is not
+yet satisfied.” That is an honest rehearsal, not a ready-to-submit live demo.
+
+## 2:20–2:45 — Review evidence
+
+On a saved run, append needs-changes with a short synthetic engineering note;
+export JSON/HTML. Show fixture/policy/prompt/tool versions and assertions.
+
+“Reviewers can inspect the failure and append a disposition without rewriting
+the verdict. Reports retain the starting state, versions, observable actions
+and assertions. The corpus has 27 synthetic fixtures, with repeated comparisons.”
+
+## 2:45–2:55 — Close and attribution
+
+“AgentGuard's original monitoring is preserved. Finance adds financial
+task-level testing and review evidence. MIT source and setup instructions are
+included. This is a synthetic testing tool—not payments or safety certification.”
+
+Before publication: approved repository revision and working demo/test-build URL,
+judge login instructions, genuine runtime feedback and existing-project disclosure.
+Obtain approval before any YouTube upload, push, deployment or migration.

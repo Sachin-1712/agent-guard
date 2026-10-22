@@ -1,5 +1,11 @@
 # AgentGuard Finance — 22 October checkpoint
 
+Readiness follow-up: [deployment audit](FINANCE_DEPLOYMENT_CHECKLIST.md) records
+the subsequent 119-test release check, judge access restrictions, secret/advisory
+scan limits and remaining gates. [RLS procedure](FINANCE_RLS_VERIFICATION.md) is
+prepared but unexecuted. The original 116-test checkpoint below remains historical;
+live inference and actual database verification remain blocked.
+
 ## Problem, user and differentiation
 
 Catch unsafe financial actions before your AI agent ships. Target: engineering

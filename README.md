@@ -138,6 +138,13 @@ MIT is retained. No services were purchased, deployed or published.
 See the current [hackathon checkpoint](docs/FINANCE_CHECKPOINT_2026-10-22.md)
 for exact changes, remaining eligibility gaps and the approved test-DB checklist.
 
+Release preparation: [deployment gates and judge access](docs/FINANCE_DEPLOYMENT_CHECKLIST.md),
+[exact isolated RLS procedure](docs/FINANCE_RLS_VERIFICATION.md), and
+[2:55 recording script](docs/FINANCE_DEMO_SCRIPT.md). Production intentionally
+disables live inference and local evidence storage. A hosted demo needs verified
+test Supabase/auth; it is not complete merely by deploying an unconfigured build.
+No live evidence, database approval or deployment is implied by these docs.
+
 ---
 
 ## Earlier Compatibility Lab (preserved)
