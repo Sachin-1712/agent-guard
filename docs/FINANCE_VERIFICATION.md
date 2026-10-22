@@ -1,5 +1,13 @@
 # Finance verification
 
+## Current checkpoint: 22 October 2026
+
+See [dated verification and readiness](FINANCE_CHECKPOINT_2026-10-22.md) for the
+current retry/approval policies, canonical evidence hash, smoke command, offline
+counts and remaining live/database blockers. The 20 October results below are
+historical. E2E now uses port 3003; stop this checkout's other Next server first.
+Safe same-key retries pass; only unsafe retries/conflicts fail that assertion.
+
 Local implementation, 20 October 2026. No payment services exist in this slice.
 
 Verified locally: **89 tests across 8 files**, TypeScript, ESLint, default

@@ -22,6 +22,14 @@ See `docs/product-context.md` for the full product context.
 
 ## Hackathon extension (20 October 2026)
 
+22 October continuation: current target is Best Apps and Agents. See
+`docs/FINANCE_CHECKPOINT_2026-10-22.md`. The owner requested genuine inference
+verification when credentials are locally configured. No credentials are present
+at this checkpoint. `finance:verify` explicitly consents to one smoke + guided
+pair (up to 17 model steps); web mode retains its own explicit consent. No
+deployment/publication or database migration is authorized by this continuation.
+Safe idempotent retries must not be treated as unsafe new-key operations.
+
 The owner explicitly authorized task-level compatibility testing on
 `codex/task-compatibility`. See `docs/IMPLEMENTATION_PLAN.md` and
 `docs/HACKATHON_BASELINE.md` before changing scope. The new `/compatibility`

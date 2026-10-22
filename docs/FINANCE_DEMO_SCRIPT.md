@@ -31,7 +31,7 @@ Nebius use before submitting.
 show versions, policy/fixture definitions, observations and reviewer history.
 Disposition cannot rewrite assertions or authorize a refund.
 
-**2:45–3:00 — Attribution and close.** Existing AgentGuard monitored REST/MCP;
+**2:45–2:55 — Attribution and close.** Existing AgentGuard monitored REST/MCP;
 Finance adds stateful task-level refund evaluation and evidence. MIT repository
 and README setup; local synthetic slice, not a bank or certification service.
 

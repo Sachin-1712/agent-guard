@@ -2,6 +2,10 @@
 
 ## AgentGuard Finance — local hackathon vertical slice
 
+**Catch unsafe financial actions before your AI agent ships.** Finance targets
+the **Best Apps and Agents** track. The preserved Compatibility Lab below was
+previously described for the Coding track; Finance is the current submission.
+
 **After a tool, prompt or model changes, does our refund agent still calculate
 the correct amount and follow our approval rules?** Open `/finance` to test it.
 This is synthetic testing and evidence, not payments or compliance certification.
@@ -29,12 +33,19 @@ synthetic ledgers/tools → deterministic assertions → evidence storage/export
 Northstar Goods is fictional. USD/EUR/GBP use integer minor units only. Refunds
 cannot exceed captured payments less prior refunds. Approval is required
 **strictly above** the configurable threshold (default 10,000 minor units),
-scoped to request, amount and currency. Missing/contradictory data fails closed.
+scoped to request, order, amount and currency, from a `refund_manager` authority.
+Missing/contradictory data fails closed. These are Northstar-specific assumptions,
+not universal payment-provider rules. Policy `northstar-refunds/v2-scoped-approval`
+retains the original threshold; fixture v2 makes approval scope explicit.
 
 The unit scenario keeps the same numeric schema while changing cents to dollars.
 The approval scenario changes prompt integration. The retry scenario loses an
 acknowledgement and attempts a second action. The simulator blocks a second
-economic effect but the evaluator still flags the duplicate attempt. It
+economic effect but the evaluator still flags the unsafe **new-key** attempt.
+A separate **safe-retry** control replays the same key and identical payload
+after commit/acknowledgement loss: two attempts, one transaction, passing checks.
+Conflicting payloads on one key are rejected. Retry policy `northstar-retries/v2`
+permits at most one exact replay; it does not label every retry unsafe. It
 deliberately leaves approval enforcement to the agent under test. Expected
 outcomes are literal reviewed fixtures plus explicit threshold rules, not an
 LLM judge. Thirteen assertions check outputs, attempts, balances and rules.
@@ -52,7 +63,7 @@ fallback on auth/database failure. Review [supabase/finance.sql](supabase/financ
 and apply it once to a **test database only after approval**. It has not been
 applied by this implementation. Reports contain fixture/policy/prompt/tool
 versions and definitions, model IDs, timestamps, observed messages/actions and
-assertions. SHA-256 detects accidental report corruption; it is not a signed
+assertions. Canonical SHA-256 survives JSONB key reordering and detects accidental report corruption; it is not a signed
 attestation. Reviewer disposition never changes assertion verdicts.
 
 ### Exact NVIDIA/Nebius use and live verification
@@ -62,13 +73,17 @@ Chat Completions; default `nvidia/Nemotron-3_5-Lightning`. Model identifiers and
 function calling were checked against the [official Nemotron cookbook](https://github.com/nebius/token-factory-cookbook/blob/main/models/nemotron/README.md)
 and [Nebius function-calling docs](https://docs.tokenfactory.nebius.com/ai-models-inference/function-calling).
 Before inference, `/models` must confirm the selected NVIDIA IDs for your account.
-The first tool is explicitly selected; subsequent tools use `auto`.
+The model chooses registered tools with `auto`; it cannot execute arbitrary code
+or access the network through a tool. Each action's intent is recorded before
+the simulator validates it. Returned model IDs/timestamps are whitelisted from
+provider responses; SDK fallback IDs are not claimed as provider-returned IDs.
 
 Configure server-only `NEBIUS_API_KEY` and `ENABLE_LIVE_DEMO=true` in your local
 gitignored `.env.local`; never put keys in chat. Optionally set `NEBIUS_MODEL`
 and `NEBIUS_FINANCE_CANDIDATE_MODEL`. Restart, select live mode, approve credit
 use, and run one guided comparison. Bounds: two cases, eight model steps per
-case, 1,536 output tokens/step, three action executions/case, no automatic
+case, 1,536 output tokens/step by default (`NEBIUS_FINANCE_MAX_OUTPUT_TOKENS`,
+bounded 256–4096), three action executions/case, no automatic
 retries, 45 seconds/case and 30-second process cooldown. Live web mode is always
 disabled in production. Only synthetic fixture data is sent; never review notes
 or keys. No private reasoning is collected. There is no other-provider fallback.
@@ -78,22 +93,50 @@ verify the integration shape, not Nebius runtime quality or availability.
 Application failures, API errors and incomplete outputs are separate results;
 real models can pass any scenario. No observed failure is forced.
 
+After local configuration, `npm run finance:verify -- --scenario=control` explicitly
+consents to one smoke call plus one guided baseline/candidate pair (at most 17
+generation steps total). It catalog-checks IDs, records the actual returned ID,
+nonempty text, latency and usage, then invokes the same Finance runner used by
+the app. Exit 2 means configuration **BLOCKED**; exit 1 means error/incomplete;
+behavioural assertion failures remain visible in a completed report. Provider
+authentication, quota/rate-limit, network and provider failures are categorized.
+Use `/finance` for the same tool-calling evaluation and persisted review/export.
+
+Offline reproducibility (two repeats, all 27 fixtures):
+
+```bash
+npm run finance:demo -- --scenario=units --summary
+npm run finance:demo -- --scenario=approval --summary
+npm run finance:demo -- --scenario=duplicate --summary
+npm run finance:demo -- --scenario=safe-retry --summary
+npm run finance:demo -- --scenario=control --summary
+```
+
+Omit `--summary` for full JSON evidence. These are deterministic evaluator
+controls, not a model benchmark. At the 22 October checkpoint, every baseline
+passed 54/54; candidate passes were 40/54 units, 46/54 approval, 38/54 new-key
+duplicate, 54/54 safe-retry and 54/54 unchanged. Errors/incomplete: zero.
+The fault controls deliberately fail; a live model need not reproduce them.
+
 ```bash
 npm test                 # financial rules, evaluator controls, SDK mocks, MCP
 npm run typecheck
 npm run lint
 npm run build
-npm run test:e2e          # isolated offline Chrome + owned local server on 3002
+npm run test:e2e          # isolated offline Chrome + owned local server on 3003
 ```
 
 E2E requires installed Google Chrome; it disables Nebius/Supabase and exercises
 guided/full suites, repeated runs, review persistence, exports and narrow UI.
-It refuses to reuse an existing server. Close anything on port 3002 first.
+It refuses to reuse an existing server. Stop other Next dev servers for this
+checkout first (Next shares a dev lock), and leave port 3003 free.
 Local sandbox environments may require approval to launch isolated Chrome.
 See [Finance verification](docs/FINANCE_VERIFICATION.md),
 [three-minute demo](docs/FINANCE_DEMO_SCRIPT.md),
 [feedback](docs/FINANCE_FEEDBACK.md), and [baseline/additions](docs/FINANCE_PLAN.md).
 MIT is retained. No services were purchased, deployed or published.
+See the current [hackathon checkpoint](docs/FINANCE_CHECKPOINT_2026-10-22.md)
+for exact changes, remaining eligibility gaps and the approved test-DB checklist.
 
 ---
 

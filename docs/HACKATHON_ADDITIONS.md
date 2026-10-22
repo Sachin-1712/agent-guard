@@ -68,3 +68,13 @@ drift links, financial/integration/SDK tests and browser E2E. See FINANCE_PLAN,
 FINANCE_VERIFICATION and FINANCE_DEMO_SCRIPT. No baseline features were removed;
 no production migration, deployment or push was performed. Live inference is
 pending local credentials and consent, not claimed from mock/offline tests.
+
+# 22 October continuation
+
+From clean `0c73790`: corrected safe retry semantics, explicit manager/order
+approval scope, canonical JSONB-safe report hashing, genuine-runtime verification
+command with safe provider diagnostics and returned-model provenance, observable
+intent/transactions, release-review UI and additional regression tests. Original
+27 scenarios preserved; no dependencies added. See FINANCE_CHECKPOINT_2026-10-22
+for accurate verification, pending live/RLS checks and current Best Apps and
+Agents submission direction. No push, deployment, purchase or real transaction.

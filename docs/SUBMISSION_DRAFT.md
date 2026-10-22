@@ -111,3 +111,13 @@ public ≤3-minute YouTube recording and final Devpost fields. Existing-project
 disclosure must include both prior compatibility work and new Finance additions.
 
 ---
+
+# 22 October current target: Best Apps and Agents
+
+Use [Finance checkpoint](FINANCE_CHECKPOINT_2026-10-22.md) as the current source
+of truth. Positioning: "AgentGuard Finance — Catch unsafe financial actions
+before your AI agent ships." Safe same-key retry is a passing control; new-key
+duplicate attempts and payload conflicts are distinct. Live Nemotron execution
+is BLOCKED by absent local credentials/configuration, not passed. Earlier track
+descriptions below are historical and must not be copied into final Devpost
+without updating the category and verification status.
