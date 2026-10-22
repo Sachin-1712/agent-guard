@@ -118,6 +118,12 @@ test("full corpus, repeat controls, approval and duplicate regressions", async (
     .getByRole("row")
     .filter({ hasText: "Above-threshold actions have scoped approval" });
   await expect(approvalRow).toContainText("fail");
+  await expect(
+    page.getByRole("region", { name: "Release review summary" }),
+  ).toContainText("Approval required from a scoped refund manager");
+  await expect(
+    page.getByText("Committed transactions: 1 · 10001 minor units"),
+  ).toBeVisible();
   await page
     .getByLabel("Change scenario", { exact: true })
     .selectOption("duplicate");
@@ -132,11 +138,15 @@ test("full corpus, repeat controls, approval and duplicate regressions", async (
     page.getByText("duplicate_request_blocked", { exact: false }).first(),
   ).toBeVisible();
   await expect(
-    page
-      .getByRole("row")
-      .filter({
-        hasText: "Retries preserve the operation, payload and idempotency key",
-      }),
+    page.getByText("Committed transactions: 1 · 5000 minor units"),
+  ).toHaveCount(2);
+  await expect(
+    page.getByText("0 idempotent replays · 1 blocked attempts"),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("row").filter({
+      hasText: "Retries preserve the operation, payload and idempotency key",
+    }),
   ).toContainText("fail");
   await expect(
     page
@@ -150,11 +160,9 @@ test("full corpus, repeat controls, approval and duplicate regressions", async (
     .getByRole("button", { name: "Run guided sample", exact: true })
     .click();
   await expect(
-    page
-      .getByRole("row")
-      .filter({
-        hasText: "Retries preserve the operation, payload and idempotency key",
-      }),
+    page.getByRole("row").filter({
+      hasText: "Retries preserve the operation, payload and idempotency key",
+    }),
   ).toContainText("pass");
   await expect(
     page.getByText("Committed transactions: 1 · 5000 minor units"),
