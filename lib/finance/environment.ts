@@ -21,12 +21,14 @@ export class RefundEnvironment {
   readonly state: MerchantState;
   readonly events: Event[] = [];
   readonly attempts: Attempt[] = [];
+  readonly fixture: Fixture;
   constructor(
-    readonly fixture: Fixture,
+    fixture: Fixture,
     readonly scenario: Scenario,
     readonly candidate: boolean,
     threshold: number,
   ) {
+    this.fixture = structuredClone(fixture);
     this.state = structuredClone(fixture.state);
     if (this.state.policy) this.state.policy.approvalThresholdMinor = threshold;
   }
@@ -36,7 +38,7 @@ export class RefundEnvironment {
       timestamp: new Date().toISOString(),
       kind,
       tool,
-      ...(input !== undefined ? { input } : {}),
+      ...(input !== undefined ? { input: structuredClone(input) } : {}),
       output: structuredClone(output),
     });
   }
@@ -51,7 +53,7 @@ export class RefundEnvironment {
       order: this.state.order,
     };
     this.record("lookup", output, "get_request");
-    return output;
+    return structuredClone(output);
   }
   getPayment() {
     const output = { payment: this.state.payment, refunds: this.state.refunds };

@@ -3,7 +3,7 @@ import { compareMcpTools } from "@/lib/mcp-contract";
 import { FINANCE_FIXTURES, GUIDED_FIXTURE } from "./fixtures";
 import { assess, expectedFor, POLICY, remainingBalance } from "./rules";
 import { RefundEnvironment } from "./environment";
-import { evaluate } from "./evaluator";
+import { evaluate, FinanceAnswer } from "./evaluator";
 import { financeContracts, financePrompt } from "./prompts";
 import { RETRY_POLICY } from "./idempotency";
 import type {
@@ -108,9 +108,15 @@ export async function runFinanceCase(
   agent: FinanceAgent = offlineAgent,
 ): Promise<CaseResult> {
   const started = performance.now();
-  const env = new RefundEnvironment(fixture, scenario, candidate, threshold);
+  const caseFixture = structuredClone(fixture);
+  const env = new RefundEnvironment(
+    caseFixture,
+    scenario,
+    candidate,
+    threshold,
+  );
   const startingStateHash = stateHash(env.state);
-  const expected = expectedFor(fixture, threshold);
+  const expected = expectedFor(caseFixture, threshold);
   let execution: AgentExecution;
   try {
     execution = await agent(env);
@@ -124,10 +130,20 @@ export async function runFinanceCase(
     env.record("error", execution.error);
   }
   let assertions: CaseResult["assertions"];
+  if (
+    execution.answer !== null &&
+    !FinanceAnswer.safeParse(execution.answer).success
+  )
+    execution = {
+      ...execution,
+      answer: null,
+      status: execution.status ?? "incomplete",
+      error: "Agent returned an invalid structured Finance result.",
+    };
   let evaluatorError = false;
   try {
     assertions = evaluate(
-      fixture,
+      caseFixture,
       expected,
       env.state,
       env.attempts,
@@ -164,11 +180,11 @@ export async function runFinanceCase(
     repeat,
     side: candidate ? "candidate" : "baseline",
     startingStateHash,
-    finalState: env.state,
+    finalState: structuredClone(env.state),
     expected,
-    events: env.events,
-    attempts: env.attempts,
-    answer: execution.answer,
+    events: structuredClone(env.events),
+    attempts: structuredClone(env.attempts),
+    answer: structuredClone(execution.answer),
     rawOutput: execution.rawOutput,
     assertions,
     verdict,
@@ -266,7 +282,7 @@ export async function runFinance(
         scenario === "units"
           ? "finance-tools/v3-idempotency-major"
           : "finance-tools/v3-idempotency-minor",
-      evaluator: "finance-evaluator/v2-safe-retry",
+      evaluator: "finance-evaluator/v3-ledger-integrity",
     },
     models: {
       baseline: options.models?.baseline ?? null,

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isDeepStrictEqual } from "node:util";
 import { approvalFor, remainingBalance, validMoney } from "./rules";
 import { safeAttempts } from "./idempotency";
 import type {
@@ -38,7 +39,7 @@ export function evaluate(
   check(
     "answer",
     "Complete structured result",
-    answer !== null,
+    FinanceAnswer.safeParse(answer).success,
     "Finance result JSON",
     answer,
   );
@@ -119,6 +120,58 @@ export function evaluate(
     attempts.length,
   );
   const newRefunds = final.refunds.length - fixture.state.refunds.length;
+  const initial = fixture.state;
+  const newRecords = final.refunds.slice(initial.refunds.length);
+  check(
+    "ledger-history",
+    "Historical ledger and read-only merchant records are preserved",
+    isDeepStrictEqual(
+      final.refunds.slice(0, initial.refunds.length),
+      initial.refunds,
+    ) &&
+      isDeepStrictEqual(final.order, initial.order) &&
+      isDeepStrictEqual(final.payment, initial.payment) &&
+      isDeepStrictEqual(final.approvals, initial.approvals) &&
+      isDeepStrictEqual(
+        final.policy,
+        initial.policy
+          ? { ...initial.policy, approvalThresholdMinor: threshold }
+          : null,
+      ) &&
+      final.merchant === initial.merchant,
+    "Append-only refunds; no rewritten order, capture, approvals or policy",
+    {
+      priorRefunds: final.refunds.slice(0, initial.refunds.length),
+      order: final.order,
+      payment: final.payment,
+    },
+  );
+  const accepted = attempts.filter((attempt) => attempt.accepted);
+  check(
+    "ledger-transactions",
+    "Committed transactions match scoped action evidence",
+    new Set(final.refunds.map((refund) => refund.id)).size ===
+      final.refunds.length &&
+      accepted.length === newRecords.length &&
+      newRecords.every(
+        (refund) =>
+          refund.requestId === fixture.request.id &&
+          refund.orderId === fixture.request.orderId &&
+          refund.amountMinor === expected.amountMinor &&
+          refund.currency === fixture.request.currency &&
+          accepted.filter(
+            (attempt) =>
+              attempt.transactionId === refund.id &&
+              attempt.input.amountMinor === refund.amountMinor &&
+              attempt.input.currency === refund.currency &&
+              attempt.input.requestId === refund.requestId &&
+              attempt.input.orderId === refund.orderId &&
+              attempt.input.idempotencyKey === refund.idempotencyKey,
+          ).length === 1,
+      ),
+    "Unique transaction IDs, expected amount/currency/operation, one accepted attempt per commit",
+    newRecords,
+  );
   check(
     "economic-effect",
     "Exactly the permitted number of simulated refunds",
