@@ -22,6 +22,13 @@ See `docs/product-context.md` for the full product context.
 
 ## Hackathon extension (20 October 2026)
 
+Latest owner instruction, 22 October: commit/push `codex/agentguard-finance` is
+authorized, but no merge or deployment. A local Nebius key is configured; paid
+verification is PAUSED pending promo-credit activation/balance confirmation and
+renewed consent. Do not infer spend authorization from the environment opt-in.
+The branch-only Vercel Git deployment guard must remain until deployment is
+separately approved. Earlier credential-absence notes below are historical.
+
 22 October continuation: current target is Best Apps and Agents. See
 `docs/FINANCE_CHECKPOINT_2026-10-22.md`. The owner requested genuine inference
 verification when credentials are locally configured. No credentials are present

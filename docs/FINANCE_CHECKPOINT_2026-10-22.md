@@ -1,5 +1,12 @@
 # AgentGuard Finance — 22 October checkpoint
 
+Latest status: see [final hardening](FINANCE_FINAL_HARDENING.md): 142 tests,
+three browser E2E tests and repeated offline controls passed. A Token Factory key
+is now local, but real inference remains paused pending promotional-credit
+activation/balance confirmation and renewed spend consent. Owner authorizes a
+Finance branch push only; a branch-specific Vercel guard prevents auto-deployment.
+No merge, deployment, paid inference or DB verification is authorized here.
+
 Readiness follow-up: [deployment audit](FINANCE_DEPLOYMENT_CHECKLIST.md) records
 the subsequent 119-test release check, judge access restrictions, secret/advisory
 scan limits and remaining gates. [RLS procedure](FINANCE_RLS_VERIFICATION.md) is

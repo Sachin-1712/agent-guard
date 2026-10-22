@@ -89,7 +89,9 @@ retries, 45 seconds/case and 30-second process cooldown. Live web mode is always
 disabled in production. Only synthetic fixture data is sent; never review notes
 or keys. No private reasoning is collected. There is no other-provider fallback.
 
-**Live inference has not been verified: no local key is configured.** SDK mocks
+**Live inference has not been verified.** A key is now configured locally, but
+verification is paused pending promotional-credit activation/balance confirmation
+and renewed spending authorization. SDK mocks
 verify the integration shape, not Nebius runtime quality or availability.
 Application failures, API errors and incomplete outputs are separate results;
 real models can pass any scenario. No observed failure is forced.

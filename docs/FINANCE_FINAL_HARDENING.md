@@ -1,5 +1,25 @@
 # Finance final hardening sprint
 
+## Latest handoff — credentials configured, inference paused
+
+22 October: owner reports adding the Token Factory key locally. Live inference
+has **not** been run. Owner is waiting for the additional $25 promotional-credit
+activation code; application is not redemption or confirmed available balance.
+Do not run billable verification until credit activation/balance is confirmed
+and the owner renews authorization. Step limits are not a monetary spending cap.
+Current Token Factory billing documentation permits automatic card charging for
+negative balances/billing thresholds; do not promise a free run or alter billing.
+
+Owner now authorizes committing and pushing this Finance branch only, not a
+merge, deployment, database migration or paid inference. Existing remote default
+branch has a successful Vercel integration status. `vercel.json` therefore disables
+Git deployments specifically for `codex/agentguard-finance`; other branch defaults
+are unchanged. No Vercel dashboard settings are changed. Local `.env.local`
+remains ignored and is excluded from the commit/push.
+
+The absence-of-credentials findings below describe the earlier audit, not the
+latest configuration. Real Nebius behaviour and DB/RLS remain unverified.
+
 Starting point: clean `codex/agentguard-finance` at `7b4b28c`, 22 October 2026.
 Previous task changed only release tests/docs; runtime Finance code is retained.
 This is a local engineering sprint, not authorization to deploy, publish, migrate

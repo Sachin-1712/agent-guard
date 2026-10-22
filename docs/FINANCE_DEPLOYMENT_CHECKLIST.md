@@ -1,5 +1,15 @@
 # Finance release checklist — preparation only
 
+Latest owner update, 22 October: Finance branch push is authorized; deployment,
+merge and paid inference are not. The key is configured locally, but the owner
+is waiting for promotional-credit activation and balance confirmation. Renew
+spending consent before testing; do not promise that a card cannot be charged.
+Remote inspection found an existing Vercel integration. Added branch-specific
+`vercel.json` with `git.deploymentEnabled["codex/agentguard-finance"]=false`
+to prevent an automatic deployment on this authorized push. No original branch
+deployment setting, secret or Vercel dashboard configuration is changed. Earlier
+absence-of-config and no-vercel.json statements below are historical.
+
 Final hardening update: see [FINANCE_FINAL_HARDENING.md](FINANCE_FINAL_HARDENING.md)
 for the latest verified revision: 142 tests, three browser E2E tests, typecheck,
 lint/build and 1620 repeated offline case executions passed. The record below is

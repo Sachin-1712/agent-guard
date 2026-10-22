@@ -51,8 +51,9 @@ observable proposals/executions, timestamps, usage and measured latency are
 retained when returned. Step/token/time/action limits and explicit local spending
 opt-in apply; public production inference is disabled. No real payment API exists.
 
-**BLOCKED: no genuine Nebius inference has occurred.** No local key or spending
-opt-in is configured. SDK/HTTP mock tests prove integration handling, not model
+**BLOCKED: no genuine Nebius inference has occurred.** A key is configured
+locally, but live testing is paused pending promo-credit activation and renewed
+spending authorization. SDK/HTTP mock tests prove integration handling, not model
 quality, account availability or runtime eligibility. Offline deliberate faults
 are not Nemotron failures. A real model may correctly handle any candidate;
 preserve the observed result. No Token Factory workflow speedup is claimed.
