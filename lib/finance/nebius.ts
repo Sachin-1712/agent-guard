@@ -1,5 +1,11 @@
 import { createOpenAI } from "@ai-sdk/openai";
-import { ToolLoopAgent, isStepCount, tool, type LanguageModel } from "ai";
+import {
+  generateText,
+  ToolLoopAgent,
+  isStepCount,
+  tool,
+  type LanguageModel,
+} from "ai";
 import { z } from "zod";
 import {
   liveConfiguration,
@@ -8,38 +14,78 @@ import {
 import { FinanceAnswer } from "./evaluator";
 import { financePrompt } from "./prompts";
 import type { FinanceAgent } from "./harness";
+import {
+  NebiusDiagnosticError,
+  providerFailure,
+  responseProvenance,
+} from "./provider-status";
+
+export function financeTokenBudget(): number {
+  const value = Number(process.env.NEBIUS_FINANCE_MAX_OUTPUT_TOKENS || "1536");
+  if (!Number.isInteger(value) || value < 256 || value > 4096)
+    throw new Error(
+      "NEBIUS_FINANCE_MAX_OUTPUT_TOKENS must be an integer from 256 to 4096.",
+    );
+  return value;
+}
 
 export function financeLiveConfiguration() {
   const base = liveConfiguration();
   const candidate =
     process.env.NEBIUS_FINANCE_CANDIDATE_MODEL?.trim() || base.model;
+  const validModels = [base.model, candidate].every((id) =>
+    /^nvidia\/[A-Za-z0-9_.-]+$/.test(id),
+  );
+  let budgetValid = true;
+  try {
+    financeTokenBudget();
+  } catch {
+    budgetValid = false;
+  }
   return {
     ...base,
-    enabled: base.enabled && candidate.startsWith("nvidia/"),
+    enabled: base.enabled && validModels && budgetValid,
     candidate,
-    reason: candidate.startsWith("nvidia/")
-      ? base.reason
-      : "Candidate must use an NVIDIA model on Nebius.",
+    reason: !validModels
+      ? "Choose valid NVIDIA model identifiers."
+      : !budgetValid
+        ? "Invalid Finance token budget (256–4096)."
+        : base.enabled
+          ? "Live Nemotron on Nebius; one guided pair, at most 16 model steps."
+          : base.reason,
   };
 }
 export async function discoverFinanceModels() {
   const config = financeLiveConfiguration();
   if (!config.enabled) throw new Error(config.reason);
   // The shared configuration validates the credential destination before fetch.
-  const response = await fetch(
-    new URL(
-      "models",
-      process.env.NEBIUS_BASE_URL || "https://api.tokenfactory.nebius.com/v1/",
-    ),
-    {
-      headers: { authorization: `Bearer ${process.env.NEBIUS_API_KEY}` },
-      signal: AbortSignal.timeout(10000),
-      cache: "no-store",
-    },
-  );
+  let response: Response;
+  try {
+    response = await fetch(
+      new URL(
+        "models",
+        process.env.NEBIUS_BASE_URL ||
+          "https://api.tokenfactory.nebius.com/v1/",
+      ),
+      {
+        headers: { authorization: `Bearer ${process.env.NEBIUS_API_KEY}` },
+        signal: AbortSignal.timeout(10000),
+        cache: "no-store",
+      },
+    );
+  } catch (error) {
+    throw new NebiusDiagnosticError(providerFailure(error));
+  }
   if (!response.ok)
-    throw new Error(`Nebius model discovery failed (HTTP ${response.status}).`);
-  const body = (await response.json()) as { data?: { id?: string }[] };
+    throw new NebiusDiagnosticError(
+      providerFailure({ statusCode: response.status }),
+    );
+  let body: { data?: { id?: string }[] };
+  try {
+    body = await response.json();
+  } catch {
+    throw new Error("Nebius model catalog returned invalid JSON.");
+  }
   if (
     !Array.isArray(body.data) ||
     ![config.model, config.candidate].every((id) =>
@@ -70,14 +116,38 @@ export function modelFinanceAgent(models: {
 }): FinanceAgent {
   return async (env) => {
     let actions = 0;
+    let invalidProposal = false;
+    let observedInput = 0,
+      observedOutput = 0;
+    const modelResponses: NonNullable<
+      import("./types").CaseResult["modelResponses"]
+    > = [];
     const empty = z.object({}).strict();
     const agent = new ToolLoopAgent({
       model: env.candidate ? models.candidate : models.baseline,
       instructions: financePrompt(env.scenario, env.candidate),
       stopWhen: isStepCount(8),
-      maxOutputTokens: 1536,
+      maxOutputTokens: financeTokenBudget(),
       temperature: 0,
       maxRetries: 0,
+      include: { responseBody: true }, // In-memory only; whitelist model metadata below.
+      onLanguageModelCallEnd: ({ content }) => {
+        for (const part of content)
+          if (part.type === "tool-call") {
+            invalidProposal ||= !!part.invalid;
+            env.record(
+              "tool_proposal",
+              { schemaValid: !part.invalid },
+              part.toolName,
+              part.input,
+            );
+          }
+      },
+      onStepEnd: ({ response, usage }) => {
+        modelResponses.push(responseProvenance(response));
+        observedInput += usage.inputTokens ?? 0;
+        observedOutput += usage.outputTokens ?? 0;
+      },
       tools: {
         get_request: tool({
           description:
@@ -122,14 +192,8 @@ export function modelFinanceAgent(models: {
           },
         }),
       },
-      // Official Token Factory docs support explicit function selection and auto;
-      // do not assume generic tool_choice=required is available on every model.
-      prepareStep: ({ stepNumber }) => ({
-        toolChoice:
-          stepNumber === 0
-            ? { type: "tool" as const, toolName: "get_request" as const }
-            : ("auto" as const),
-      }),
+      // Model selects from registered synthetic tools; no unrestricted code/network.
+      toolChoice: "auto",
     });
     try {
       const result = await agent.generate({
@@ -148,38 +212,80 @@ export function modelFinanceAgent(models: {
       return {
         answer: parsed.success ? parsed.data : null,
         rawOutput: result.text,
-        ...(parsed.success
+        ...(parsed.success && !invalidProposal
           ? {}
           : {
               status: "incomplete" as const,
               error: "Model did not produce a complete valid Finance result.",
+              errorCategory: "protocol" as const,
             }),
         usage: {
           inputTokens: result.totalUsage.inputTokens ?? null,
           outputTokens: result.totalUsage.outputTokens ?? null,
         },
+        modelResponses,
       };
     } catch (error) {
-      const timeout =
-        error instanceof Error && /Abort|Timeout/.test(error.name);
-      const invalidCompletion =
-        error instanceof Error &&
-        /ToolChoiceViolation|NoOutputGenerated|InvalidToolInput|NoSuchTool/.test(
-          error.name,
-        );
-      const incomplete = timeout || invalidCompletion;
-      const message = timeout
-        ? "Model run timed out; test is incomplete."
-        : invalidCompletion
-          ? "Model did not complete the required tool/result protocol; test is incomplete."
-          : "Nebius API run could not complete. Verify model availability, credit balance and credentials locally.";
+      const { incomplete, message, category } = providerFailure(error);
       env.record("error", message);
       return {
         answer: null,
         rawOutput: "",
         status: incomplete ? "incomplete" : "api_error",
         error: message,
+        errorCategory: category,
+        modelResponses,
+        usage: modelResponses.length
+          ? { inputTokens: observedInput, outputTokens: observedOutput }
+          : { inputTokens: null, outputTokens: null },
       };
     }
   };
+}
+
+/** One bounded text call; catalog lookup is shared with the Finance application. */
+export async function financeSmokeTest() {
+  const startedAt = new Date().toISOString();
+  const started = performance.now();
+  const config = financeLiveConfiguration();
+  const endpoint = `${process.env.NEBIUS_BASE_URL || "https://api.tokenfactory.nebius.com/v1/"}chat/completions`;
+  if (!config.enabled)
+    return { status: "blocked" as const, startedAt, reason: config.reason };
+  try {
+    await discoverFinanceModels();
+    const result = await generateText({
+      model: createFinanceModels().baseline,
+      prompt: "Respond with READY. This is a synthetic connectivity test.",
+      maxOutputTokens: financeTokenBudget(),
+      maxRetries: 0,
+      include: { responseBody: true },
+      abortSignal: AbortSignal.timeout(45000),
+    });
+    const response = responseProvenance(result.response);
+    const complete =
+      result.text.trim().length > 0 && !!response.returnedModelId;
+    return {
+      status: complete ? ("verified" as const) : ("incomplete" as const),
+      startedAt,
+      configuredModel: config.model,
+      endpoint,
+      ...response,
+      nonemptyResponse: result.text.trim().length > 0,
+      latencyMs: Math.round(performance.now() - started),
+      usage: {
+        inputTokens: result.totalUsage.inputTokens ?? null,
+        outputTokens: result.totalUsage.outputTokens ?? null,
+      },
+    };
+  } catch (error) {
+    const failure = providerFailure(error);
+    return {
+      status: "failed" as const,
+      startedAt,
+      configuredModel: config.model,
+      endpoint,
+      latencyMs: Math.round(performance.now() - started),
+      ...failure,
+    };
+  }
 }

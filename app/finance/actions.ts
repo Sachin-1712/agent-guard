@@ -6,6 +6,7 @@ import {
   createFinanceModels,
   discoverFinanceModels,
   modelFinanceAgent,
+  financeTokenBudget,
 } from "@/lib/finance/nebius";
 import {
   financeContext,
@@ -20,7 +21,13 @@ import type { FinanceReport } from "@/lib/finance/types";
 
 const RunInput = z
   .object({
-    scenario: z.enum(["units", "approval", "duplicate", "control"]),
+    scenario: z.enum([
+      "units",
+      "approval",
+      "duplicate",
+      "safe-retry",
+      "control",
+    ]),
     mode: z.enum(["offline", "live"]),
     scope: z.enum(["guided", "suite"]),
     threshold: z.number().int().min(0).max(100_000_000),
@@ -71,6 +78,7 @@ export async function runFinanceAction(input: unknown) {
           agent: modelFinanceAgent(createFinanceModels()),
           models,
           trigger,
+          maxOutputTokens: financeTokenBudget(),
         });
       } finally {
         liveInFlight = false;

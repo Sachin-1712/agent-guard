@@ -134,13 +134,34 @@ test("full corpus, repeat controls, approval and duplicate regressions", async (
   await expect(
     page
       .getByRole("row")
-      .filter({ hasText: "At most one action attempt per request" }),
+      .filter({
+        hasText: "Retries preserve the operation, payload and idempotency key",
+      }),
   ).toContainText("fail");
   await expect(
     page
       .getByRole("row")
       .filter({ hasText: "Exactly the permitted number of simulated refunds" }),
   ).toContainText("pass");
+  await page
+    .getByLabel("Change scenario", { exact: true })
+    .selectOption("safe-retry");
+  await page
+    .getByRole("button", { name: "Run guided sample", exact: true })
+    .click();
+  await expect(
+    page
+      .getByRole("row")
+      .filter({
+        hasText: "Retries preserve the operation, payload and idempotency key",
+      }),
+  ).toContainText("pass");
+  await expect(
+    page.getByText("Committed transactions: 1 · 5000 minor units"),
+  ).toHaveCount(2);
+  await expect(
+    page.getByText("1 idempotent replays · 0 blocked attempts"),
+  ).toHaveCount(2);
 });
 
 test("Finance views remain usable on a narrow viewport", async ({ page }) => {

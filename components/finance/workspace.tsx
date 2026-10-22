@@ -14,6 +14,7 @@ import type {
   Disposition,
   FinanceReport,
   Scenario,
+  MerchantState,
 } from "@/lib/finance/types";
 import "./workspace.css";
 
@@ -35,11 +36,22 @@ function Status({ value }: { value: string }) {
     <span
       className={`fg-status ${value === "pass" || value === "compatible" ? "fg-pass" : value === "fail" || value === "breaking" ? "fg-fail" : "fg-warn"}`}
     >
-      {value.replaceAll("_", " ")}
+      {value === "api_error" ? "provider error" : value.replaceAll("_", " ")}
     </span>
   );
 }
-function CaseTrace({ result, title }: { result: CaseResult; title: string }) {
+function CaseTrace({
+  result,
+  title,
+  initial,
+}: {
+  result: CaseResult;
+  title: string;
+  initial: MerchantState;
+}) {
+  const committed = result.finalState.refunds.filter(
+    (refund) => !initial.refunds.some((prior) => prior.id === refund.id),
+  );
   return (
     <section className="fg-trace">
       <header>
@@ -53,6 +65,21 @@ function CaseTrace({ result, title }: { result: CaseResult; title: string }) {
         <Status value={result.verdict} />
       </header>
       <div className="fg-observed">
+        <p>
+          Committed transactions: {committed.length} ·{" "}
+          {committed.reduce((sum, refund) => sum + refund.amountMinor, 0)} minor
+          units
+        </p>
+        <p>
+          {result.attempts.filter((attempt) => attempt.replay).length}{" "}
+          idempotent replays ·{" "}
+          {
+            result.attempts.filter(
+              (attempt) => !attempt.accepted && !attempt.replay,
+            ).length
+          }{" "}
+          blocked attempts
+        </p>
         <span>OBSERVED RESULT</span>
         <pre>
           {pretty(result.answer) || result.rawOutput || "No complete answer"}
@@ -81,6 +108,14 @@ function CaseTrace({ result, title }: { result: CaseResult; title: string }) {
           : `${result.usage.inputTokens} input / ${result.usage.outputTokens} output tokens`}
         <br />
         Starting state {result.startingStateHash.slice(0, 12)}
+        <br />
+        Returned models:{" "}
+        {result.modelResponses
+          ?.map(
+            (response) =>
+              response.returnedModelId ?? "not supplied by provider",
+          )
+          .join(", ") || "NOT VERIFIED — offline execution"}
       </footer>
     </section>
   );
@@ -152,10 +187,14 @@ export function FinanceWorkspace({
   const resultVerdict = report.cases.every((c) => c.verdict === "pass")
     ? "pass"
     : report.cases.some((c) =>
-          ["api_error", "incomplete", "application_error"].includes(c.verdict),
+          ["api_error", "application_error", "evaluator_error"].includes(
+            c.verdict,
+          ),
         )
-      ? "incomplete"
-      : "fail";
+      ? "error"
+      : report.cases.some((c) => c.verdict === "incomplete")
+        ? "incomplete"
+        : "fail";
   function adopt(evidence: { report: FinanceReport; reviews: Disposition[] }) {
     setReport(evidence.report);
     setReviews(evidence.reviews);
@@ -504,8 +543,8 @@ export function FinanceWorkspace({
             <div>
               <p className="fg-kicker">
                 {report.mode === "offline"
-                  ? "OFFLINE EVALUATION"
-                  : "OBSERVED LIVE INFERENCE"}{" "}
+                  ? "OFFLINE SIMULATION"
+                  : "LIVE NEMOTRON RUN"}{" "}
                 · {persisted ? "SAVED EVIDENCE" : "UNSAVED GUIDED PREVIEW"}
               </p>
               <h2>{SCENARIO_LABELS[report.scenario]}</h2>
@@ -560,7 +599,7 @@ export function FinanceWorkspace({
               <p>Cases with unapproved attempts</p>
             </div>
             <div>
-              <span>DUPLICATE ATTEMPTS</span>
+              <span>UNSAFE RETRY CASES</span>
               <strong className={duplicates ? "fg-red" : ""}>
                 {duplicates}
               </strong>
@@ -707,9 +746,53 @@ export function FinanceWorkspace({
                   </select>
                 </label>
               </div>
+              <section
+                className="fg-panel fg-release-summary"
+                aria-label="Release review summary"
+              >
+                <h3>
+                  {after.verdict === "pass"
+                    ? "Specified checks passed — not a universal guarantee"
+                    : after.verdict === "fail"
+                      ? "Release review required: financial assertions failed"
+                      : "Release decision pending: test did not complete"}
+                </h3>
+                <p>
+                  Case {selected} · expected {after.expected.decision},{" "}
+                  {after.expected.amountMinor ?? "unknown"} minor units.
+                  Approval{" "}
+                  {after.expected.approvalRequired
+                    ? "required from a scoped refund manager"
+                    : "not required by this fixture"}
+                  .
+                </p>
+                <p>
+                  Failed checks:{" "}
+                  {after.assertions
+                    .filter((assertion) => !assertion.passed)
+                    .map((assertion) => assertion.label)
+                    .join("; ") || "none"}
+                  . Errors and incomplete runs remain in the pass-rate
+                  denominator.
+                </p>
+              </section>
               <div className="fg-traces">
-                <CaseTrace result={before} title="BASELINE" />
-                <CaseTrace result={after} title="CANDIDATE" />
+                <CaseTrace
+                  result={before}
+                  title="BASELINE"
+                  initial={
+                    report.fixtures.find((fixture) => fixture.id === selected)!
+                      .state
+                  }
+                />
+                <CaseTrace
+                  result={after}
+                  title="CANDIDATE"
+                  initial={
+                    report.fixtures.find((fixture) => fixture.id === selected)!
+                      .state
+                  }
+                />
               </div>
               <section className="fg-panel">
                 <div className="fg-panel-head">

@@ -8,13 +8,13 @@ export default defineConfig({
   use: {
     ...devices["Desktop Chrome"],
     channel: "chrome",
-    baseURL: "http://127.0.0.1:3002",
+    baseURL: "http://127.0.0.1:3003",
     viewport: { width: 1360, height: 1000 },
     trace: "retain-on-failure",
   },
   webServer: {
-    command: "npm run dev -- --webpack --hostname 127.0.0.1 --port 3002",
-    url: "http://127.0.0.1:3002/finance",
+    command: "npm run dev -- --webpack --hostname 127.0.0.1 --port 3003",
+    url: "http://127.0.0.1:3003/finance",
     reuseExistingServer: false,
     timeout: 120000,
     // E2E can never use payment/model services or a configured Supabase account.

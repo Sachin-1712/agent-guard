@@ -13,6 +13,8 @@
     "lint": "eslint",
     "demo": "tsx --env-file-if-exists=.env.local demo/compatibility-demo.ts",
     "demo:live": "npm run demo -- --live",
+    "finance:demo": "tsx --env-file-if-exists=.env.local demo/finance-verify.ts",
+    "finance:verify": "npm run finance:demo -- --live",
     "demo:legacy": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types demo/agent-drift-demo.mts",
     "test": "vitest run",
     "test:watch": "vitest",

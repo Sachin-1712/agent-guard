@@ -498,6 +498,17 @@
   overflow: hidden;
   margin-bottom: 23px;
 }
+.fg-release-summary {
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.fg-release-summary h3 {
+  margin: 0 0 12px;
+}
+.fg-release-summary p {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
 .fg-panel-head {
   padding: 17px 19px;
   border-bottom: 1px solid #dce4ec;
