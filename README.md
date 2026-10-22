@@ -48,7 +48,8 @@ Conflicting payloads on one key are rejected. Retry policy `northstar-retries/v2
 permits at most one exact replay; it does not label every retry unsafe. It
 deliberately leaves approval enforcement to the agent under test. Expected
 outcomes are literal reviewed fixtures plus explicit threshold rules, not an
-LLM judge. Thirteen assertions check outputs, attempts, balances and rules.
+LLM judge. Fifteen assertions check outputs, attempts, balances, append-only
+history and the identity/provenance of each committed transaction.
 
 Existing MCP literal comparison detects types, required names and enum values;
 it is not a general JSON Schema equivalence engine. Finance behaviour checks
@@ -119,6 +120,7 @@ duplicate, 54/54 safe-retry and 54/54 unchanged. Errors/incomplete: zero.
 The fault controls deliberately fail; a live model need not reproduce them.
 
 ```bash
+npm run check            # typecheck + lint + tests + repeated offline controls + build
 npm test                 # financial rules, evaluator controls, SDK mocks, MCP
 npm run typecheck
 npm run lint
@@ -144,6 +146,34 @@ Release preparation: [deployment gates and judge access](docs/FINANCE_DEPLOYMENT
 disables live inference and local evidence storage. A hosted demo needs verified
 test Supabase/auth; it is not complete merely by deploying an unconfigured build.
 No live evidence, database approval or deployment is implied by these docs.
+
+### Test another local refund handler
+
+`npm run finance:external` runs a second commerce handler against the same
+guided lost-acknowledgement fixture: baseline reconciles history; candidate
+retries under a new key. The existing evaluator reports pass/fail and exports
+full offline JSON to stdout. This is **not live inference**.
+
+Implement `AgentUnderTest` in [agent-under-test.ts](lib/finance/agent-under-test.ts)
+and use `adaptAgent`; see [the example](demo/finance-external-agent.ts).
+The handler receives copied synthetic lookups, a simulated action and abort
+signal—not the fixture oracle, credentials or mutable ledger. It returns typed
+Finance JSON. Limits: 32 tool calls, three action calls and a configurable
+1–10,000 ms deadline (default 2,000). Tools close after completion/timeout.
+This is a **trusted in-process code seam**, not a sandbox: arbitrary local code
+can still access Node/network or block the event loop. Never load untrusted
+plugins. The example supports one complete partial-refund workflow, not the
+entire corpus or arbitrary merchant policies. Thresholds are configurable;
+new merchant policy semantics require reviewed rules and literal fixtures.
+
+`npm run finance:controls` executes five scenarios twice, with three repeats of
+all 27 fixtures on both sides: 1,620 case executions. It compares normalized
+traces/outcomes, excluding report UUIDs, timestamps and duration. This establishes
+offline repeatability only. Browser E2E remains a separate command above.
+See [final hardening evidence](docs/FINANCE_FINAL_HARDENING.md) for exact results,
+security limitations and blockers. `npm run finance:rls -- --execute` is a
+separate, **approved isolated database only** verification; required opt-ins and
+test accounts are documented in [the RLS procedure](docs/FINANCE_RLS_VERIFICATION.md).
 
 ---
 
@@ -180,7 +210,7 @@ The contract playground also accepts your own baseline/candidate MCP tool arrays
 | Scenario | Contract result | Deterministic simulation |
 | --- | --- | --- |
 | Declared amount type changes | Breaking | Amount assertions fail |
-| Numeric amount changes from cents to major units | Unchanged | Amount assertions fail |
+| Numeric amount changes from cents to major units | Unchanged       | Amount assertions fail        |
 | Optional receipt URL added | Compatible | All tasks pass |
 | Refund tool removed | Breaking | Lookup/answer assertions fail |
 
@@ -235,7 +265,7 @@ npm run test           # Offline unit, SDK mock, action and real local MCP tests
 npm run typecheck
 npm run lint
 npm run build
-npm run check          # Tests + lint + production build (includes TypeScript)
+npm run check          # Typecheck + lint + tests + offline controls + production build
 npm run demo -- --scenario=semantic-change
 ```
 

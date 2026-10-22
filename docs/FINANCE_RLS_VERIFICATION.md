@@ -16,6 +16,38 @@ This procedure has not been executed. Application mocks are not a substitute.
 4. Start the local app, sign in as A in one isolated browser profile and B in
    another. Use a third fresh profile for anonymous access. Keep live mode off.
 
+## Executable direct-database verifier — NOT EXECUTED
+
+After the setup above is approved, configure the following **locally**, never in
+source/chat/video: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
+`FINANCE_RLS_TEST_APPROVED=true`, `FINANCE_RLS_APPROVED_URL` (exact normalized
+project URL including trailing slash), `FINANCE_RLS_A_EMAIL`,
+`FINANCE_RLS_A_PASSWORD`, `FINANCE_RLS_B_EMAIL`, `FINANCE_RLS_B_PASSWORD`.
+Use a public/publishable or legacy anon key, never service-role. The verifier
+accepts an approved HTTPS `*.supabase.co` project or local Supabase at
+`http://127.0.0.1:54321/`; URL matching cannot prove the owner chose a nonproduction
+project, so approval remains essential.
+
+```bash
+npm run finance:rls -- --execute
+```
+
+Without flag/config/approval, exits 2 BLOCKED before networking. On execution it
+signs in A/B, creates two synthetic reports and a review, checks own-user positive
+controls, cross-user report/note reads, owner-scoped history, forged ownership,
+reviewer identity, immutable updates and anonymous reads. Exit 0 means every
+executed direct-DB probe passed; exit 1 means failure/incomplete. Network errors
+do not count as denials. Output omits credentials/raw errors. Requests have 10s
+timeouts and refuse redirects. No service-role operation or policy change occurs.
+
+**Writes are real test-database writes.** Synthetic records, including any
+unexpectedly permitted negative probe, are retained for inspection; cleanup
+requires separately scoped approval. Stop and investigate a failed check before
+publication. The script does not automate report deletion probes or browser
+server-action/export authorization; perform the independent checks below too.
+No DB execution took place in this sprint; only the configuration refusal was
+executed. Application mock tests are not RLS verification.
+
 ## Application checks (real sessions, not SQL-editor administrator)
 
 1. A runs an offline guided comparison. Record its report UUID, own user UUID,
@@ -54,8 +86,9 @@ await supabase
 ```
 
 Both must yield no victim rows. Also test ID enumeration through unfiltered
-select: only the current owner's rows may appear. Auth errors or zero rows are
-acceptable denials; receiving victim data is a blocker.
+select: only the current owner's rows may appear. Zero rows or an explicit
+permission denial are acceptable; expired sessions/network failures are
+inconclusive, not passing isolation checks. Receiving victim data is a blocker.
 
 For policy mutation probes, use an isolated test transaction so even a failed
 policy cannot leave data modified. An approved administrator can execute the

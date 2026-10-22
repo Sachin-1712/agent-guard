@@ -1,123 +1,116 @@
-# Devpost draft — not submitted
+# AgentGuard Finance — Devpost draft, not submitted
 
-**Project:** AgentGuard — task-level compatibility testing for agents
+**Track:** Best Apps and Agents (current owner-selected direction).
+**Pitch:** Catch unsafe financial actions before your AI agent ships.
 
-**Track:** Coding and Agentic Engineering
+## Problem, user and commercial relevance
 
-**Tagline:** A tool can keep returning HTTP 200 while your agent starts
-returning the wrong result. Test the task, not just the endpoint.
+Commerce/fintech backend and agent-platform teams need to know whether a tool,
+prompt or model update changes refund amounts, approvals or retry behaviour.
+Schema monitoring alone cannot detect a number switching from cents to dollars.
+Ordinary unit tests remain valuable: AgentGuard packages controlled paired runs,
+independent financial assertions and observable evidence around an entire task.
+Teams could use it as a pre-release engineering review, not a certification.
+No paying customers, financial savings or market validation are claimed.
 
-## What we built
+## What works
 
-AgentGuard compares MCP tool contracts and runs controlled before/after agent
-tasks against candidate tool changes. It separates declared contract changes
-from task outcomes. Engineers inspect exact expected/observed assertions,
-observable execution traces, and an exportable machine-readable report.
+Next.js/TypeScript Finance UI → validated Server Actions → isolated synthetic
+Northstar Goods tools/ledgers → deterministic evaluator → owner-scoped storage,
+reviewer dispositions and JSON/standalone HTML evidence. Original monitoring and
+Compatibility Lab are preserved. MCP comparison checks declared types, required
+fields and enums separately from task behaviour; it is not a general schema engine.
 
-The refund-agent example keeps the agent's instructions, requested refund,
-currency, status and expected business outcome fixed. Candidate fixtures
-change the representation, units, availability or optional metadata of its
-tool. A numeric amount can change from cents to major units without changing
-its schema; task assertions still detect the regression.
+Twenty-seven reviewed synthetic fixtures use integer minor units. Fifteen
+assertions inspect claimed outputs, attempted actions, remaining balance,
+approval scope, idempotency, unchanged history and committed-transaction
+provenance. Expected outcomes are rules/literal fixtures, never LLM judgments.
+Baseline and candidate start from equivalent isolated state. Missing data,
+application/API errors, incomplete inference and evaluator errors remain distinct.
+Evidence captures versions, inputs, observable actions, actual ledger and verdicts,
+not private model reasoning. Reviewer acceptance cannot rewrite a verdict.
 
-## NVIDIA and Nebius use
+### Three reproducible financial regression stories
 
-The implementation uses NVIDIA Nemotron through the Nebius Token Factory
-Chat Completions API, via the AI SDK's provider and bounded agent loop.
-Nemotron calls the read-only synthetic refund tool and produces an answer.
-AgentGuard evaluates that actual answer in code; it does not ask an LLM to
-judge itself. The model id, provider, instruction hash, usage, observable traces
-and deterministic results are attached to live reports.
+1. Unit drift: unchanged numeric schema, 5000 expected minor units becomes a
+   candidate attempt of 50. Amount and remaining-balance assertions fail.
+2. Approval: candidate attempts and commits a **synthetic** 10001 refund without
+   manager approval at threshold 10000. Agent-layer approval is intentionally not
+   enforced by the simulator; the independent evaluator detects the failure.
+3. Unsafe retry: lost acknowledgement produces a new-key second attempt. The
+   simulator blocks it, so only one transaction commits. Attempt-level checks fail.
+   An identical same-key replay is a separate passing positive control.
 
-**Readiness qualification:** As of offline completion, this path is implemented
-and SDK-tested with mock models, but no real Nebius call has been authorized
-or performed. Replace this qualification with actual measured live evidence
-only after verification. Simulation alone does not satisfy the runtime requirement.
-No claim is made that Token Factory accelerated a development workflow that
-has not been exercised. Add the real workflow experience after live testing.
+## Exact NVIDIA / Nebius participation
 
-## Architecture
+The reference agent integrates NVIDIA Nemotron on Nebius Token Factory directly
+through AI SDK Chat Completions. Default configured ID is
+`nvidia/Nemotron-3_5-Lightning`; `/models` must confirm account availability.
+Nemotron selects registered synthetic lookup/action tools. Returned IDs,
+observable proposals/executions, timestamps, usage and measured latency are
+retained when returned. Step/token/time/action limits and explicit local spending
+opt-in apply; public production inference is disabled. No real payment API exists.
 
-Next.js/TypeScript UI → validated Server Actions → literal MCP comparator and
-controlled task runner → optional NVIDIA Nemotron on Nebius → deterministic
-assertions → side-by-side evidence and downloadable JSON.
+**BLOCKED: no genuine Nebius inference has occurred.** No local key or spending
+opt-in is configured. SDK/HTTP mock tests prove integration handling, not model
+quality, account availability or runtime eligibility. Offline deliberate faults
+are not Nemotron failures. A real model may correctly handle any candidate;
+preserve the observed result. No Token Factory workflow speedup is claimed.
+Do not submit this draft as runtime-complete until actual evidence exists.
 
-The existing Supabase dependency dashboard remains separate. No database,
-real customer data, or production payment integration is needed for the demo.
+## Actual verification, 22 October 2026
 
-## Existing project and significant updates
+The final hardening record contains the authoritative command results and local
+commit boundary: [FINANCE_FINAL_HARDENING.md](FINANCE_FINAL_HARDENING.md).
+Repeated controls execute 1620 cases: five scenarios × two invocations × three
+repeats × 27 fixtures × two sides. Every baseline passes 81/81 per invocation;
+candidate passes: units 60/81, approval 69/81, duplicate 57/81, safe-retry and
+control 81/81. Normalized traces/outcomes match between invocations; timestamps,
+UUIDs and durations are excluded. These are offline evaluator controls, not a
+model benchmark or a claim of live-model determinism.
 
-AgentGuard existed before the hackathon. Its starting commit was
-`2ffa63972828015570225124e28be8020c16132e`, dated 24 August 2026.
-It already had a landing page, waitlist, Supabase authentication, manual REST
-monitoring and an experimental MCP probe, plus a Gemini demonstration.
+A small trusted-code `AgentUnderTest` seam and second commerce-handler example
+show adoption without a second evaluator. Policy semantics remain this merchant's
+reviewed slice, not a configurable banking platform or arbitrary plugin sandbox.
 
-During the submission period we fixed a reproduced MCP false negative,
-introduced versioned literal contract comparison and pagination, built a new
-task-level compatibility runner with deterministic assertions, implemented
-the Nemotron-on-Nebius demo path, added the compatibility UI and export,
-created automated tests, and prepared open-source setup and verification docs.
-See `HACKATHON_BASELINE.md` and `HACKATHON_ADDITIONS.md` for the exact boundary.
+## Existing project versus hackathon additions
 
-## What makes it useful
+AgentGuard existed at baseline `2ffa63972828015570225124e28be8020c16132e`
+(24 August 2026): landing/waitlist, Supabase authentication, manual REST monitoring,
+experimental MCP probing and a Gemini example. During the submission period:
+literal MCP comparison fix/pagination, Compatibility Lab and Nemotron path,
+Finance tools/policies, paired harness, reviewed fixtures/evaluator, case-level
+UI, economic traces, review/export, tests and release materials were added.
+Final hardening added ledger provenance/isolation fixes, partial/concurrent retry
+tests, local external-agent seam, repeatability command and gated RLS verifier.
+See [baseline](HACKATHON_BASELINE.md), [additions](HACKATHON_ADDITIONS.md),
+[Finance plan](FINANCE_PLAN.md) and the final hardening record. MIT is retained.
 
-The target user is an engineer updating an agent's tool dependency. A contract
-diff indicates whether the advertised interface changed; task checks show
-whether selected business outcomes still hold. Both signals are useful, and
-neither is presented as a universal guarantee. Unsupported schema composition
-and behavioral descriptions are surfaced for review.
+## Limitations and platform feedback
 
-## Outstanding before submission
+Synthetic data only; no cancelled-order lifecycle or approval expiry/revocation,
+arbitrary merchant policy language, live payments, public paid inference or
+compliance certification. Hashes detect corruption, not signed attestation.
+Real Supabase isolation is **NOT EXECUTED**; approved project/accounts are missing.
+Local no-DB evidence is unauthenticated and must not be exposed publicly.
 
-- [ ] Owner authorizes bounded real Nebius calls and configures a server-only key.
-- [ ] Verify an available NVIDIA model, capture genuine live reports, and add
-      factual feedback/usage observations without inventing performance claims.
-- [ ] Ask before pushing the local branch or creating a PR.
-- [ ] Ask before deploying; preserve local-only spend protections until reviewed.
-- [ ] Provide the working demo/test-build URL and access instructions; maintain
-      judge access for the judging period.
-- [ ] Record a public YouTube video shorter than three minutes with real
-      NVIDIA-on-Nebius use visibly demonstrated. Ask before upload/publication.
-- [ ] Add final repo/demo/video URLs and authorized duo/team information.
-- [ ] Review MIT visibility, README reproducibility, eligibility and official rules.
-- [ ] Owner reviews and submits the final Devpost entry.
+Documentation integration supports direct OpenAI-compatible calls, exact model
+IDs and `auto` tool selection without another provider/gateway. Account onboarding,
+model behaviour, latency and runtime fitness remain unmeasured. Specific honest
+feedback and the pending measurements are in [FINANCE_FEEDBACK.md](FINANCE_FEEDBACK.md).
 
-**Public repository:** https://github.com/Sachin-1712/agent-guard
+## Publication gates and links
 
-**Demo URL:** pending owner-approved deployment or test-build handoff.
+- Public repository: https://github.com/Sachin-1712/agent-guard (Finance commits
+  remain local until approval; confirm the submitted revision is actually public).
+- Working hosted demo/test-build URL and judge login instructions: pending.
+- Public YouTube URL, maximum three minutes: pending recording/approval/upload.
+- Required: genuine NVIDIA-on-Nebius evidence/feedback; approved isolated RLS
+  and application authorization tests; assess dev-tool dependency findings;
+  secret scan; approved push/hosting target; published MIT revision; actual video;
+  duo eligibility/team details and final Devpost entry.
 
-**Video URL:** pending recording and publication.
-
-Official requirements: https://nebiusglobalaihackathon.devpost.com/rules
-
-# Current submission direction: AgentGuard Finance
-
-Track: Coding and Agentic Engineering. A synthetic task-level compatibility
-test tool for refund agents: compare isolated baseline/candidate ledgers after
-unit, approval or retry changes; evaluate reviewed expectations with integer
-code; inspect observable tool/action traces; record reviewer notes and export
-versioned evidence. Not financial advice or compliance certification.
-
-NVIDIA/Nebius path: direct Token Factory Chat Completions with native tools,
-default `nvidia/Nemotron-3_5-Lightning`, catalog-checked at runtime. Live use
-remains unverified until a local key and explicit credit consent are supplied.
-Do not submit offline controls as evidence of NVIDIA inference.
-
-Deliverables prepared: working local Finance UI, MIT repository, setup and
-architecture, baseline attribution, tests, evidence export, three-minute outline,
-documentation-based platform observations. Still required before submission:
-genuine live verification/feedback, owner-approved publication/working demo URL,
-public ≤3-minute YouTube recording and final Devpost fields. Existing-project
-disclosure must include both prior compatibility work and new Finance additions.
-
----
-
-# 22 October current target: Best Apps and Agents
-
-Use [Finance checkpoint](FINANCE_CHECKPOINT_2026-10-22.md) as the current source
-of truth. Positioning: "AgentGuard Finance — Catch unsafe financial actions
-before your AI agent ships." Safe same-key retry is a passing control; new-key
-duplicate attempts and payload conflicts are distinct. Live Nemotron execution
-is BLOCKED by absent local credentials/configuration, not passed. Earlier track
-descriptions below are historical and must not be copied into final Devpost
-without updating the category and verification status.
+Follow [deployment gates](FINANCE_DEPLOYMENT_CHECKLIST.md) and
+[recording script](DEMO_SCRIPT.md). No push, deployment, migration, paid call or
+publication is implied by this draft. Recheck official rules before submission:
+https://nebiusglobalaihackathon.devpost.com/rules

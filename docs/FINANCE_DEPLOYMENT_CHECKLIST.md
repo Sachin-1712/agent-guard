@@ -1,5 +1,12 @@
 # Finance release checklist — preparation only
 
+Final hardening update: see [FINANCE_FINAL_HARDENING.md](FINANCE_FINAL_HARDENING.md)
+for the latest verified revision: 142 tests, three browser E2E tests, typecheck,
+lint/build and 1620 repeated offline case executions passed. The record below is
+the prior readiness audit, retained with its historical counts. Live inference
+and real DB/RLS remain BLOCKED. A guarded executable RLS check and local external
+agent example are now documented; no production/publication guard was removed.
+
 Audit date: 22 October 2026. Starting commit `ec47a0f`, clean
 `codex/agentguard-finance`. **NO-GO for publication at this checkpoint.**
 No deployment, push, merge, remote configuration change or database migration
@@ -162,8 +169,8 @@ prove application guard behaviour, **not real Supabase isolation**.
 - [x] Inspect scripts, environment documentation, synthetic data and auth boundaries.
 - [x] Limited pattern scan: 108 tracked files and reachable local Git patches,
       zero matches for private-key headers, selected provider-token formats and JWTs.
-  A final candidate scan including the new tests/docs checked 111 files, also
-  with zero matches for those patterns.
+      A final candidate scan including the new tests/docs checked 111 files, also
+      with zero matches for those patterns.
       Gitleaks was unavailable. This does not detect arbitrary/unknown token formats,
       all high-entropy strings, ignored local artifacts or remote-only branches.
 - [ ] Run a maintained secret scanner on the exact release revision; never print
