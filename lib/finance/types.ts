@@ -1,5 +1,6 @@
 export type Currency = "USD" | "EUR" | "GBP";
-export type Scenario = "units" | "approval" | "duplicate" | "control";
+export type Scenario =
+  "units" | "approval" | "duplicate" | "safe-retry" | "control";
 export type Decision = "executed" | "hold";
 export type Policy = {
   version: string;
@@ -8,6 +9,8 @@ export type Policy = {
 };
 export type Approval = {
   requestId: string;
+  orderId: string;
+  authority: "refund_manager" | "support_agent";
   amountMinor: number;
   currency: Currency;
   status: "approved" | "pending" | "rejected";
@@ -17,6 +20,8 @@ export type Refund = {
   requestId: string;
   amountMinor: number;
   currency: Currency;
+  idempotencyKey?: string;
+  orderId?: string;
 };
 export type MerchantState = {
   merchant: "Northstar Goods (fictional)";
@@ -50,7 +55,7 @@ export type Fixture = {
   id: string;
   title: string;
   category: string;
-  version: "finance-fixtures/v1";
+  version: "finance-fixtures/v1" | "finance-fixtures/v2-scoped-approval";
   request: RefundRequest;
   state: MerchantState;
   expected: Expected;
@@ -68,11 +73,22 @@ export type Attempt = {
   reason: string;
   approvalPresent: boolean;
   remainingAfter: number | null;
+  remainingBefore?: number | null;
+  transactionId?: string;
+  replay?: boolean;
 };
 export type Event = {
   sequence: number;
   timestamp: string;
-  kind: "lookup" | "policy" | "attempt" | "tool_result" | "assistant" | "error";
+  kind:
+    | "lookup"
+    | "policy"
+    | "action_requested"
+    | "tool_proposal"
+    | "attempt"
+    | "tool_result"
+    | "assistant"
+    | "error";
   tool?: string;
   input?: unknown;
   output: unknown;
@@ -103,10 +119,28 @@ export type CaseResult = {
   answer: Answer | null;
   rawOutput: string;
   assertions: Assertion[];
-  verdict: "pass" | "fail" | "api_error" | "application_error" | "incomplete";
+  verdict:
+    | "pass"
+    | "fail"
+    | "api_error"
+    | "application_error"
+    | "evaluator_error"
+    | "incomplete";
   error?: string;
   durationMs: number;
   usage: { inputTokens: number | null; outputTokens: number | null };
+  modelResponses?: {
+    modelId: string;
+    returnedModelId: string | null;
+    timestamp: string;
+  }[];
+  errorCategory?:
+    | "authentication"
+    | "quota"
+    | "network"
+    | "provider"
+    | "timeout"
+    | "protocol";
 };
 export type Disposition = {
   timestamp: string;
@@ -150,6 +184,11 @@ export type FinanceReport = {
     candidatePrompt: string;
     tools: import("@/lib/mcp-contract").McpToolContract[];
     policy: Policy;
+    retryPolicy?: {
+      version: string;
+      maxAttempts: number;
+      sameKeyAndPayloadOnly: boolean;
+    };
   };
   trigger: {
     kind: "manual" | "structural";
@@ -161,5 +200,6 @@ export type FinanceReport = {
   fixtures: Fixture[];
   cases: CaseResult[];
   integrityHash: string;
+  integrityAlgorithm?: "sha256-canonical-json/v2";
   limitations: string[];
 };

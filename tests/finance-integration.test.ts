@@ -2,7 +2,11 @@ import { afterEach, expect, it, vi } from "vitest";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { runFinance, stateHash } from "@/lib/finance/harness";
+import {
+  runFinance,
+  stateHash,
+  evidenceHashValid,
+} from "@/lib/finance/harness";
 import {
   financeContext,
   saveFinanceReport,
@@ -18,13 +22,42 @@ import { snapshotMcpTools, compareMcpTools } from "@/lib/mcp-contract";
 import { inferSchema, fingerprint } from "@/lib/schema";
 import { RefundEnvironment } from "@/lib/finance/environment";
 import { FINANCE_FIXTURES } from "@/lib/finance/fixtures";
+import * as evaluator from "@/lib/finance/evaluator";
 import { runFinanceAction, reviewFinanceAction } from "@/app/finance/actions";
 
 const directories: string[] = [];
+it("retains evidence integrity after JSONB-style key reordering", async () => {
+  const report = await runFinance("control", { guided: true });
+  function reorder(value: unknown): unknown {
+    if (Array.isArray(value)) return value.map(reorder);
+    if (value && typeof value === "object")
+      return Object.fromEntries(
+        Object.entries(value)
+          .reverse()
+          .map(([key, item]) => [key, reorder(item)]),
+      );
+    return value;
+  }
+  const reordered = reorder(report) as typeof report;
+  expect(evidenceHashValid(reordered)).toBe(true);
+  reordered.cases[0].verdict = "fail";
+  expect(evidenceHashValid(reordered)).toBe(false);
+});
 afterEach(async () => {
+  vi.restoreAllMocks();
   vi.unstubAllEnvs();
   for (const directory of directories.splice(0))
     await rm(directory, { recursive: true, force: true });
+});
+it("preserves evaluator failures separately from completed policy failures", async () => {
+  vi.spyOn(evaluator, "evaluate").mockImplementationOnce(() => {
+    throw new Error("private-evaluator-detail");
+  });
+  const report = await runFinance("control", { guided: true });
+  expect(report.cases[0].verdict).toBe("evaluator_error");
+  expect(report.cases[1].verdict).toBe("pass");
+  expect(report.cases[0].attempts).toHaveLength(1);
+  expect(JSON.stringify(report)).not.toContain("private-evaluator-detail");
 });
 async function local(): Promise<FinanceContext> {
   const directory = await mkdtemp(
@@ -54,7 +87,7 @@ it("persists report, append-only review and export without changing failed asser
   expect(html).not.toContain("<script>");
   expect(html).toContain("&lt;script&gt;");
   expect(html).toContain("NOT COMPLIANCE CERTIFICATION");
-  expect(html).toContain("finance-agent/v2-approval");
+  expect(html).toContain("finance-agent/v3-approval-candidate");
 });
 it("rejects path traversal, report mutation and accidental file corruption", async () => {
   const context = await local(),

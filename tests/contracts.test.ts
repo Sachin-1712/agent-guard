@@ -27,6 +27,29 @@ const base = (): McpToolContract => ({
 });
 
 describe("MCP literal contracts", () => {
+  it("detects nested declared types and output property removals", () => {
+    const a = base(),
+      b = base();
+    a.outputSchema!.properties = {
+      refund: { type: "object", properties: { amount: { type: "number" } } },
+    };
+    b.outputSchema!.properties = {
+      refund: { type: "object", properties: { amount: { type: "string" } } },
+    };
+    expect(compareMcpTools([a], [b]).verdict).toBe("breaking");
+    b.outputSchema!.properties = {};
+    expect(compareMcpTools([a], [b]).verdict).toBe("breaking");
+  });
+  it("treats wider output enums as breaking and narrower ones as compatible", () => {
+    const a = base(),
+      b = base();
+    a.outputSchema!.properties = { status: { type: "string", enum: ["paid"] } };
+    b.outputSchema!.properties = {
+      status: { type: "string", enum: ["paid", "pending"] },
+    };
+    expect(compareMcpTools([a], [b]).verdict).toBe("breaking");
+    expect(compareMcpTools([b], [a]).verdict).toBe("compatible");
+  });
   it("reproduces the legacy false negative and fixes declared type comparison", () => {
     const a = base(),
       b = base();

@@ -8,7 +8,7 @@ import {
 } from "node:fs/promises";
 import path from "node:path";
 import { createClient } from "@/lib/supabase/server";
-import { stateHash } from "./harness";
+import { evidenceHashValid } from "./harness";
 import type { Disposition, FinanceReport } from "./types";
 
 export type FinanceContext =
@@ -58,10 +58,7 @@ export async function saveFinanceReport(
   context: FinanceContext,
   report: FinanceReport,
 ) {
-  if (
-    !validId(report.id) ||
-    report.integrityHash !== stateHash({ ...report, integrityHash: "" })
-  )
+  if (!validId(report.id) || !evidenceHashValid(report))
     throw new Error("Invalid evidence integrity");
   if (context.kind === "supabase") {
     const { error } = await context.client
@@ -112,7 +109,7 @@ export async function loadFinanceReport(
     if (
       report.id !== id ||
       report.format !== "agentguard-finance/v1" ||
-      report.integrityHash !== stateHash({ ...report, integrityHash: "" })
+      !evidenceHashValid(report)
     )
       throw new Error("Evidence integrity check failed");
     return { report, reviews: (reviews ?? []) as Disposition[] };
@@ -123,7 +120,8 @@ export async function loadFinanceReport(
   const report = JSON.parse(await readFile(file, "utf8")) as FinanceReport;
   if (
     report.format !== "agentguard-finance/v1" ||
-    report.integrityHash !== stateHash({ ...report, integrityHash: "" })
+    report.id !== id ||
+    !evidenceHashValid(report)
   )
     throw new Error("Evidence integrity check failed");
   let text = "";

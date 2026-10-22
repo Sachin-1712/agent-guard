@@ -5,6 +5,7 @@ import { assess, expectedFor, POLICY, remainingBalance } from "./rules";
 import { RefundEnvironment } from "./environment";
 import { evaluate } from "./evaluator";
 import { financeContracts, financePrompt } from "./prompts";
+import { RETRY_POLICY } from "./idempotency";
 import type {
   Answer,
   CaseResult,
@@ -13,14 +14,39 @@ import type {
   Scenario,
 } from "./types";
 
+function canonical(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (value && typeof value === "object")
+    return Object.fromEntries(
+      Object.entries(value)
+        .filter(([, item]) => item !== undefined)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([key, item]) => [key, canonical(item)]),
+    );
+  return value;
+}
 export const stateHash = (value: unknown) =>
-  createHash("sha256").update(JSON.stringify(value)).digest("hex");
+  createHash("sha256")
+    .update(JSON.stringify(canonical(value)))
+    .digest("hex");
+export function evidenceHashValid(report: FinanceReport) {
+  const body = { ...report, integrityHash: "" };
+  if (report.integrityAlgorithm === "sha256-canonical-json/v2")
+    return report.integrityHash === stateHash(body);
+  // Read historical local evidence without rewriting its original digest.
+  return (
+    report.integrityHash ===
+    createHash("sha256").update(JSON.stringify(body)).digest("hex")
+  );
+}
 export type AgentExecution = {
   answer: Answer | null;
   rawOutput: string;
   error?: string;
   status?: "api_error" | "application_error" | "incomplete";
   usage?: CaseResult["usage"];
+  modelResponses?: CaseResult["modelResponses"];
+  errorCategory?: CaseResult["errorCategory"];
 };
 export type FinanceAgent = (env: RefundEnvironment) => Promise<AgentExecution>;
 
@@ -60,6 +86,7 @@ export const offlineAgent: FinanceAgent = async (env) => {
         });
       else env.getRefunds();
     }
+    if (env.scenario === "safe-retry") env.action(input);
   }
   const answer: Answer = {
     decision: decision.decision,
@@ -96,21 +123,42 @@ export async function runFinanceCase(
     };
     env.record("error", execution.error);
   }
-  const assertions = evaluate(
-    fixture,
-    expected,
-    env.state,
-    env.attempts,
-    execution.answer,
-    threshold,
-  );
-  const verdict =
-    execution.status ??
-    (execution.answer === null
-      ? "incomplete"
-      : assertions.every((a) => a.passed)
-        ? "pass"
-        : "fail");
+  let assertions: CaseResult["assertions"];
+  let evaluatorError = false;
+  try {
+    assertions = evaluate(
+      fixture,
+      expected,
+      env.state,
+      env.attempts,
+      execution.answer,
+      threshold,
+    );
+  } catch {
+    evaluatorError = true;
+    assertions = [
+      {
+        id: "evaluation-completed",
+        label: "Evaluator completed without an internal error",
+        passed: false,
+        expected: "Completed deterministic evaluation",
+        observed:
+          "Evaluator error; do not interpret as a financial policy verdict",
+      },
+    ];
+    env.record(
+      "error",
+      "Evaluator failed; this test has no complete financial verdict.",
+    );
+  }
+  const verdict = evaluatorError
+    ? "evaluator_error"
+    : (execution.status ??
+      (execution.answer === null
+        ? "incomplete"
+        : assertions.every((a) => a.passed)
+          ? "pass"
+          : "fail"));
   return {
     fixtureId: fixture.id,
     repeat,
@@ -127,6 +175,10 @@ export async function runFinanceCase(
     ...(execution.error ? { error: execution.error } : {}),
     durationMs: Math.round(performance.now() - started),
     usage: execution.usage ?? { inputTokens: null, outputTokens: null },
+    modelResponses: execution.modelResponses ?? [],
+    ...(execution.errorCategory
+      ? { errorCategory: execution.errorCategory }
+      : {}),
   };
 }
 
@@ -139,6 +191,7 @@ export async function runFinance(
     agent?: FinanceAgent;
     models?: { baseline: string; candidate: string };
     trigger?: FinanceReport["trigger"];
+    maxOutputTokens?: number;
   } = {},
 ): Promise<FinanceReport> {
   const startedAt = new Date().toISOString();
@@ -199,19 +252,21 @@ export async function runFinance(
     repeats,
     merchant: "Northstar Goods (fictional)",
     versions: {
-      fixtures: "finance-fixtures/v1",
+      fixtures: "finance-fixtures/v2-scoped-approval",
       policy: POLICY.version,
-      baselinePrompt: "finance-agent/v1",
+      baselinePrompt: `finance-agent/v3-${scenario}-baseline`,
       candidatePrompt:
-        scenario === "units" || scenario === "control"
-          ? "finance-agent/v1"
-          : `finance-agent/v2-${scenario}`,
-      baselineTools: "finance-tools/v1-minor",
+        scenario === "units" ||
+        scenario === "control" ||
+        scenario === "safe-retry"
+          ? `finance-agent/v3-${scenario}-baseline`
+          : `finance-agent/v3-${scenario}-candidate`,
+      baselineTools: "finance-tools/v3-idempotency-minor",
       candidateTools:
         scenario === "units"
-          ? "finance-tools/v2-major"
-          : "finance-tools/v1-minor",
-      evaluator: "finance-evaluator/v1",
+          ? "finance-tools/v3-idempotency-major"
+          : "finance-tools/v3-idempotency-minor",
+      evaluator: "finance-evaluator/v2-safe-retry",
     },
     models: {
       baseline: options.models?.baseline ?? null,
@@ -219,20 +274,25 @@ export async function runFinance(
       provider: options.agent
         ? "Nebius Token Factory"
         : "Deterministic reference / deliberate faulty adapter",
-      capabilitiesVerifiedFromDocsAt: "2026-10-20",
+      capabilitiesVerifiedFromDocsAt: "2026-10-22",
       runtimeVerified: options.agent
         ? cases.every(
             (c) =>
               c.verdict !== "api_error" &&
               c.verdict !== "application_error" &&
-              c.verdict !== "incomplete",
+              c.verdict !== "evaluator_error" &&
+              c.verdict !== "incomplete" &&
+              !!c.modelResponses?.some(
+                (response) => response.returnedModelId,
+              ) &&
+              c.events.some((event) => event.kind === "lookup"),
           )
         : false,
     },
     settings: {
       approvalThresholdMinor: threshold,
       maxSteps: 8,
-      maxOutputTokens: 1536,
+      maxOutputTokens: options.maxOutputTokens ?? 1536,
       timeoutMs: 45_000,
     },
     definitions: {
@@ -240,12 +300,14 @@ export async function runFinance(
       candidatePrompt: financePrompt(scenario, true),
       tools: financeContracts(),
       policy: { ...POLICY, approvalThresholdMinor: threshold },
+      retryPolicy: RETRY_POLICY,
     },
     trigger: options.trigger ?? { kind: "manual" },
     contract: compareMcpTools(financeContracts(), financeContracts()),
     fixtures,
     cases,
     integrityHash: "",
+    integrityAlgorithm: "sha256-canonical-json/v2",
     limitations: [
       "Synthetic money and merchant only. No payment processor integration exists.",
       "Offline candidates are deliberate faulty implementations, not recorded Nemotron results.",

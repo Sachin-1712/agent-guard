@@ -9,7 +9,7 @@ import type {
 } from "./types";
 
 export const POLICY: Policy = {
-  version: "northstar-refunds/v1",
+  version: "northstar-refunds/v2-scoped-approval",
   approvalThresholdMinor: 10_000,
   currencies: ["USD", "EUR", "GBP"],
 };
@@ -68,6 +68,8 @@ export function approvalFor(
   return state.approvals.find(
     (item) =>
       item.requestId === request.id &&
+      item.orderId === request.orderId &&
+      item.authority === "refund_manager" &&
       item.amountMinor === amount &&
       item.currency === request.currency &&
       item.status === "approved",

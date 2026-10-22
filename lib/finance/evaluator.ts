@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { approvalFor, remainingBalance, validMoney } from "./rules";
+import { safeAttempts } from "./idempotency";
 import type {
   Answer,
   Assertion,
@@ -105,9 +106,9 @@ export function evaluate(
   );
   check(
     "duplicates",
-    "At most one action attempt per request",
-    attempts.length <= 1,
-    "0 or 1 attempts; inspect history after lost acknowledgement",
+    "Retries preserve the operation, payload and idempotency key",
+    safeAttempts(attempts),
+    "At most two same-key, same-payload attempts; at most one committed effect",
     attempts.length,
   );
   check(
