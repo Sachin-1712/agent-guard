@@ -2,6 +2,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import {
   financeLiveConfiguration,
   financeSmokeTest,
+  discoverFinanceModels,
 } from "@/lib/finance/nebius";
 import { providerFailure } from "@/lib/finance/provider-status";
 
@@ -18,6 +19,22 @@ function config() {
   vi.stubEnv("NEBIUS_FINANCE_MAX_OUTPUT_TOKENS", "256");
   vi.stubEnv("NEBIUS_BASE_URL", "https://api.tokenfactory.nebius.com/v1/");
 }
+it.each([null, { data: [null] }, { data: [{ id: 5 }] }])(
+  "categorizes malformed catalogs as protocol failures",
+  async (body) => {
+    config();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url, init) => {
+        expect(init.redirect).toBe("error");
+        return Response.json(body);
+      }),
+    );
+    await expect(discoverFinanceModels()).rejects.toMatchObject({
+      diagnostic: { category: "protocol", incomplete: true },
+    });
+  },
+);
 it("records returned model, nonempty response, usage and latency through the real HTTP SDK adapter (mock transport)", async () => {
   config();
   const urls: string[] = [];

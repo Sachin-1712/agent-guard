@@ -15,12 +15,15 @@
     "demo:live": "npm run demo -- --live",
     "finance:demo": "tsx --env-file-if-exists=.env.local demo/finance-verify.ts",
     "finance:verify": "npm run finance:demo -- --live",
+    "finance:external": "tsx demo/finance-external-demo.ts",
+    "finance:rls": "tsx --env-file-if-exists=.env.local scripts/finance-rls-check.ts",
+    "finance:controls": "tsx scripts/finance-offline-check.ts",
     "demo:legacy": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types demo/agent-drift-demo.mts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit",
-    "check": "npm run test && npm run lint && npm run build"
+    "check": "npm run typecheck && npm run lint && npm test && npm run finance:controls && npm run build"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.97",

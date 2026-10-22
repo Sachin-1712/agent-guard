@@ -165,6 +165,7 @@ export type FinanceReport = {
     baselineTools: string;
     candidateTools: string;
     evaluator: string;
+    agents?: { baseline: string; candidate: string };
   };
   models: {
     baseline: string | null;
@@ -175,9 +176,9 @@ export type FinanceReport = {
   };
   settings: {
     approvalThresholdMinor: number;
-    maxSteps: number;
-    maxOutputTokens: number;
-    timeoutMs: number;
+    maxSteps: number | null;
+    maxOutputTokens: number | null;
+    timeoutMs: number | null;
   };
   definitions: {
     baselinePrompt: string;

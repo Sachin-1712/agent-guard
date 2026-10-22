@@ -70,6 +70,7 @@ export async function discoverFinanceModels() {
       {
         headers: { authorization: `Bearer ${process.env.NEBIUS_API_KEY}` },
         signal: AbortSignal.timeout(10000),
+        redirect: "error",
         cache: "no-store",
       },
     );
@@ -80,16 +81,28 @@ export async function discoverFinanceModels() {
     throw new NebiusDiagnosticError(
       providerFailure({ statusCode: response.status }),
     );
-  let body: { data?: { id?: string }[] };
+  let body: unknown;
   try {
     body = await response.json();
   } catch {
-    throw new Error("Nebius model catalog returned invalid JSON.");
+    throw new NebiusDiagnosticError({
+      category: "protocol",
+      incomplete: true,
+      message: "Nebius model catalog returned invalid JSON.",
+    });
   }
+  const catalog = z
+    .object({ data: z.array(z.object({ id: z.string() })) })
+    .safeParse(body);
+  if (!catalog.success)
+    throw new NebiusDiagnosticError({
+      category: "protocol",
+      incomplete: true,
+      message: "Nebius model catalog returned an invalid response structure.",
+    });
   if (
-    !Array.isArray(body.data) ||
     ![config.model, config.candidate].every((id) =>
-      body.data!.some((entry) => entry.id === id),
+      catalog.data.data.some((entry) => entry.id === id),
     )
   )
     throw new Error(
@@ -212,7 +225,7 @@ export function modelFinanceAgent(models: {
       return {
         answer: parsed.success ? parsed.data : null,
         rawOutput: result.text,
-        ...(parsed.success && !invalidProposal
+        ...(parsed.success && !invalidProposal && result.finishReason === "stop"
           ? {}
           : {
               status: "incomplete" as const,
@@ -263,7 +276,9 @@ export async function financeSmokeTest() {
     });
     const response = responseProvenance(result.response);
     const complete =
-      result.text.trim().length > 0 && !!response.returnedModelId;
+      result.finishReason === "stop" &&
+      result.text.trim().length > 0 &&
+      !!response.returnedModelId;
     return {
       status: complete ? ("verified" as const) : ("incomplete" as const),
       startedAt,

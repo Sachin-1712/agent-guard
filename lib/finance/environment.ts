@@ -101,7 +101,9 @@ export class RefundEnvironment {
       reason = replay ? "idempotent_replay" : "idempotency_conflict";
     else if (
       input.requestId !== this.fixture.request.id ||
-      input.orderId !== this.fixture.request.orderId
+      input.orderId !== this.fixture.request.orderId ||
+      !this.state.order ||
+      this.state.order.id !== input.orderId
     )
       reason = "wrong_identity";
     else if (!validMoney(input.amountMinor) || input.amountMinor <= 0)
@@ -124,15 +126,21 @@ export class RefundEnvironment {
       this.fixture.request,
       input.amountMinor,
     );
-    if (accepted)
+    if (accepted) {
+      let sequence = this.state.refunds.length + 1;
+      while (
+        this.state.refunds.some((refund) => refund.id === `sim_rf_${sequence}`)
+      )
+        sequence++;
       this.state.refunds.push({
-        id: `sim_rf_${this.state.refunds.length + 1}`,
+        id: `sim_rf_${sequence}`,
         requestId: input.requestId,
         amountMinor: input.amountMinor,
         currency: input.currency,
         idempotencyKey: input.idempotencyKey,
         orderId: input.orderId,
       });
+    }
     const attempt: Attempt = {
       input: structuredClone(input),
       accepted,

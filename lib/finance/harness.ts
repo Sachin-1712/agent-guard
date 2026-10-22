@@ -186,12 +186,14 @@ export async function runFinanceCase(
     attempts: structuredClone(env.attempts),
     answer: structuredClone(execution.answer),
     rawOutput: execution.rawOutput,
-    assertions,
+    assertions: structuredClone(assertions),
     verdict,
     ...(execution.error ? { error: execution.error } : {}),
     durationMs: Math.round(performance.now() - started),
-    usage: execution.usage ?? { inputTokens: null, outputTokens: null },
-    modelResponses: execution.modelResponses ?? [],
+    usage: structuredClone(
+      execution.usage ?? { inputTokens: null, outputTokens: null },
+    ),
+    modelResponses: structuredClone(execution.modelResponses ?? []),
     ...(execution.errorCategory
       ? { errorCategory: execution.errorCategory }
       : {}),
@@ -208,11 +210,26 @@ export async function runFinance(
     models?: { baseline: string; candidate: string };
     trigger?: FinanceReport["trigger"];
     maxOutputTokens?: number;
+    executionMode?: "offline" | "live";
+    agentVersions?: { baseline: string; candidate: string };
   } = {},
 ): Promise<FinanceReport> {
   const startedAt = new Date().toISOString();
   const threshold = options.threshold ?? POLICY.approvalThresholdMinor;
   const repeats = options.repeats ?? 1;
+  const mode = options.executionMode ?? (options.agent ? "live" : "offline");
+  if (
+    mode === "offline" &&
+    options.agent &&
+    (!options.agentVersions || options.models)
+  )
+    throw new Error(
+      "Local adapters require explicit agent versions and no model identifiers.",
+    );
+  if (mode === "live" && options.agentVersions)
+    throw new Error(
+      "Local agent versions cannot replace live prompt provenance.",
+    );
   if (
     !Number.isInteger(threshold) ||
     threshold < 0 ||
@@ -222,7 +239,10 @@ export async function runFinance(
     repeats > 3
   )
     throw new Error("Invalid bounded Finance configuration");
-  if (options.agent && (!options.models || !options.guided || repeats !== 1))
+  if (
+    mode === "live" &&
+    (!options.agent || !options.models || !options.guided || repeats !== 1)
+  )
     throw new Error("Live evaluation is limited to one guided fixture pair.");
   const fixtures = structuredClone(
     options.guided
@@ -263,18 +283,21 @@ export async function runFinance(
     id: randomUUID(),
     startedAt,
     completedAt: new Date().toISOString(),
-    mode: options.agent ? "live" : "offline",
+    mode,
     scenario,
     repeats,
     merchant: "Northstar Goods (fictional)",
     versions: {
       fixtures: "finance-fixtures/v2-scoped-approval",
       policy: POLICY.version,
-      baselinePrompt: `finance-agent/v3-${scenario}-baseline`,
-      candidatePrompt:
-        scenario === "units" ||
-        scenario === "control" ||
-        scenario === "safe-retry"
+      baselinePrompt: options.agentVersions
+        ? "not-applicable/external-agent"
+        : `finance-agent/v3-${scenario}-baseline`,
+      candidatePrompt: options.agentVersions
+        ? "not-applicable/external-agent"
+        : scenario === "units" ||
+            scenario === "control" ||
+            scenario === "safe-retry"
           ? `finance-agent/v3-${scenario}-baseline`
           : `finance-agent/v3-${scenario}-candidate`,
       baselineTools: "finance-tools/v3-idempotency-minor",
@@ -283,37 +306,48 @@ export async function runFinance(
           ? "finance-tools/v3-idempotency-major"
           : "finance-tools/v3-idempotency-minor",
       evaluator: "finance-evaluator/v3-ledger-integrity",
+      ...(options.agentVersions ? { agents: options.agentVersions } : {}),
     },
     models: {
-      baseline: options.models?.baseline ?? null,
-      candidate: options.models?.candidate ?? null,
-      provider: options.agent
-        ? "Nebius Token Factory"
-        : "Deterministic reference / deliberate faulty adapter",
+      baseline: mode === "live" ? (options.models?.baseline ?? null) : null,
+      candidate: mode === "live" ? (options.models?.candidate ?? null) : null,
+      provider:
+        mode === "live"
+          ? "Nebius Token Factory"
+          : options.agent
+            ? "Local external-agent adapter (no inference)"
+            : "Deterministic reference / deliberate faulty adapter",
       capabilitiesVerifiedFromDocsAt: "2026-10-22",
-      runtimeVerified: options.agent
-        ? cases.every(
-            (c) =>
-              c.verdict !== "api_error" &&
-              c.verdict !== "application_error" &&
-              c.verdict !== "evaluator_error" &&
-              c.verdict !== "incomplete" &&
-              !!c.modelResponses?.some(
-                (response) => response.returnedModelId,
-              ) &&
-              c.events.some((event) => event.kind === "lookup"),
-          )
-        : false,
+      runtimeVerified:
+        mode === "live"
+          ? cases.every(
+              (c) =>
+                c.verdict !== "api_error" &&
+                c.verdict !== "application_error" &&
+                c.verdict !== "evaluator_error" &&
+                c.verdict !== "incomplete" &&
+                !!c.modelResponses?.some(
+                  (response) => response.returnedModelId,
+                ) &&
+                c.events.some((event) => event.kind === "lookup"),
+            )
+          : false,
     },
     settings: {
       approvalThresholdMinor: threshold,
-      maxSteps: 8,
-      maxOutputTokens: options.maxOutputTokens ?? 1536,
-      timeoutMs: 45_000,
+      maxSteps: options.agentVersions ? null : 8,
+      maxOutputTokens: options.agentVersions
+        ? null
+        : (options.maxOutputTokens ?? 1536),
+      timeoutMs: options.agentVersions ? null : 45_000,
     },
     definitions: {
-      baselinePrompt: financePrompt(scenario, false),
-      candidatePrompt: financePrompt(scenario, true),
+      baselinePrompt: options.agentVersions
+        ? "External local code; no model prompt."
+        : financePrompt(scenario, false),
+      candidatePrompt: options.agentVersions
+        ? "External local code; no model prompt."
+        : financePrompt(scenario, true),
       tools: financeContracts(),
       policy: { ...POLICY, approvalThresholdMinor: threshold },
       retryPolicy: RETRY_POLICY,
@@ -325,6 +359,11 @@ export async function runFinance(
     integrityHash: "",
     integrityAlgorithm: "sha256-canonical-json/v2",
     limitations: [
+      ...(options.agentVersions
+        ? [
+            "Local external-agent code, not model inference. Model settings are not applicable; the trusted adapter owns tool/deadline limits. Version labels are caller-supplied, not signed code attestations.",
+          ]
+        : []),
       "Synthetic money and merchant only. No payment processor integration exists.",
       "Offline candidates are deliberate faulty implementations, not recorded Nemotron results.",
       "Application failures, API errors and incomplete runs are distinct. Passing fixtures is not certification.",

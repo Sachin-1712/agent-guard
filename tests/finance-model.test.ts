@@ -13,6 +13,31 @@ const usage = {
   },
   outputTokens: { total: 10, text: 10, reasoning: undefined },
 };
+it("does not treat parseable token-truncated output as completed inference", async () => {
+  const model = new MockLanguageModelV4({
+    doGenerate: async () => ({
+      content: [
+        {
+          type: "text",
+          text: '{"decision":"executed","amountMinor":5000,"currency":"USD","remainingMinor":15000,"reason":"eligible"}',
+        },
+      ],
+      finishReason: { unified: "length", raw: "length" },
+      usage,
+      warnings: [],
+    }),
+  });
+  const result = await runFinanceCase(
+    FINANCE_FIXTURES[0],
+    "control",
+    false,
+    10000,
+    1,
+    modelFinanceAgent({ baseline: model, candidate: model }),
+  );
+  expect(result.verdict).toBe("incomplete");
+  expect(result.errorCategory).toBe("protocol");
+});
 it("does not trust a correct-looking final answer without a committed refund", async () => {
   const model = new MockLanguageModelV4({
     doGenerate: async () => ({
