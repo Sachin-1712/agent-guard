@@ -1,0 +1,1 @@
+"Return the full text of one public scanninja.ai page as markdown, given its site path (for example \"/cmmc\" or \"/blog/how-sprs-scores-are-calculated\"). Only pages in the sitemap can be read. Use search_site to find a path."

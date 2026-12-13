@@ -1,0 +1,1 @@
+"Get auto-recharge configuration for credits. Returns {enabled, trigger_value, action_value}."

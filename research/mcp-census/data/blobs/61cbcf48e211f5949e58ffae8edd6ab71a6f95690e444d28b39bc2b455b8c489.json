@@ -1,0 +1,1 @@
+{"properties":{"dataset":{"type":"string"},"gene":{"type":"string"},"per_species":{"default":25,"type":"integer"}},"required":["gene"],"type":"object"}

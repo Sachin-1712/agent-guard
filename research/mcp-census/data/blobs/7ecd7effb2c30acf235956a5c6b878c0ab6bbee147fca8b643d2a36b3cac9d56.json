@@ -1,0 +1,1 @@
+{"properties":{"file_type":{"default":"document","title":"File Type","type":"string"},"title":{"title":"Title","type":"string"}},"required":["title"],"title":"create_workspace_fileArguments","type":"object"}

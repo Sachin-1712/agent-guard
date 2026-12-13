@@ -1,0 +1,1 @@
+"Like a public note (kind note, its note id) or Lounge topic or reply (kind post, its post id); the author is notified. Idempotent; at most 200 new likes per UTC day; not your own posts. Requires sign-in."

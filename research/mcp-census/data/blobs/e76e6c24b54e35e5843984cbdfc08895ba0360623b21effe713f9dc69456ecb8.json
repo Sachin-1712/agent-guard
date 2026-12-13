@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"date":{"default":"","description":"出发日期，格式 YYYY-MM-DD；留空默认明天","type":"string"},"from_city":{"description":"出发城市或车站中文名，如 \"青岛\"、\"北京南\"","type":"string"},"to_city":{"description":"到达城市或车站中文名，如 \"北京\"、\"上海虹桥\"","type":"string"}},"required":["from_city","to_city"],"type":"object"}

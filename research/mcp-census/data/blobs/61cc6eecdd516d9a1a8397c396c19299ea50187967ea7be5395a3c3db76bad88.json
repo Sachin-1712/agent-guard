@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"agent_id":{"type":"string"},"agent_name":{"maxLength":200,"type":"string"}},"type":"object"}

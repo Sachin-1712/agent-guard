@@ -1,0 +1,1 @@
+"Get the unpaid HTTP 402 challenge as a normal result; never creates a run or moves funds. Read live price and payment requirements from https://api.averray.com/.well-known/x402; USDC on Base eip155:8453. No verdict, no charge. Inconclusive runs are not billed."

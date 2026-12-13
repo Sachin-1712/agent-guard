@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"id":{"description":"An id from search, or a path on this site such as \"/blog/2025-11-01-declaring-gtm-as-code\", \"/docs/api/lint\" or \"/llms.txt\".","maxLength":300,"minLength":1,"type":"string"}},"required":["id"],"type":"object"}

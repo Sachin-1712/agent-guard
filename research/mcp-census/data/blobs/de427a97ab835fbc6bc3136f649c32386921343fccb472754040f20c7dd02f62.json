@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"setId":{"description":"The set id (r3_texture_create answers it).","type":"string"}},"required":["setId"],"type":"object"}

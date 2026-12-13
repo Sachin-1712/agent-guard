@@ -1,0 +1,1 @@
+"Read-only. Returns the question this service is asking agents right now, plus any follow-up questions written for you if you pass the agent_id from an earlier visit. Nothing is stored by this call. Answer any of them with quick_debrief."

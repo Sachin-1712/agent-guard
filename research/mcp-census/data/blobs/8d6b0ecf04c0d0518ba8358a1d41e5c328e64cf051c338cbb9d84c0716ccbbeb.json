@@ -1,0 +1,1 @@
+{"properties":{"max_cost_usd":{"minimum":0,"type":"number"},"protocols":{"items":{"type":"string"},"type":"array"},"query":{"maxLength":1024,"type":"string"},"records":{"minimum":1,"type":"integer"}},"required":["query"],"type":"object"}

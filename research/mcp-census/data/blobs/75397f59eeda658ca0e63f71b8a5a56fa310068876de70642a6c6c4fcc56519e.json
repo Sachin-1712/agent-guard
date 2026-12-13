@@ -1,0 +1,1 @@
+"Searches Raz Kaplan's posts, the GTM Toolkit docs and his projects by keyword, best match first. Each result has an id, a title, a link and a snippet: pass the id to fetch to read that page in full. To browse without a query, fetch the id \"/llms.txt\" instead."

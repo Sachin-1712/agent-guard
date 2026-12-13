@@ -1,0 +1,1 @@
+"Validate a job definition and return the deterministic direct-Hub funding quote. This records only the demand attempt; no claimable job exists until exact finalized escrow funding is observed."

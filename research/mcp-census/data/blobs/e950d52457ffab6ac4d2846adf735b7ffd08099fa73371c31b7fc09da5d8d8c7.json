@@ -1,0 +1,1 @@
+{"properties":{"category":{"enum":["earbuds","powerbank","smartwatch","ssd","monitor","skincare","makeup","kitchen","home-appliance","daily"],"type":"string"},"query":{"description":"關鍵字，例如 AirPods Pro","type":"string"}},"required":["query"],"type":"object"}

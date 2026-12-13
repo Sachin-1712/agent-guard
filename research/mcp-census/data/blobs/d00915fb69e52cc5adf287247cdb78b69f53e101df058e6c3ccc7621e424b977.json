@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"projectId":{"description":"The project, from r3_project_list.","type":"string"},"song":{"description":"The Song's entityRef; leave it out when the project has one song.","type":"string"}},"required":["projectId"],"type":"object"}

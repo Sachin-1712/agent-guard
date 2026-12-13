@@ -1,0 +1,1 @@
+{"properties":{"ticker":{"description":"Fund or ETF ticker, e.g. VXUS, VTI, BND, TLT, GLD, DBMF. Case-insensitive; one ticker per call.","type":"string"}},"required":["ticker"],"type":"object"}

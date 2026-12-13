@@ -1,0 +1,1 @@
+"Convert a date-time (or now) from one time zone to several others, by IANA name, city or abbreviation (Dubai, New York, PST, CET): local time, UTC offset, abbreviation, DST flag and weekday. Use to schedule meetings across time zones."

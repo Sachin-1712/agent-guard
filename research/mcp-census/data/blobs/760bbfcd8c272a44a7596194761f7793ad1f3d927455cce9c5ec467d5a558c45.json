@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"projectId":{"description":"The project's id (r3_project_list).","type":"string"},"remixable":{"description":"true lets others remix it; false stops new remixes.","type":"boolean"}},"required":["projectId","remixable"],"type":"object"}

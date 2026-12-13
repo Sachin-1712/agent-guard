@@ -1,0 +1,1 @@
+"Gets one deal by the dealId that find_deals_nearby or get_location returns: what it gives, its conditions, how often one shopper can use it, and its terms. Use it to answer questions about a single deal; a shopper uses the deal in person by showing it in the yWaldo app at checkout."

@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"limit":{"description":"How many to return, 1 to 25. Defaults to 10.","type":"number"},"onlyFreeNow":{"description":"Only those free right now. Defaults to all of them.","type":"boolean"}},"type":"object"}

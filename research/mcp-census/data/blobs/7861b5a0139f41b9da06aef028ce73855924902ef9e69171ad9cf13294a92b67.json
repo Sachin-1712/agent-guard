@@ -1,0 +1,1 @@
+"Run the same Schedule B parser on title commitment text (for example text a client copied or OCR'd from a commitment). Returns the exceptions as stated with their recording data and relative line order. Extraction only."

@@ -1,0 +1,1 @@
+"Reset the account's business profile.\n\n        Deletes the account-level profile (shared across all workspaces) and\n        all related employees, products, competitors, sources, and\n        recommendations. Workspaces, boards, agents, and sent invites survive.\n        Owner-only and destructive.\n        "

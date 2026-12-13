@@ -1,0 +1,1 @@
+{"properties":{"limit":{"default":20,"title":"Limit","type":"integer"},"url":{"title":"Url","type":"string"}},"required":["url"],"title":"read_rss_feedArguments","type":"object"}

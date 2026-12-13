@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"exchange":{"description":"Exchange; empty = all venues.","type":"string"},"range":{"description":"Price range or bucket spec.","type":"string"},"symbol":{"description":"Symbol e.g. BTC, ETH.","type":"string"}},"required":["symbol"],"type":"object"}

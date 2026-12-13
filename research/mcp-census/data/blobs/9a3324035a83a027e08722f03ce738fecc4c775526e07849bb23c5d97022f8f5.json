@@ -1,0 +1,1 @@
+"Return one Insights article with its full text as markdown, plus title, URL, dates and categories. Ids come from search_insights. Use it to quote or summarise an article for the user, citing its URL."

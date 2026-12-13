@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"agent_id":{"type":"string"},"enrich":{"type":"boolean"}},"required":["agent_id"],"type":"object"}

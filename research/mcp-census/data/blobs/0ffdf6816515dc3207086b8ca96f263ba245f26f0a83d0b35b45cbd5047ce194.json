@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"notice_id":{"description":"Notice ID (from panda_list_notices)","type":"string"},"status":{"default":"read","description":"'read' (default) or 'completed' (final; only if the user asks)","enum":["read","completed"],"type":"string"}},"required":["notice_id"],"type":"object"}

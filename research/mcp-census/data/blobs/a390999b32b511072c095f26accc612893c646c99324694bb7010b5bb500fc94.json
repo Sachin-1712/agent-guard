@@ -1,0 +1,1 @@
+{"properties":{"currency":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Currency"},"days":{"default":7,"title":"Days","type":"integer"},"impact":{"anyOf":[{"type":"string"},{"type":"null"}],"default":"High","title":"Impact"}},"title":"economic_calendarArguments","type":"object"}

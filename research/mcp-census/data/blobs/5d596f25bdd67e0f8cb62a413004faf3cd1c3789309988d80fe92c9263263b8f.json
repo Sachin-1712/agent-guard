@@ -1,0 +1,1 @@
+"Force an immediate sync of the workspace's Google Calendar.\n\n        Pulls the latest events from connected Google Calendar integrations into\n        the upcoming_meetings table. The dispatcher also runs this automatically.\n        "

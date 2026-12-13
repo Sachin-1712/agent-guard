@@ -1,0 +1,1 @@
+{"properties":{"chromosome":{"type":"string"},"end":{"type":"integer"},"group":{"type":"string"},"max_genes":{"default":60,"type":"integer"},"panel":{"type":"string"},"species":{"type":"string"},"start":{"type":"integer"},"trait":{"type":"string"}},"required":["chromosome","end","species","start"],"type":"object"}

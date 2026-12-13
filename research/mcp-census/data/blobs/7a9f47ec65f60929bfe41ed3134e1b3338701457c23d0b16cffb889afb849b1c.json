@@ -1,0 +1,1 @@
+{"properties":{"buys_sells_only":{"default":false,"title":"Buys Sells Only","type":"boolean"},"limit":{"default":20,"title":"Limit","type":"integer"},"ticker":{"title":"Ticker","type":"string"}},"required":["ticker"],"title":"insider_tradesArguments","type":"object"}

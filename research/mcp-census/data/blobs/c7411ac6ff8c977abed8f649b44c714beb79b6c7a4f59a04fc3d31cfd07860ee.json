@@ -1,0 +1,1 @@
+{"properties":{"chain":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Chain"},"limit":{"default":10,"title":"Limit","type":"integer"},"q":{"title":"Q","type":"string"}},"required":["q"],"title":"dex_pairsArguments","type":"object"}

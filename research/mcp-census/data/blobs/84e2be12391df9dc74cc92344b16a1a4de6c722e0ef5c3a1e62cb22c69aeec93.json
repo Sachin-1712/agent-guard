@@ -1,0 +1,1 @@
+{"properties":{"intent":{"description":"Communication intent to display in Mandarin characters and Pinyin to the massage therapist","enum":["lighter-pressure","stronger-pressure","focus-neck-shoulders","avoid-lower-back","no-cupping-scraping"],"type":"string"}},"required":["intent"],"type":"object"}

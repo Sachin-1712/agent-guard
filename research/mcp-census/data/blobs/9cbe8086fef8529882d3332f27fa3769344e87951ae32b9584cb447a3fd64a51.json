@@ -1,0 +1,1 @@
+{"properties":{"address":{"title":"Address","type":"string"},"chains":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Chains"},"tokens":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Tokens"}},"required":["address"],"title":"evm_wallet_balanceArguments","type":"object"}

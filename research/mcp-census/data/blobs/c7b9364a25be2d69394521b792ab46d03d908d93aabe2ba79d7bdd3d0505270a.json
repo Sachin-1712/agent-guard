@@ -1,0 +1,1 @@
+{"properties":{"chain":{"default":"ethereum","title":"Chain","type":"string"},"owner":{"title":"Owner","type":"string"},"spender":{"title":"Spender","type":"string"},"token":{"title":"Token","type":"string"}},"required":["owner","spender","token"],"title":"erc20_allowanceArguments","type":"object"}

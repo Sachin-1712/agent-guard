@@ -1,0 +1,1 @@
+{"properties":{"all_fresh":{"type":"boolean"},"items":{"type":"array"},"status":{"type":"string"},"surfaces":{"type":"array"}},"required":["status"],"type":"object"}

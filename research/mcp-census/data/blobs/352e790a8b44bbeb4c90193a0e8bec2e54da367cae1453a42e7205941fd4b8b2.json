@@ -1,0 +1,1 @@
+{"properties":{"dataset":{"type":"string"},"flank":{"default":2000,"type":"integer"},"gene":{"type":"string"},"limit":{"default":200,"type":"integer"},"lines":{"items":{"type":"string"},"type":"array"}},"required":["gene"],"type":"object"}

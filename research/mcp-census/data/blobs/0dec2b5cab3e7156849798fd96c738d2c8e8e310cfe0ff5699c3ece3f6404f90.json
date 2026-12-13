@@ -1,0 +1,1 @@
+"Spends the credits a quote priced and starts the work it priced: a take, the film or a redo. Call it only after the user agreed to that quote's price. Apps that can ask the user show them the price and ask before anything is spent. Returns the job; read it with get_job. The same quote never spends twice: calling again answers the same job."

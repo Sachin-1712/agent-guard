@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"lane":{"description":"Lane slug to judge, exactly as returned in the slug field of pulse_lanes, e.g. \"algora\".","type":"string"}},"required":["lane"],"type":"object"}

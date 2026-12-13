@@ -1,0 +1,1 @@
+{"properties":{"country":{"default":"us","title":"Country","type":"string"},"limit":{"default":20,"title":"Limit","type":"integer"},"q":{"title":"Q","type":"string"}},"required":["q"],"title":"app_store_searchArguments","type":"object"}

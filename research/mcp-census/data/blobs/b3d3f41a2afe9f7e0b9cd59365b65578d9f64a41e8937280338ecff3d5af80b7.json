@@ -1,0 +1,1 @@
+"SNP genotype calls for up to 50 lines in a region (chromosome like 'chr1' (pea, lentil) or 'Ca1' (chickpea)). Returns markers with positions and each line's call. Keep regions small (a few Mb) for many lines."

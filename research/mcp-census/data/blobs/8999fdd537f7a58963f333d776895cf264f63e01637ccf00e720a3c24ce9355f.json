@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"path":{"description":"Site path beginning with \"/\", such as \"/pricing\". Use \"/\" for the homepage.","maxLength":200,"minLength":1,"type":"string"}},"required":["path"],"type":"object"}

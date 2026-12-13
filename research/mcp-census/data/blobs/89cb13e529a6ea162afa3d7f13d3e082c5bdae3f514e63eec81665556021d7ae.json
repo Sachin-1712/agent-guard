@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"expand":{"description":"Use 'board' to include boards.","items":{"enum":["board"],"type":"string"},"type":"array"},"space_id":{"description":"Space id (from plaky_list_spaces).","exclusiveMinimum":0,"maximum":9007199254740991,"type":"integer"}},"required":["space_id"],"type":"object"}

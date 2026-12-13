@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"set_id":{"description":"The set_id of the set","type":"string"}},"required":["set_id"],"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"a":{"title":"A","type":"string"},"b":{"title":"B","type":"string"},"context":{"default":3,"title":"Context","type":"integer"},"ignore_case":{"default":false,"title":"Ignore Case","type":"boolean"},"ignore_whitespace":{"default":false,"title":"Ignore Whitespace","type":"boolean"}},"required":["a","b"],"title":"text_diffArguments","type":"object"}

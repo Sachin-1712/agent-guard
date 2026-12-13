@@ -1,0 +1,1 @@
+{"properties":{"knowledge":{"type":"array"},"omitted":{"type":"array"},"policies":{"type":"array"},"status":{"type":"string"},"terms":{"type":"array"},"token_estimate":{"type":"integer"}},"required":["status"],"type":"object"}

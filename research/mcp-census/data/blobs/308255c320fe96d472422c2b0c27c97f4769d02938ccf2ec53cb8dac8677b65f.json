@@ -1,0 +1,1 @@
+{"properties":{"gpu":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Gpu"},"min_memory_gb":{"default":0,"title":"Min Memory Gb","type":"integer"}},"title":"gpu_rental_pricesArguments","type":"object"}

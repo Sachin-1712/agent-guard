@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"next_step":{"type":"string"},"status":{"enum":["requested"],"type":"string"}},"required":["next_step","status"],"type":"object"}

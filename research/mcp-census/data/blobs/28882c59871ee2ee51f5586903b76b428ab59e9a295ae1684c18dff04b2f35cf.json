@@ -1,0 +1,1 @@
+"Get an AI assistant's details. Returns {id, name, status, videos: [{id, title}], files: [{id, file_name}], answers_count}."

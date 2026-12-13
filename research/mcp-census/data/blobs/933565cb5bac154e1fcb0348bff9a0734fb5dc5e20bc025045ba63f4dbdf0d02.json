@@ -1,0 +1,1 @@
+{"properties":{"code":{"type":"string"},"language":{"type":"string"}},"required":["code","language"],"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"limit":{"default":20,"title":"Limit","type":"integer"},"order":{"default":"volume24hr","title":"Order","type":"string"},"tag":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Tag"}},"title":"polymarket_top_marketsArguments","type":"object"}

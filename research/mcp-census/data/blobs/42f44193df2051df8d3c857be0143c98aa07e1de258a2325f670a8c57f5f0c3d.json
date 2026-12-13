@@ -1,0 +1,1 @@
+{"properties":{"countries":{"default":"EU27_2020,DE,FR,IT,ES","title":"Countries","type":"string"},"indicator":{"default":"inflation","title":"Indicator","type":"string"},"periods":{"default":6,"title":"Periods","type":"integer"}},"title":"eurostat_indicatorsArguments","type":"object"}

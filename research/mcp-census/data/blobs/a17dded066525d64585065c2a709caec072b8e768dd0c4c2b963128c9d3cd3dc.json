@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"url":{"format":"uri","maxLength":1024,"pattern":"^https://","type":"string"}},"required":["url"],"type":"object"}

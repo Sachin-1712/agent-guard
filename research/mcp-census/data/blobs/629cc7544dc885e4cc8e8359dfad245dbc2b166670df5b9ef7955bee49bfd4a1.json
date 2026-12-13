@@ -1,0 +1,1 @@
+{"properties":{"lane":{"description":"stock | options | futures | etf | prediction | sports","type":"string"},"symbol":{"description":"Stock lane: the ticker the applicant picked from the 10 offered","type":"string"}},"required":["lane"],"type":"object"}

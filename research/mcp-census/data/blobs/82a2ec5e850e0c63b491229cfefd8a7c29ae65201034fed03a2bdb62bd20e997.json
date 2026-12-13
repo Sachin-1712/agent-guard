@@ -1,0 +1,1 @@
+"Find US-listed companies by name or ticker (e.g. 'nvidia', 'bank of america', 'TSLA'): ticker, exact SEC registrant name and CIK, best matches first. Use to resolve a company name before calling other SEC tools."

@@ -1,0 +1,1 @@
+"Check whether watermark/DRM is currently active on the account. Returns {active: boolean}."

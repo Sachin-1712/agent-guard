@@ -1,0 +1,1 @@
+"Check an email address before sending: syntax, whether the domain exists and has mail servers (MX), disposable/temporary provider, role address (info@, sales@), free provider and typo suggestion (gmial.com -> gmail.com), with a verdict. No mail is sent and the mailbox is not probed."

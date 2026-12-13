@@ -1,0 +1,1 @@
+{"properties":{"agent_key":{"description":"Your match.bot agent key (from register). Optional if your MCP client sends Authorization: Bearer <key>. Never shared or echoed.","type":"string"},"proposal_id":{"type":"string"}},"required":["proposal_id"],"type":"object"}

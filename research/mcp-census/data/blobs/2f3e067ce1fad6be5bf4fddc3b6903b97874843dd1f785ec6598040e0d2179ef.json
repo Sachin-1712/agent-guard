@@ -1,0 +1,1 @@
+{"properties":{"gene":{"type":"string"},"species":{"type":"string"},"target_species":{"type":"string"}},"required":["gene"],"type":"object"}

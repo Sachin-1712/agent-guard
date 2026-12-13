@@ -1,0 +1,1 @@
+{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"title":"huggingface_modelsOutput","type":"object"}

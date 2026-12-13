@@ -1,0 +1,1 @@
+{"properties":{"text":{"title":"Text","type":"string"}},"required":["text"],"title":"text_statsArguments","type":"object"}

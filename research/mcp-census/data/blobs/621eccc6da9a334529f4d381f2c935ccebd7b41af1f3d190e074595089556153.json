@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"query":{"description":"The question, in English or Korean.","maxLength":300,"minLength":1,"type":"string"}},"required":["query"],"type":"object"}

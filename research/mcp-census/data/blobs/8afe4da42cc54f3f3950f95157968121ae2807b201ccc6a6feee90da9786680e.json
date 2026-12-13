@@ -1,0 +1,1 @@
+"Search the RunColors catalogue (sneakers, streetwear, accessories, Stanley cups). Returns products with name, brand, current price in the shop currency, regular price when discounted, product URL and sizes in stock. Use a short query: brand, model or product code, e.g. \"New Balance 9060\"."

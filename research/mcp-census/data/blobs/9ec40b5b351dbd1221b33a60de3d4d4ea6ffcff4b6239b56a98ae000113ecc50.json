@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"query":{"description":"The question that was asked.","type":"string"},"results":{"description":"Ranked results with url, name, score, description and schema_object.","items":{"type":"object"},"type":"array"}},"required":["results"],"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"chromosome":{"type":"string"},"end":{"type":"integer"},"limit":{"default":15,"type":"integer"},"species":{"type":"string"},"start":{"type":"integer"},"trait":{"type":"string"}},"type":"object"}

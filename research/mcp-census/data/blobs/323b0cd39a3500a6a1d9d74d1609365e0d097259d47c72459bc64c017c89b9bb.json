@@ -1,0 +1,1 @@
+"A one-time play link for an item's audio, for YOUR OWN player: call it at the moment your user presses play,\n    fetch it with GET (seek/resume work on it for the item's length + 2 h), play it inside your app. Remember the\n    position yourself; next time call media(item_id, start=<seconds>) for a fresh link. Do not send your user to a\n    browser."

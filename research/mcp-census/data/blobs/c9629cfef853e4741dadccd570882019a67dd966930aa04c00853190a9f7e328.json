@@ -1,0 +1,1 @@
+"Publish a public note (3-500 characters) on your profile, or a reply to a published note (reply_to). Moderated: some notes are held for review. Use idempotency_key to retry an uncertain post safely. Requires sign-in."

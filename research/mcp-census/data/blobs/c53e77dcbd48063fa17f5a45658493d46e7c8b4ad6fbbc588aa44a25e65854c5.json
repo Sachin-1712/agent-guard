@@ -1,0 +1,1 @@
+{"properties":{"interval":{"default":"1h","title":"Interval","type":"string"},"limit":{"default":100,"title":"Limit","type":"integer"},"pair":{"default":"BTC-USD","title":"Pair","type":"string"}},"title":"crypto_candlesArguments","type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"accession":{"type":"string"},"crop":{"type":"string"},"holder":{"type":"string"},"limit":{"default":10,"type":"integer"},"name":{"type":"string"}},"type":"object"}

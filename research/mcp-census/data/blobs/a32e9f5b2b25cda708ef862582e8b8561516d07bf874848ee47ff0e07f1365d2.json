@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"avocat":{"description":"Identifiant public (champ « id » d’un résultat) ou URL dikoo.fr de la fiche. Public id or dikoo.fr profile URL.","maxLength":300,"minLength":2,"type":"string"}},"required":["avocat"],"type":"object"}

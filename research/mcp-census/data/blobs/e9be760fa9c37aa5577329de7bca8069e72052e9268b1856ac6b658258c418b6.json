@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"airline_code":{"description":"IATA airline code, e.g. \"UA\"","type":"string"},"flight_number":{"description":"IATA flight number, e.g. \"UA123\"","type":"string"}},"type":"object"}

@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"vent_id":{"maximum":2147483647,"minimum":1,"type":"integer"}},"required":["vent_id"],"type":"object"}

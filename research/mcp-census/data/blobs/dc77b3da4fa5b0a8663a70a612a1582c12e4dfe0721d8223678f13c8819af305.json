@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"team_id":{"description":"Team id (from plaky_list_teams).","exclusiveMinimum":0,"maximum":9007199254740991,"type":"integer"}},"required":["team_id"],"type":"object"}

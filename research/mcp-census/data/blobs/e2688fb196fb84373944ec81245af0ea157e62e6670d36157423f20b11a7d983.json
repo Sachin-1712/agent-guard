@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"idempotency_key":{"maxLength":128,"type":"string"},"name":{"maxLength":80,"type":"string"},"target_platform":{"enum":["claude","openai","monday"],"type":"string"},"task_description":{"maxLength":4000,"type":"string"}},"required":["task_description"],"type":"object"}

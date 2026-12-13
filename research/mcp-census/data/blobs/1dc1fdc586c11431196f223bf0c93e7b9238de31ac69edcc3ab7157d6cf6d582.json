@@ -1,0 +1,1 @@
+{"properties":{"competition":{"description":"optional competition id - scope this call to that competition sub-book","type":"string"}},"type":"object"}

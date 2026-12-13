@@ -1,0 +1,1 @@
+"Get one task by id: body, assignee, due date, status, topics. Gladly API: GET /api/v1/tasks/{taskId}."

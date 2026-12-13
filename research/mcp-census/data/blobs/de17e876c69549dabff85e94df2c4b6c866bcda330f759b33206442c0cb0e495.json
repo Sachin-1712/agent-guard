@@ -1,0 +1,1 @@
+{"properties":{"query":{"description":"Optional topic to search","type":"string"}},"type":"object"}

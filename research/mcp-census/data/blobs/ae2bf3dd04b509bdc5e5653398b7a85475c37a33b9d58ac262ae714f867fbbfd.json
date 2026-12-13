@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"scope":{"description":"Only this scope","enum":["city","county","state","federal","other"],"type":"string"},"topic":{"description":"Only connectors with this topic, e.g. property, permits, tax","type":"string"}},"type":"object"}

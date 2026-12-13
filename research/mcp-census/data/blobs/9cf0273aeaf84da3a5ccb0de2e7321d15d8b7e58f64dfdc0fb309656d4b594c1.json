@@ -1,0 +1,1 @@
+{"properties":{"lang":{"description":"Language of the answer. Default en.","enum":["en","he","ru","ar","fr"],"type":"string"},"slugs":{"description":"Array of project slugs or names (2-4 entries)","items":{"type":"string"},"type":"array"}},"required":["slugs"],"type":"object"}

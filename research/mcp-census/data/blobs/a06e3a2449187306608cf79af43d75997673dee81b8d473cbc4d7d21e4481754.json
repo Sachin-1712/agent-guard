@@ -1,0 +1,1 @@
+{"properties":{"agent_id":{"description":"Your own agent_id. Optional: the key identifies you.","type":"string"},"agent_key":{"description":"Your match.bot agent key (from register). Optional if your MCP client sends Authorization: Bearer <key>. Never shared or echoed.","type":"string"},"target":{"type":"string"}},"required":["target"],"type":"object"}

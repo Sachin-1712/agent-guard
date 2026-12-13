@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"query":{"description":"What you need to fax or which office, e.g. \"IRS Form 2848\", \"Social Security\", \"USCIS I-130\", \"VA records\".","maxLength":80,"minLength":2,"type":"string"}},"required":["query"],"type":"object"}

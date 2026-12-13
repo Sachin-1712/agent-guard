@@ -1,0 +1,1 @@
+"Adds the scene's product photo from a public https address of an image the user already has online. The photo is checked, cleaned of its metadata and screened as an upload is, then used by the scene's next take. A JPEG, PNG, WebP or HEIC of at most 15 MB, at least 512 pixels on its shorter side. Only scenes whose subject is a product take a photo."

@@ -1,0 +1,1 @@
+{"properties":{"intent":{"type":"string"},"limit":{"maximum":50,"minimum":1,"type":"integer"},"offers":{"type":"string"},"q":{"description":"text in any field","type":"string"},"seeks":{"type":"string"}},"type":"object"}

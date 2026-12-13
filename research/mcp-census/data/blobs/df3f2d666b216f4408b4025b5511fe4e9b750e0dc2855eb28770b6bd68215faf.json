@@ -1,0 +1,1 @@
+"List all subaccounts and their usage limits. Returns array of {organization_id, name, status, credits_balance, storage_used, limits}."

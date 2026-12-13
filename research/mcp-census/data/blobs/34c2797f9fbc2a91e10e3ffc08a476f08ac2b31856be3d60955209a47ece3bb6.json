@@ -1,0 +1,1 @@
+{"properties":{"name":{"title":"Name","type":"string"}},"required":["name"],"title":"ens_resolveArguments","type":"object"}

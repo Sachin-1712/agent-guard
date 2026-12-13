@@ -1,0 +1,1 @@
+{"properties":{"httpStatus":{"type":"integer"},"paymentRequirements":{"type":"object"},"proposedPayment":{"type":"object"}},"required":["httpStatus","paymentRequirements","proposedPayment"],"type":"object"}

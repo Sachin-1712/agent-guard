@@ -1,0 +1,1 @@
+{"properties":{"limit":{"default":30,"title":"Limit","type":"integer"}},"title":"chains_tvlArguments","type":"object"}

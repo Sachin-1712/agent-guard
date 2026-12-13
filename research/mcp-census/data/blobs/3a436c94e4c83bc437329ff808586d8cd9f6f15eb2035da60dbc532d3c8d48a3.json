@@ -1,0 +1,1 @@
+{"properties":{"funding":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Funding"},"limit":{"default":20,"title":"Limit","type":"integer"}},"title":"fx_carry_rankingArguments","type":"object"}

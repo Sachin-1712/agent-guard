@@ -1,0 +1,1 @@
+"Live state of an EVM network: chain ID, latest block number and age, gas price, base and priority fee, block gas use and tx count. Use as a health check before sending transactions."

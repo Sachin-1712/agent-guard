@@ -1,0 +1,1 @@
+{"properties":{"key":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Key"},"message_id":{"title":"Message Id","type":"string"}},"required":["message_id"],"title":"statusArguments","type":"object"}

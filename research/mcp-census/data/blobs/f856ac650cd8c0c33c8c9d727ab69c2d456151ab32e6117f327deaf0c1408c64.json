@@ -1,0 +1,1 @@
+{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"title":"apply_auto_setupOutput","type":"object"}

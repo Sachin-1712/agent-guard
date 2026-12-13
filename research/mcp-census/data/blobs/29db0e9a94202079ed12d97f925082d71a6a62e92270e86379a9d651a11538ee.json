@@ -1,0 +1,1 @@
+{"properties":{"donors":{"default":10,"type":"integer"},"group":{"type":"string"},"limit":{"default":30,"type":"integer"},"panel":{"type":"string"},"targets":{"type":"string"}},"required":["targets"],"type":"object"}

@@ -1,0 +1,1 @@
+"Assemble an SPF record from IP ranges, includes, and the a and mx mechanisms, and count its DNS lookup terms against the limit of 10."

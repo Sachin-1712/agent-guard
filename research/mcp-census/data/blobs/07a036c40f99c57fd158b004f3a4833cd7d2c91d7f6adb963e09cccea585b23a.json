@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"hidden":{"description":"true = hide subtitle, false = show","type":"boolean"},"srclang":{"description":"Language code (e.g. 'pt-BR', 'en')","type":"string"},"video_id":{"description":"Video ID","type":"string"}},"required":["hidden","srclang","video_id"],"type":"object"}

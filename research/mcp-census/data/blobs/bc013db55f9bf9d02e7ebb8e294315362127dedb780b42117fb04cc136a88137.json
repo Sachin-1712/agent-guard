@@ -1,0 +1,1 @@
+{"properties":{"limit":{"default":200,"type":"integer"},"pathway":{"type":"string"},"species":{"type":"string"}},"required":["pathway"],"type":"object"}

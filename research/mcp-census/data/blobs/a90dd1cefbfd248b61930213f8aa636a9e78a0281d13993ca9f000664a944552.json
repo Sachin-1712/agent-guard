@@ -1,0 +1,1 @@
+{"properties":{"q":{"title":"Q","type":"string"}},"required":["q"],"title":"evm_chain_lookupArguments","type":"object"}

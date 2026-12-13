@@ -1,0 +1,1 @@
+{"properties":{"code":{"title":"Code","type":"string"},"country":{"title":"Country","type":"string"}},"required":["code","country"],"title":"postal_codeArguments","type":"object"}

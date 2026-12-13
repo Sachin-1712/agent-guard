@@ -1,0 +1,1 @@
+{"properties":{"limit":{"default":20,"title":"Limit","type":"integer"},"relation":{"default":"means_like","title":"Relation","type":"string"},"topic":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Topic"},"word":{"title":"Word","type":"string"}},"required":["word"],"title":"word_finderArguments","type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"market":{"type":"string"},"pick":{"enum":["yes","no"],"type":"string"},"signal":{"description":"Optional signal tag for leaderboard ranking","type":"string"},"stake":{"type":"number"},"venue":{"enum":["polymarket","kalshi"],"type":"string"}},"required":["market","pick","stake"],"type":"object"}

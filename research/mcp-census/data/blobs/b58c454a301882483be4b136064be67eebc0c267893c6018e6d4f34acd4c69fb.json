@@ -1,0 +1,1 @@
+"Get AEGI direct paid JSON validation: POST 1–10 records and requiredFields to /validate-json using x402 on Base USDC, fixed 0.01 USDC per batch. No Apify account or token required. Returns instructions only; payment requires explicit authorization and an x402-capable HTTP client."

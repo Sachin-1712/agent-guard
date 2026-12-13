@@ -1,0 +1,1 @@
+"List all users in the organization. Returns array of {id, name, email, role_id, role_name, created_at}."

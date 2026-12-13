@@ -1,0 +1,1 @@
+"Create a new workspace document or presentation.\n\n        Args:\n            title: Title of the file.\n            file_type: 'document' or 'presentation'.\n        "

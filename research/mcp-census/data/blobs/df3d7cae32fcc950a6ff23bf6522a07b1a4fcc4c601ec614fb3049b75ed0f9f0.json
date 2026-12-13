@@ -1,0 +1,1 @@
+{"additionalProperties":false,"examples":[{"agent_id":"example"}],"properties":{"agent_id":{"description":"Optional Agent ID or agd_pass_ session key to inspect. Omit to check the default wallet derived from your client IP.","maxLength":256,"minLength":1,"type":"string"}},"type":"object"}

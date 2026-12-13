@@ -1,0 +1,1 @@
+"List the languages DeepL supports for text translation, as source or target languages, with whether each target supports formality. GET /v2/languages."

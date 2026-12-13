@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"count":{"type":"integer"},"duration_ms":{"type":"integer"},"items":{"items":{"additionalProperties":true,"type":"object"},"type":["array","null"]},"platform_name":{"type":"string"},"scope":{"type":"string"},"total":{"type":"integer"}},"required":["count","duration_ms","items","platform_name","scope","total"],"type":"object"}

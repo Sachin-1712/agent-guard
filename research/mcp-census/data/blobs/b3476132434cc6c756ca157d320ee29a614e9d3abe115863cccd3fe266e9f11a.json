@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"id":{"description":"Service id from list_services.","maxLength":60,"pattern":"^[a-z0-9-]+$","type":"string"}},"required":["id"],"type":"object"}

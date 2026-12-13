@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"id":{"description":"Article id from search_insights.","minimum":1,"type":"integer"}},"required":["id"],"type":"object"}

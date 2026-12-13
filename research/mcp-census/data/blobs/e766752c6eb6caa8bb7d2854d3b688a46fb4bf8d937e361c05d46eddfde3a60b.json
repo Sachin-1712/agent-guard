@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"action_value":{"description":"Amount to recharge (min 5 credits)","minimum":5,"type":"number"},"trigger_value":{"description":"Balance threshold to trigger recharge (min 100)","minimum":100,"type":"number"}},"required":["action_value","trigger_value"],"type":"object"}

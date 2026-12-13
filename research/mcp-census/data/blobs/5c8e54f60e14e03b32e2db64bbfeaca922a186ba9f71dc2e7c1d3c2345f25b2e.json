@@ -1,0 +1,1 @@
+"Get the transcript and report from a text upload/analysis.\n\n        Args:\n            analysis_id: UUID of the text analysis.\n        "

@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"id":{"description":"Loadout id, e.g. nextjs-supabase-saas","maxLength":80,"minLength":1,"pattern":"^[a-z0-9]+(?:-[a-z0-9]+)*$","type":"string"}},"required":["id"],"type":"object"}

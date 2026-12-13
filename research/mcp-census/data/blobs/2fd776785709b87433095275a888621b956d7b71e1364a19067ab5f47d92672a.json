@@ -1,0 +1,1 @@
+{"properties":{"chromosome":{"type":"string"},"contrast":{"type":"string"},"direction":{"default":"up","enum":["up","down"],"type":"string"},"end":{"type":"integer"},"experiment":{"type":"string"},"group":{"type":"string"},"limit":{"default":50,"type":"integer"},"min_tpm":{"default":5,"type":"number"},"start":{"type":"integer"}},"required":["experiment"],"type":"object"}

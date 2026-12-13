@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"location":{"maxLength":100,"minLength":2,"type":"string"},"realization_limit":{"default":3,"maximum":5,"minimum":0,"type":"integer"},"service":{"maxLength":120,"minLength":2,"type":"string"}},"required":["location","service"],"type":"object"}

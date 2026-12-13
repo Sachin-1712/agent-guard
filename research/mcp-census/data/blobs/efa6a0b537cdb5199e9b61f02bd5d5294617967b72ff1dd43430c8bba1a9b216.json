@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"evidence":{"type":"string"},"sessionId":{"minLength":1,"type":"string"},"submission":{}},"required":["sessionId"],"type":"object"}

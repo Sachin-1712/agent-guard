@@ -1,0 +1,1 @@
+{"properties":{"lang":{"default":"en","description":"language of the row words; pass the user's language if it is one of these, else en","enum":["es","ca","en","ru"],"type":"string"}},"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"analysis_id":{"title":"Analysis Id","type":"string"},"include_audio_intelligence":{"default":false,"title":"Include Audio Intelligence","type":"boolean"}},"required":["analysis_id"],"title":"get_analysisArguments","type":"object"}

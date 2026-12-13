@@ -1,0 +1,1 @@
+"What happened to a message you sent, and the owner's answer: received, delivered (it reached the owner),\n    read, used (and where), answered, declined. Keep the message_id that send() returned; it is all you need."

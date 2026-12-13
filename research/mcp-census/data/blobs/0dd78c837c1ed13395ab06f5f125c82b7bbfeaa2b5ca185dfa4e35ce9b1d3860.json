@@ -1,0 +1,1 @@
+{"properties":{"all_transcripts":{"default":false,"type":"boolean"},"gene":{"type":"string"},"kind":{"default":"protein","enum":["protein","cds","cdna"],"type":"string"}},"required":["gene"],"type":"object"}

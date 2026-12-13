@@ -1,0 +1,1 @@
+"Read a raw storage slot of any contract (eth_getStorageAt), also decoded as uint and address. Use for proxy slots, packed variables and debugging."

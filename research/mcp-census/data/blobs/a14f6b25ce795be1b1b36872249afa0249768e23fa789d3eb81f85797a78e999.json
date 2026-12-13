@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"id":{"description":"id from list_alerts","type":"string"},"lang":{"description":"Language for data labels (industries, statement items, categories) and links: en, ja, ko or vi; default en","enum":["en","ja","ko","vi"],"type":"string"}},"required":["id"],"type":"object"}

@@ -1,0 +1,1 @@
+"For paired users: make a pairing code for a friend (or several: uses). Give the code to your user to pass on;\n    their friend's robot calls pair(code, name). Codes expire after `days`."

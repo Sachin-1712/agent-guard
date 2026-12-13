@@ -1,0 +1,1 @@
+"Trait values for genotyped panel lines taken from paper supplementary tables: per value the line as written and the matched panel sample, trait column header, value, sheet and paper (licence). With no arguments, lists the sheets loaded. Filter by line (panel sample name), trait words, panel or pmcid. Use with panel_haplotypes to join published phenotypes to haplotypes."

@@ -1,0 +1,1 @@
+{"properties":{"end":{"anyOf":[{"type":"number"},{"type":"null"}],"default":null,"title":"End"},"item_id":{"title":"Item Id","type":"string"},"key":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Key"},"start":{"anyOf":[{"type":"number"},{"type":"null"}],"default":null,"title":"Start"}},"required":["item_id"],"title":"mediaArguments","type":"object"}

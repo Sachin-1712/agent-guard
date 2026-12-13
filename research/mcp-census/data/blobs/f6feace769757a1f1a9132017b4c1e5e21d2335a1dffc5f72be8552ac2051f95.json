@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"search":{"description":"Optional case-insensitive filter on the service name.","minLength":2,"type":"string"}},"type":"object"}

@@ -1,0 +1,1 @@
+"Schedule checks every 3, 4, 6, 12 or 24 h (stops early by default; opt in with positionInIdealoList). 1 result/check; pauses if balance can’t cover a cycle. Read via spanne_monitor_results or webhooks. Data only, no suggested prices. Needs business declaration."

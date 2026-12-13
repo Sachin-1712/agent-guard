@@ -1,0 +1,1 @@
+{"properties":{"domain":{"title":"Domain","type":"string"},"port":{"default":443,"title":"Port","type":"integer"}},"required":["domain"],"title":"ssl_certificateArguments","type":"object"}

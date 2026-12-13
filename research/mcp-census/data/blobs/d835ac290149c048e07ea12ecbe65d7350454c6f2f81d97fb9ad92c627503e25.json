@@ -1,0 +1,1 @@
+{"properties":{"html":{"type":"string"},"max_budget_rsd":{"type":"number"},"tenders":{"type":"array"},"ytd_revenue_rsd":{"type":"number"}},"type":"object"}

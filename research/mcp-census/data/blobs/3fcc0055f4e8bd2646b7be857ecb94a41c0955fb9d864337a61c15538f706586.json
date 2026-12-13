@@ -1,0 +1,1 @@
+"An EVM block by number or tag (latest, finalized, safe): hash, parent, time, miner, gas used and limit, base fee, size and its transaction hashes."

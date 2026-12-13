@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"near_postal_code":{"description":"ZIP from the coverage check; matching suggestions are listed first.","pattern":"^\\d{5}$","type":"string"},"query":{"description":"What the person typed so far, e.g. \"210 catherine st\".","maxLength":200,"minLength":3,"type":"string"}},"required":["query"],"type":"object"}

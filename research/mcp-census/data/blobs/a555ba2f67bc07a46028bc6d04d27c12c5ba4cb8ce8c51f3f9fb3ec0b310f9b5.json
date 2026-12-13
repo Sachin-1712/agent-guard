@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"conversation_id":{"description":"The conversation id (from gladly_list_customer_conversations).","type":"string"}},"required":["conversation_id"],"type":"object"}

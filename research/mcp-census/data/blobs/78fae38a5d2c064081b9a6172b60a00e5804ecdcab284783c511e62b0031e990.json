@@ -1,0 +1,1 @@
+{"properties":{"count":{"type":"integer"},"skills":{"type":"array"},"status":{"type":"string"}},"required":["skills","status"],"type":"object"}

@@ -1,0 +1,1 @@
+"Looks a plant up in the toxicity list by name (exact match first, then partial) and returns who it is toxic to and the listed symptoms. Pricing: {\"unit\": \"call\", \"price_usd\": 0, \"free_quota\": \"200 per day per IP\", \"note\": \"Keyed volume pricing is published at https://fixmyplant.io/pricing\"}."

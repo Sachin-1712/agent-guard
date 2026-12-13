@@ -1,0 +1,1 @@
+{"properties":{"barcode":{"title":"Barcode","type":"string"}},"required":["barcode"],"title":"food_productArguments","type":"object"}

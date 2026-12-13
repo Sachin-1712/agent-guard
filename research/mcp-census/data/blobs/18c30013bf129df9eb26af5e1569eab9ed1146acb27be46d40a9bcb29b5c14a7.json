@@ -1,0 +1,1 @@
+{"properties":{"dockerfile":{"title":"Dockerfile","type":"string"}},"required":["dockerfile"],"title":"dockerfile_lintArguments","type":"object"}

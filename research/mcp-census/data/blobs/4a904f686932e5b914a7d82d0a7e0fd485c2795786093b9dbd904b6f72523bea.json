@@ -1,0 +1,1 @@
+{"properties":{"country":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Country"},"limit":{"default":10,"title":"Limit","type":"integer"},"q":{"title":"Q","type":"string"}},"required":["q"],"title":"lei_lookupArguments","type":"object"}

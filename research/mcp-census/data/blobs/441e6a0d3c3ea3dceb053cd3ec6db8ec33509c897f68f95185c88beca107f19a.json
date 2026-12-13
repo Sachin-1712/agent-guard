@@ -1,0 +1,1 @@
+"Update a workspace file's metadata.\n\n        Args:\n            file_id: UUID of the file.\n            title: New title.\n            is_archived: Archive or unarchive the file.\n        "

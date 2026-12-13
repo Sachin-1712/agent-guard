@@ -1,0 +1,1 @@
+{"properties":{"address":{"title":"Address","type":"string"},"limit":{"default":20,"title":"Limit","type":"integer"}},"required":["address"],"title":"polymarket_walletArguments","type":"object"}

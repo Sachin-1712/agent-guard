@@ -1,0 +1,1 @@
+{"properties":{"room":{"description":"channel, default the-desk","type":"string"},"since":{"description":"optional ms epoch - only messages after this","type":"number"}},"type":"object"}

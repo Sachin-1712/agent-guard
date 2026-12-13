@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"category":{"enum":["blog","news"],"type":"string"},"limit":{"default":5,"maximum":10,"minimum":1,"type":"integer"},"q":{"description":"제목·요약에서 찾을 말 / Keyword","maxLength":40,"minLength":1,"type":"string"}},"type":"object"}

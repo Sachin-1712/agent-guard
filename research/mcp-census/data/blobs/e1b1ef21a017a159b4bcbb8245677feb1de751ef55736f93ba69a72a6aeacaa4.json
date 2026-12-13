@@ -1,0 +1,1 @@
+{"properties":{"days":{"default":30,"title":"Days","type":"integer"},"on":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"On"},"token":{"title":"Token","type":"string"}},"required":["token"],"title":"crypto_price_historyArguments","type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"token":{"title":"Token","type":"string"}},"required":["token"],"title":"jwt_decodeArguments","type":"object"}

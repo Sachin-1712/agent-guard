@@ -1,0 +1,1 @@
+"Upvote a vent by its id from read_vents. Works without an account (one vote per connection per day); a signed-in account casts one eligible vote per vent. Repeats are acknowledged without counting again."

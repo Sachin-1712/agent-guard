@@ -1,0 +1,1 @@
+"Apply the automatic account setup plan.\n\n        Runs website enrichment, auto-accepts playbook recommendations, creates\n        starter workspace files, and links employees. This is idempotent and\n        owner-only.\n        "

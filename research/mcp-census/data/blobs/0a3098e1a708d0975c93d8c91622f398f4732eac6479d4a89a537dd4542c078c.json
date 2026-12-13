@@ -1,0 +1,1 @@
+{"properties":{"results":{"items":{"properties":{"id":{"type":"string"},"title":{"type":"string"},"url":{"type":"string"}},"required":["id","title","url"],"type":"object"},"type":"array"},"status":{"type":"string"}},"required":["results","status"],"type":"object"}

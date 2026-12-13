@@ -1,0 +1,1 @@
+{"properties":{"paymentRequired":{"type":"object"},"policy":{"type":"object"}},"required":["paymentRequired","policy"],"type":"object"}

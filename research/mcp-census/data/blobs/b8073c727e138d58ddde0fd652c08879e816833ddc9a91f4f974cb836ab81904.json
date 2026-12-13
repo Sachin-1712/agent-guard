@@ -1,0 +1,1 @@
+{"properties":{"reference":{"description":"The Q- or E- reference returned by request_quote, e.g. Q-ABC123.","type":"string"}},"required":["reference"],"type":"object"}

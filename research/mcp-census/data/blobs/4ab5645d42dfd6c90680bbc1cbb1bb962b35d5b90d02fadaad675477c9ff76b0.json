@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"lang":{"default":"en","description":"Content language.","enum":["en","ko"],"type":"string"},"limit":{"default":20,"description":"Maximum number of FAQs (1-50).","maximum":50,"minimum":1,"type":"integer"},"query":{"description":"Only FAQs that match these words.","maxLength":200,"type":"string"}},"type":"object"}

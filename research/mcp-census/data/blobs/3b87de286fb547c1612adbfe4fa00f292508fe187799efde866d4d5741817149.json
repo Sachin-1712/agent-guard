@@ -1,0 +1,1 @@
+"Find genes by GO term, InterPro/Pfam domain (ID or words: 'NB-ARC', 'GO:0009414') or Plant Reactome pathway (kind='pathway'). kind: GO|InterPro|Pfam|pathway; filters: species, region (chromosome/start/end, Ensembl assembly), e.g. NLRs in a QTL. Returns genes with location, matched terms, browser link and facet counts. Annotations are electronic."

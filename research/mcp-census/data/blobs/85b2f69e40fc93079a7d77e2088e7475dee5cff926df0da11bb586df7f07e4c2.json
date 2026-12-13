@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"amount":{"description":"Exact Hub USDC base units (6 decimals).","pattern":"^[1-9][0-9]*$","type":"string"},"asset":{"default":"USDC","description":"Hub USDC; no other asset is accepted.","type":"string"}},"required":["amount"],"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"title":"perp_funding_ratesOutput","type":"object"}

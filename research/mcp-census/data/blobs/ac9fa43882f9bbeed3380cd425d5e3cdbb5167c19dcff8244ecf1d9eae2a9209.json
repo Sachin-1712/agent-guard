@@ -1,0 +1,1 @@
+{"properties":{"forms":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Forms"},"limit":{"default":20,"title":"Limit","type":"integer"},"ticker":{"title":"Ticker","type":"string"}},"required":["ticker"],"title":"us_company_filingsArguments","type":"object"}

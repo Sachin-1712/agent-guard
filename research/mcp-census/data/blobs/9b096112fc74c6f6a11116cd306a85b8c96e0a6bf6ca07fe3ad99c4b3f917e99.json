@@ -1,0 +1,1 @@
+"Connect to a host on port 443 and return the TLS version, cipher, and certificate details including expiry and subject alternative names."

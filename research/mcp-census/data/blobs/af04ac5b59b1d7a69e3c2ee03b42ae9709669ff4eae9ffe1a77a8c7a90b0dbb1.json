@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"kind":{"description":"Only this kind: image, model, audio or textureSet.","enum":["image","model","audio","textureSet"],"type":"string"},"limit":{"description":"How many items to list (default 50, at most 200).","maximum":200,"minimum":1,"type":"integer"}},"type":"object"}

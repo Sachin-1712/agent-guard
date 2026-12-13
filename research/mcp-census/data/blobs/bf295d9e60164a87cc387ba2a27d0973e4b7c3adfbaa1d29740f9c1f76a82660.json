@@ -1,0 +1,1 @@
+{"properties":{"limit":{"default":3,"title":"Limit","type":"integer"},"name":{"title":"Name","type":"string"}},"required":["name"],"title":"fda_drug_labelArguments","type":"object"}

@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"quote":{"description":"The quote id from quote, which the user agreed to.","maxLength":64,"minLength":1,"type":"string"}},"required":["quote"],"type":"object"}

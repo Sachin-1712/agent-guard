@@ -1,0 +1,1 @@
+"Search the firm's Insights articles on tax, accounting, M&A and ESG; without a query it lists the newest. Paginated with page and per_page; each result has an id, title, URL, markdown URL and excerpt. Use get_article for the full text."

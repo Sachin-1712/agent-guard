@@ -1,0 +1,1 @@
+"Check the generation status of a report.\n\n        Useful for polling async report generation progress.\n\n        Args:\n            report_id: UUID of the report.\n        "

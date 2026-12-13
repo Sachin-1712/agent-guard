@@ -1,0 +1,1 @@
+{"properties":{"chain":{"default":"sol","description":"Blockchain for the wallet","enum":["sol","eth","base","bsc"],"type":"string"},"lang":{"default":"both","description":"Snippet language (default both)","enum":["js","python","both"],"type":"string"}},"required":[],"type":"object"}

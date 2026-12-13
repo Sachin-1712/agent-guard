@@ -1,0 +1,1 @@
+"SwapTitan UnchainedSwap quote. Estimate a PRIVATE swap routed through Monero (your coin -> XMR -> target coin; non-custodial; breaks the on-chain link between sender and receiver). Returns estimatedAmount + minAmount. from/to must NOT be xmr and must differ. Use private_swap to execute."

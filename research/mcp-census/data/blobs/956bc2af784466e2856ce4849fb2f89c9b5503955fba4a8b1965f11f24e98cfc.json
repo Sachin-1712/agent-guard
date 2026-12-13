@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"message":{"maxLength":4096,"minLength":1,"type":"string"},"signature":{"maxLength":134,"minLength":130,"type":"string"}},"required":["message","signature"],"type":"object"}

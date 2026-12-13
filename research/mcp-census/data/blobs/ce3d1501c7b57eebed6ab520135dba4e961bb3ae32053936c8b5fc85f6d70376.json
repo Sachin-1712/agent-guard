@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"address":{"maxLength":44,"pattern":"^[1-9A-HJ-NP-Za-km-z]{32,44}$","type":"string"},"feeConfig":{"maxLength":44,"pattern":"^[1-9A-HJ-NP-Za-km-z]{32,44}$","type":"string"},"includeLean":{"type":"boolean"}},"required":["address"],"type":"object"}

@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"accountnumber":{"description":"Account number.","type":"string"},"bankcode":{"description":"Bank code.","type":"string"},"countrycode":{"description":"ISO-2 country code, for example DE.","type":"string"}},"required":["accountnumber","bankcode","countrycode"],"type":"object"}

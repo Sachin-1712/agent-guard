@@ -1,0 +1,1 @@
+{"properties":{"address":{"title":"Address","type":"string"},"chain":{"default":"ethereum","title":"Chain","type":"string"}},"required":["address"],"title":"proxy_checkArguments","type":"object"}

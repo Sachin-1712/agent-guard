@@ -1,0 +1,1 @@
+{"properties":{"date":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Date"},"days":{"default":1,"title":"Days","type":"integer"}},"title":"us_treasury_yieldsArguments","type":"object"}

@@ -1,0 +1,1 @@
+"Status of a prepared fax request: awaiting_confirmation, opened, handed_off (taken to faxup.net to send), cancelled, or expired; once the person has sent it on FaxUp, its delivery (sending, delivered or failed). Read-only."

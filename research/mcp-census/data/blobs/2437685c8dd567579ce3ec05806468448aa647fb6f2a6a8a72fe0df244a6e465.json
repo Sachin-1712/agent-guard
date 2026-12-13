@@ -1,0 +1,1 @@
+{"properties":{"end":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"End"},"limit":{"default":24,"title":"Limit","type":"integer"},"series":{"title":"Series","type":"string"},"start":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Start"}},"required":["series"],"title":"fred_seriesArguments","type":"object"}

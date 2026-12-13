@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"scene":{"description":"The scene's id, from create_scene.","maxLength":64,"minLength":1,"type":"string"},"take":{"description":"The take's id, from get_scene.","maxLength":64,"minLength":1,"type":"string"}},"required":["scene","take"],"type":"object"}

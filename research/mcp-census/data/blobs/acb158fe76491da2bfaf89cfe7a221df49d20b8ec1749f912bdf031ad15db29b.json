@@ -1,0 +1,1 @@
+{"properties":{"limit":{"default":100,"title":"Limit","type":"integer"},"offset":{"default":0,"title":"Offset","type":"integer"}},"title":"list_text_uploadsArguments","type":"object"}

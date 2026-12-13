@@ -1,0 +1,1 @@
+{"properties":{"analysis_id":{"title":"Analysis Id","type":"string"},"scenario_id":{"title":"Scenario Id","type":"string"},"wait":{"default":true,"title":"Wait","type":"boolean"}},"required":["analysis_id","scenario_id"],"title":"generate_reportArguments","type":"object"}

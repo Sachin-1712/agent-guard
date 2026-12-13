@@ -1,0 +1,1 @@
+"Returns the price: $2.00 per fax for up to 100 pages. Also validates the number and PDF and returns a quote_id and payment link. Free; sends nothing. Call before send_fax."

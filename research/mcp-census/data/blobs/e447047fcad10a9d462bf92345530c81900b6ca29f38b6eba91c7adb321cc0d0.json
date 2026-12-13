@@ -1,0 +1,1 @@
+"Turns a US address, city, zip code or place name into matching places, each with a placeId. Use it when the shopper says where they are in words, then pass the chosen placeId to get_place for its latitude and longitude. It finds places on the map, not businesses with deals: use find_deals_nearby for those."

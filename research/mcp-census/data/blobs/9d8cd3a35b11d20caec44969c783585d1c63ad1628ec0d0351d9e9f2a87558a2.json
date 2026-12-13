@@ -1,0 +1,1 @@
+"List upcoming calendar meetings synced for the workspace.\n\n        Returns Google Calendar events in the next 48 hours, including their\n        auto-join status and selected playbook/scenario.\n        "

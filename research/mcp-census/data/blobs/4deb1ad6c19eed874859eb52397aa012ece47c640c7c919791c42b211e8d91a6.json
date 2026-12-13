@@ -1,0 +1,1 @@
+{"properties":{"flank":{"default":50,"type":"integer"},"gene":{"type":"string"},"haplotype":{"type":"string"},"n_sites":{"default":3,"type":"integer"},"panel":{"type":"string"}},"required":["gene","haplotype","panel"],"type":"object"}

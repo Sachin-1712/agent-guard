@@ -1,0 +1,1 @@
+{"properties":{"brands":{"items":{"properties":{"brand":{"type":"string"},"slug":{"type":"string"}},"required":["brand","slug"],"type":"object"},"type":"array"}},"required":["brands"],"type":"object"}

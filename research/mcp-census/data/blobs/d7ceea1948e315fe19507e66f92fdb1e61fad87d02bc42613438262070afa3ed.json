@@ -1,0 +1,1 @@
+"List workspace teams. Use the team ids when you subscribe teams to items. Plaky API: GET /v1/public/teams."

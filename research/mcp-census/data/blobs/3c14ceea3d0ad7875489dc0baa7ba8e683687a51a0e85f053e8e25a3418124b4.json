@@ -1,0 +1,1 @@
+{"properties":{"cityTier":{"description":"Target Chinese city tier for RMB pricing comparison (Tier 1 Shanghai/Beijing vs Tier 2 Chengdu/Xian/Hangzhou)","enum":["tier1-shanghai-beijing","tier2-chengdu-xian-hangzhou"],"type":"string"}},"required":["cityTier"],"type":"object"}

@@ -1,0 +1,1 @@
+"Add videos to a playlist with order. Returns the updated playlist video entries [{video_id, playlist_id, order}]."

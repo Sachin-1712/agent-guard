@@ -1,0 +1,1 @@
+{"properties":{"chain":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Chain"},"limit":{"default":25,"title":"Limit","type":"integer"},"metric":{"default":"fees","title":"Metric","type":"string"}},"title":"protocol_feesArguments","type":"object"}

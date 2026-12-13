@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"model":{"description":"The model's name, as the page shows it: \"monster-truck\" (the same name you will save it under).","type":"string"}},"required":["model"],"type":"object"}

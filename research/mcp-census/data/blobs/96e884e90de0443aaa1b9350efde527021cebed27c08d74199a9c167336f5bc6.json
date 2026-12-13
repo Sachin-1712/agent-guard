@@ -1,0 +1,1 @@
+"Export a workspace file to a portable format.\n\n        Args:\n            file_id: UUID of the file.\n            file_format: 'markdown', 'pdf', or 'html' (availability depends on file type).\n        "

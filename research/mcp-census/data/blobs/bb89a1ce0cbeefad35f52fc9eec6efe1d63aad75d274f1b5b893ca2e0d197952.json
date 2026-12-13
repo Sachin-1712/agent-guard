@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"category":{"description":"Only services in this category.","enum":["accounting","tax","new-business","m-and-a","valuation","outsourcing","esg","industry","cross-border","assurance"],"type":"string"},"query":{"description":"Free-text filter, e.g. \"409A\" or \"dental\".","maxLength":200,"type":"string"}},"type":"object"}

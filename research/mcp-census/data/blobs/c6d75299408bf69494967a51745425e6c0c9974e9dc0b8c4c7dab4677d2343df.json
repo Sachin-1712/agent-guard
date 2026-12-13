@@ -1,0 +1,1 @@
+{"properties":{"query":{"description":"One Singapore location as the user wrote it: a 6-digit postal code, an address with block, street and optional #floor-unit, or a building or place name, e.g. '570151', 'Blk 123 Ang Mo Kio Ave 6 #04-56', 'Suntec Tower 3', 'ION Orchard'. Abbreviations such as Blk, Ave, St, Lor are fine.","type":"string"}},"required":["query"],"type":"object"}

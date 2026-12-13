@@ -1,0 +1,1 @@
+{"properties":{"order_ids":{"description":"FULL pipe-suffixed order ids","items":{"type":"string"},"type":"array"},"printer":{"description":"Label format, default \"proship\"","enum":["proship","proship_v3p","paperang"],"type":"string"},"size":{"description":"Label size, default \"normal\"","type":"string"}},"required":["order_ids"],"type":"object"}

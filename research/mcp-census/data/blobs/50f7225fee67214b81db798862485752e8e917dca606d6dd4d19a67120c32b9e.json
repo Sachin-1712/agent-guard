@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"projectName":{"maxLength":64,"pattern":"^[A-Za-z0-9._-]{1,64}$","type":"string"},"template":{"enum":["svm-model","borsh-lean","mint-proof","vault-specs","agent-guard","share-math","amm-math","full"],"type":"string"}},"required":[],"type":"object"}

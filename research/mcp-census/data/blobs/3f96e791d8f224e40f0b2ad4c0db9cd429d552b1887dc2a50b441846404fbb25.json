@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"action_value":{"description":"New recharge amount","minimum":5,"type":"number"},"trigger_value":{"description":"New trigger threshold","minimum":100,"type":"number"}},"required":["action_value","trigger_value"],"type":"object"}

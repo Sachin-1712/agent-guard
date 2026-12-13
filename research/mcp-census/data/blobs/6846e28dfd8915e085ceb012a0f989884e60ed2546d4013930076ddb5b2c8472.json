@@ -1,0 +1,1 @@
+"WRITE: Schedule the cancellation of a subscription for a future date and time (it stays active until then). PUT /subscription-schedule-cancellation."

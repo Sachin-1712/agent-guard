@@ -1,0 +1,1 @@
+"Build a NON-CUSTODIAL EVM DEX swap via the SwapTitan EVM router (0x / KyberSwap, best route) on eth/base/bsc/arbitrum/polygon/optimism/avax: returns UNSIGNED calldata {to,data,value} — sign with YOUR OWN wallet. Server never touches funds. 0.6% routing fee (included in the quote). ERC20 input needs prior approval."

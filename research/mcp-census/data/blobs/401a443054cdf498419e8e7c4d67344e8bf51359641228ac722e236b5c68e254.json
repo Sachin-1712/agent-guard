@@ -1,0 +1,1 @@
+"The microphone of the chat card that chat_with_agent opens: the card sends what the user recorded and puts the words into its message field, for the user to read and send. It is app-only, so hosts keep it from the assistant. Nothing is stored, and each agent takes a limited number a day."

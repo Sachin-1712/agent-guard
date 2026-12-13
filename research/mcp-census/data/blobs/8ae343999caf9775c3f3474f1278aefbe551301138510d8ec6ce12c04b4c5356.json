@@ -1,0 +1,1 @@
+{"properties":{"flank":{"default":8,"type":"integer"},"gene":{"type":"string"},"targets":{"anyOf":[{"items":{"type":"string"},"type":"array"},{"type":"string"},{"type":"null"}],"default":null}},"required":["gene"],"type":"object"}

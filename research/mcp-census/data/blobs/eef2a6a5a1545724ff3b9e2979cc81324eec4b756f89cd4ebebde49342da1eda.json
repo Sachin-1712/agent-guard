@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"action":{"default":"show","description":"show, rotate (once), or revoke.","enum":["show","rotate","revoke"],"type":"string"},"storeId":{"description":"Store ID.","type":"string"}},"required":["storeId"],"type":"object"}

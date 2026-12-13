@@ -1,0 +1,1 @@
+"WRITE: Resume a paused subscription so charges and shipments continue on the schedule. PUT /subscription action=resume."

@@ -1,0 +1,1 @@
+"Translate one or more texts into a target language with DeepL. Each text is translated on its own. Billed per character. Free keys must not process personal data. POST /v2/translate."

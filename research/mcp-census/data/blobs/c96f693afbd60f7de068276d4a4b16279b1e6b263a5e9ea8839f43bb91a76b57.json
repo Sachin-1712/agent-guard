@@ -1,0 +1,1 @@
+"List all playlists. Returns array of {id, name, videos_quantity, duration, access_type, updated_at}."

@@ -1,0 +1,1 @@
+{"properties":{"task":{"description":"The task in the user's own plain words, one task per call, e.g. 'renew my passport', 'get rid of an old mattress from my HDB flat', 'claim GST refund at the airport as a tourist', 'file corporate tax for my company', 'book a tennis court'.","type":"string"}},"required":["task"],"type":"object"}

@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"agent_id":{"description":"The agent id (from gladly_list_agents).","type":"string"}},"required":["agent_id"],"type":"object"}

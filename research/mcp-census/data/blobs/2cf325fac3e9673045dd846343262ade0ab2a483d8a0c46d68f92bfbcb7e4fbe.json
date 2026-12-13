@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"confirmation_code":{"maxLength":100,"minLength":1,"type":"string"},"definition_id":{"maxLength":64,"minLength":1,"type":"string"},"target_workspace":{"maxLength":200,"minLength":1,"type":"string"}},"required":["definition_id","target_workspace"],"type":"object"}

@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"credits":{"description":"Results (500–1,000,000; invoice).","maximum":1000000,"minimum":500,"type":"integer"}},"required":["credits"],"type":"object"}

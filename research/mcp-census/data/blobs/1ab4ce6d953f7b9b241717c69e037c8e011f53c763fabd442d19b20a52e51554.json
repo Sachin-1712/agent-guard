@@ -1,0 +1,1 @@
+"Returns full detail for one roof color: description, swatch, sample-house previews, related shades and its ColorMeet page. When a ZIP code is provided, also returns up to 6 nearby pros who install the color, nearest first; without a ZIP the pros list is empty."

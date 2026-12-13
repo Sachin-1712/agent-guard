@@ -1,0 +1,1 @@
+{"properties":{"app":{"title":"App","type":"string"},"country":{"default":"us","title":"Country","type":"string"}},"required":["app"],"title":"app_store_detailsArguments","type":"object"}

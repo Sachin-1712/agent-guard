@@ -1,0 +1,1 @@
+{"properties":{"pdf_base64":{"description":"The commitment PDF, base64-encoded.","type":"string"}},"required":["pdf_base64"],"type":"object"}

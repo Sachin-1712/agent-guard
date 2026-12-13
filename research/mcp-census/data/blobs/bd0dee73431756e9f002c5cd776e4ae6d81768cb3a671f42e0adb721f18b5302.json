@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"categories":{"items":{"type":"string"},"type":"array"},"context":{"maxLength":1000,"type":"string"},"draft":{"maxLength":8000,"type":"string"},"kind":{"enum":["reply","plan","action"],"type":"string"}},"required":["draft"],"type":"object"}

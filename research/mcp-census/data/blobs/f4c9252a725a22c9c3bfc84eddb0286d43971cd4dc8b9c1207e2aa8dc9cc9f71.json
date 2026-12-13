@@ -1,0 +1,1 @@
+"Compares two saved runs of the same ROS check. The baseline and current job IDs identify the earlier and later runs. Reports fixes, regressions and assertions recorded in only one run. Uses zero Hosted minutes."

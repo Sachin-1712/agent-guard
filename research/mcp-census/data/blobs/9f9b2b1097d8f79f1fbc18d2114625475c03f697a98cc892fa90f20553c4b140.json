@@ -1,0 +1,1 @@
+{"properties":{"model_year":{"anyOf":[{"type":"integer"},{"type":"null"}],"default":null,"title":"Model Year"},"vin":{"title":"Vin","type":"string"}},"required":["vin"],"title":"vin_decodeArguments","type":"object"}

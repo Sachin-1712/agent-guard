@@ -1,0 +1,1 @@
+"Validate an EU VAT number live against the official EU VIES service, returning valid/invalid and the registered company name and address where the member state shares them. Use for B2B invoicing, reverse charge checks and KYC. Unavailable member states return an error and are not charged."

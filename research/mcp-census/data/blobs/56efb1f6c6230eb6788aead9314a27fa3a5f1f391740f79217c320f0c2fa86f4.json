@@ -1,0 +1,1 @@
+{"properties":{"symptomOrTopic":{"description":"Symptom or topic (e.g. \"neck pain\", \"lower back\", \"foot reflexology\", \"jet lag\")","type":"string"}},"required":["symptomOrTopic"],"type":"object"}

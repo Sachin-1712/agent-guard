@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"projectId":{"description":"The project to read, from r3_project_create or the R3 app.","type":"string"}},"required":["projectId"],"type":"object"}

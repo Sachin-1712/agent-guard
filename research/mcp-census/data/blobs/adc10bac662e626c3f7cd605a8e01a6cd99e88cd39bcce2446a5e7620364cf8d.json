@@ -1,0 +1,1 @@
+{"properties":{"gene":{"type":"string"},"per_species":{"default":3,"type":"integer"},"qtl_window_kb":{"default":1000,"type":"integer"},"species":{"items":{"type":"string"},"type":"array"}},"required":["gene"],"type":"object"}

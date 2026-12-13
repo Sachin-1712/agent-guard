@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"consentSignature":{"pattern":"^0x[0-9a-fA-F]{130}$","type":"string"},"terms":{"additionalProperties":true,"type":"object"},"termsHash":{"pattern":"^0x[0-9a-fA-F]{64}$","type":"string"}},"required":["consentSignature","terms","termsHash"],"type":"object"}

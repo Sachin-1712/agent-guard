@@ -1,0 +1,1 @@
+{"properties":{"lang":{"description":"Language of the answer. Default en.","enum":["en","he","ru","ar","fr"],"type":"string"},"limit":{"description":"Max results, default 40, hard cap 100","type":"integer"},"query":{"description":"Optional developer name filter, e.g. \"Aldar\"","type":"string"}},"type":"object"}

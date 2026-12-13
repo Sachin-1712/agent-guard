@@ -1,0 +1,1 @@
+{"properties":{"advisory":{"type":"boolean"},"checked_policies":{"type":"object"},"discarded_unverifiable":{"type":"integer"},"findings":{"type":"array"},"message":{"type":"string"},"status":{"type":"string"}},"required":["advisory","checked_policies","status"],"type":"object"}

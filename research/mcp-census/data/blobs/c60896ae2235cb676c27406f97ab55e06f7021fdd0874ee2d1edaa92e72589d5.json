@@ -1,0 +1,1 @@
+{"properties":{"changes":{"type":"object"},"coverage":{"type":["object","string"]},"message":{"type":"string"},"request_id":{"type":["null","string"]},"retrieved_at":{"type":"string"},"status":{"type":"string"},"versions":{"type":"array"}},"required":["status"],"type":"object"}

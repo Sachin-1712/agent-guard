@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"runId":{"description":"A run id.","pattern":"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$","type":"string"},"target":{"description":"Instead of runId: an export target this account owns.","pattern":"^[a-z][a-z0-9-]{1,63}$","type":"string"}},"type":"object"}

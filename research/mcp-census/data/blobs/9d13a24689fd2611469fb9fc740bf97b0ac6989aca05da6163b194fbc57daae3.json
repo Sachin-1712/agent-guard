@@ -1,0 +1,1 @@
+"Get one glossary by id: name, language pair, ready status and entry count. GET /v2/glossaries/{glossary_id}."

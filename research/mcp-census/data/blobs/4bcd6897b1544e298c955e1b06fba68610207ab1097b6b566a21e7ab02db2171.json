@@ -1,0 +1,1 @@
+{"properties":{"address":{"title":"Address","type":"string"}},"required":["address"],"title":"hyperliquid_accountArguments","type":"object"}

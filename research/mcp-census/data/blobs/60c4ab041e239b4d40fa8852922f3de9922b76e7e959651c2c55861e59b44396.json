@@ -1,0 +1,1 @@
+{"properties":{"limit":{"type":"number"},"task":{"type":"string"}},"required":["task"],"type":"object"}

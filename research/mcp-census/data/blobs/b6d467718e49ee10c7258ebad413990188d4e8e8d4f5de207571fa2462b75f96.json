@@ -1,0 +1,1 @@
+{"properties":{"agent":{"type":"object"},"instructions_markdown":{"type":["null","string"]},"loaded_from":{"type":["null","string"]},"message":{"type":"string"},"skills":{"type":"array"},"status":{"type":"string"}},"required":["status"],"type":"object"}

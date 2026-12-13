@@ -1,0 +1,1 @@
+"Create a new folder. Returns the created {id, name, parent_folder_id}."

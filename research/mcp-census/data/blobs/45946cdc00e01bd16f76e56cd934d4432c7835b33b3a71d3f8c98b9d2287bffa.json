@@ -1,0 +1,1 @@
+{"properties":{"chromosome":{"type":"string"},"dataset":{"default":"Pisum sativum Cameor v2 PSPPC","type":"string"},"end":{"default":1000000000,"type":"integer"},"lines":{"items":{"type":"string"},"type":"array"},"start":{"default":1,"type":"integer"}},"required":["chromosome","lines"],"type":"object"}

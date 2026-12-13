@@ -1,0 +1,1 @@
+"Get recently detected pump.fun tokens indexed by RiftBeam. Returns recent mint addresses (newest first) that have been traded on pAMMBay6 (graduated pools). Use mint addresses as input for pump_token_quote."

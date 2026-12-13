@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"limit":{"default":5,"description":"Maximum results to return.","maximum":20,"minimum":1,"type":"integer"},"query":{"description":"Search words, for example \"gtm as code\" or \"lint rules\".","maxLength":200,"minLength":2,"type":"string"}},"required":["query"],"type":"object"}

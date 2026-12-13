@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"search":{"description":"Words to find in the title or description, any case.","type":"string"},"status":{"description":"Only items with this status.","enum":["proposed","planned","in-progress","shipped"],"type":"string"}},"type":"object"}

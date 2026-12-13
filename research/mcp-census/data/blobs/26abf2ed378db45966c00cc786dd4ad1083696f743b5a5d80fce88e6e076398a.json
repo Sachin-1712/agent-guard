@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"id":{"description":"Opaque Rightmark handle returned by search or listing tools.","pattern":"^rm:(lot|index|deal|bounty|guide|card|ref|sub):[A-Za-z0-9._-]{1,80}$","type":"string"}},"required":["id"],"type":"object"}

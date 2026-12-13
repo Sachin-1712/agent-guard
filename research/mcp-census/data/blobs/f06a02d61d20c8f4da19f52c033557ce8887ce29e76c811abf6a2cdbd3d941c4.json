@@ -1,0 +1,1 @@
+"Prepares a fax of a PDF to a fax number and returns a confirmation link. The fax is NOT sent and nothing is charged until the person opens the link, checks the pages and number, pays or uses their FaxUp credits, and presses Send on faxup.net. The PDF comes as file_url (a public https link) or file_base64. The result includes confirm_url, the link the person opens."

@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"question":{"description":"Your question in plain words.","example":"Why is the sky blue?","maxLength":500,"type":"string"}},"required":["question"],"type":"object"}

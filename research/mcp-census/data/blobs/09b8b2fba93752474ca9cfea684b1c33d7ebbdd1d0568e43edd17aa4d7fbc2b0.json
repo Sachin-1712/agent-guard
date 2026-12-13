@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"slug":{"maxLength":200,"minLength":1,"pattern":"^[a-zA-Z0-9][a-zA-Z0-9._-]*$","type":"string"}},"required":["slug"],"type":"object"}

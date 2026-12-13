@@ -1,0 +1,1 @@
+{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"title":"restore_workspace_file_versionOutput","type":"object"}

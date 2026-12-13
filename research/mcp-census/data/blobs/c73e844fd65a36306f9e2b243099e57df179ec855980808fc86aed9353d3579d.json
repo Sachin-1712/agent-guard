@@ -1,0 +1,1 @@
+{"properties":{"auto_join":{"title":"Auto Join","type":"boolean"},"google_event_id":{"title":"Google Event Id","type":"string"},"scenario_id":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Scenario Id"}},"required":["auto_join","google_event_id"],"title":"set_meeting_auto_joinArguments","type":"object"}

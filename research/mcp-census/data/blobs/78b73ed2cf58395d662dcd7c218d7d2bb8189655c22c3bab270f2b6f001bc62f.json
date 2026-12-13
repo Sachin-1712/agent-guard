@@ -1,0 +1,1 @@
+{"properties":{"shop":{"description":"Which RunColors shop to use: pl = runcolors.pl (Poland, PLN, default), com = runcolors.com (ships to Europe and the USA; EUR by default, USD with currency = USD), de = runcolors.de (Germany and Austria, EUR), ua = runcolors.com.ua (Ukraine, UAH).","enum":["pl","com","de","ua"],"type":"string"}},"type":"object"}

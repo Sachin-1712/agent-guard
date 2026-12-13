@@ -1,0 +1,1 @@
+"Get the entries of one glossary as tab-separated text (source TAB target, one entry per line). GET /v2/glossaries/{glossary_id}/entries."

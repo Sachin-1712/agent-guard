@@ -1,0 +1,1 @@
+"Receipt of a mined EVM transaction: success or revert, gas used, effective gas price, fee (and L2 L1 fee), created contract and event logs with Transfer and Approval decoded. Use to confirm a payment or swap."

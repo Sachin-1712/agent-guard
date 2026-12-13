@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"cursor":{"maxLength":64,"minLength":1,"type":"string"},"include":{"items":{"enum":["knowledge","policies"],"type":"string"},"maxItems":2,"minItems":1,"type":"array"}},"required":[],"type":"object"}

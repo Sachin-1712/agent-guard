@@ -1,0 +1,1 @@
+{"properties":{"amount_rsd":{"type":"number"},"pib":{"type":"string"}},"required":["amount_rsd","pib"],"type":"object"}

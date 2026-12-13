@@ -1,0 +1,1 @@
+{"properties":{"filter_trade":{"description":"Filter results to a specific trade category","enum":["hvac","plumbing","electrical"],"type":"string"},"limit":{"description":"Maximum number of results to return (default 10)","type":"number"}},"required":[],"type":"object"}

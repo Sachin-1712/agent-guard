@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"description":{"description":"Free-text card description or listing title","minLength":3,"type":"string"}},"required":["description"],"type":"object"}

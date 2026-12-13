@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"agent_id":{"maxLength":64,"minLength":1,"type":"string"},"from_version":{"minimum":1,"type":"integer"},"platform":{"maxLength":200,"minLength":1,"type":"string"},"to_version":{"minimum":1,"type":"integer"}},"required":["agent_id","from_version","to_version"],"type":"object"}

@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"agent_id":{"type":"string"},"include":{"items":{"enum":["skills","knowledge","policy","terms","freshness"],"type":"string"},"type":"array"},"task":{"maxLength":2000,"type":"string"},"token_budget":{"maximum":16000,"minimum":1000,"type":"integer"}},"required":["task"],"type":"object"}

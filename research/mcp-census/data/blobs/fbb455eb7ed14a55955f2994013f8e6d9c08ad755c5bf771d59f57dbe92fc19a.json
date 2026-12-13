@@ -1,0 +1,1 @@
+{"properties":{"name":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Name"},"template_id":{"title":"Template Id","type":"string"}},"required":["template_id"],"title":"clone_scenario_from_templateArguments","type":"object"}

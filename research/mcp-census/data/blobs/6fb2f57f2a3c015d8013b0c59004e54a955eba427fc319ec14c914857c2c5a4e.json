@@ -1,0 +1,1 @@
+{"properties":{"jobId":{"description":"The id of a search_jobs result.","type":"integer"}},"required":["jobId"],"type":"object"}

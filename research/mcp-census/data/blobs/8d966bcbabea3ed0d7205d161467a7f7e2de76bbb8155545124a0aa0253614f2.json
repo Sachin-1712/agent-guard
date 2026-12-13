@@ -1,0 +1,1 @@
+{"properties":{"end":{"description":"Optional end date YYYY-MM-DD","type":"string"},"market":{"description":"Polymarket market id or Kalshi ticker","type":"string"},"start":{"description":"Optional start date YYYY-MM-DD","type":"string"},"venue":{"description":"Optional venue hint","enum":["polymarket","kalshi"],"type":"string"}},"required":["market"],"type":"object"}

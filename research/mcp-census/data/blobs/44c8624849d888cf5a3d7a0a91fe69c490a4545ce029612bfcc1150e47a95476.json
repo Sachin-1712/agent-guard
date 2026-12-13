@@ -1,0 +1,1 @@
+{"properties":{"currency":{"description":"Price currency, only for shop = com: EUR (default, customers in Europe) or USD (customers in the USA). Ignored for other shops.","enum":["EUR","USD"],"type":"string"},"url":{"description":"Product page URL on runcolors.pl, runcolors.com, runcolors.de or runcolors.com.ua.","type":"string"}},"required":["url"],"type":"object"}

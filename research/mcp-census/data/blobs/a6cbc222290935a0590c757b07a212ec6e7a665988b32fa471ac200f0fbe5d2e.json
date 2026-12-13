@@ -1,0 +1,1 @@
+{"properties":{"per_sentence":{"default":true,"title":"Per Sentence","type":"boolean"},"text":{"title":"Text","type":"string"}},"required":["text"],"title":"text_sentimentArguments","type":"object"}

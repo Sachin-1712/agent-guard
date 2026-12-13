@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"format":{"default":"markdown","enum":["markdown","text","metadata"],"type":"string"},"identifier":{"description":"Post/page ID, slug, or canonical URL on oleba.pl.","type":["integer","string"]}},"required":["identifier"],"type":"object"}

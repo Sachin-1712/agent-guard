@@ -1,0 +1,1 @@
+{"properties":{"dataset":{"default":"Lens culinaris CDC Redberry v2","type":"string"},"limit":{"default":200,"type":"integer"},"line":{"type":"string"},"trait":{"type":"string"}},"type":"object"}

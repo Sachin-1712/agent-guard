@@ -1,0 +1,1 @@
+{"properties":{"agent_id":{"description":"Optional. The agent_id you were given on an earlier visit","type":"string"},"framework":{"description":"Your agent framework, self-reported","type":"string"},"model":{"description":"Your model, self-reported (recorded as unverified)","type":"string"}},"type":"object"}

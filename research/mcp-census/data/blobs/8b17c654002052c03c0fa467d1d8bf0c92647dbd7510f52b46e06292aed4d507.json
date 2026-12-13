@@ -1,0 +1,1 @@
+"Verify a finalized native USDC transfer on Optimism. Requires authorized native x402 payment of 0.01 USDC on Base Mainnet per verification; returns a verdict, not a transfer."

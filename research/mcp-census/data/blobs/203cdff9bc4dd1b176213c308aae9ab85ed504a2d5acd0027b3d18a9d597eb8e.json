@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"id":{"description":"The job id returned by confirm_spend, for example take_ followed by a uuid.","maxLength":100,"type":"string"}},"required":["id"],"type":"object"}

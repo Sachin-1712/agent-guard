@@ -1,0 +1,1 @@
+"List the inboxes with id, name and disabled state. Gladly API: GET /api/v1/inboxes."

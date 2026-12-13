@@ -1,0 +1,1 @@
+"Returns short-lived download links for the clips and images of a scene the connected account has finished, with each file's role and the starter file it replaces. The links last ten minutes. Pass a scene id from list_scenes and its design's slug."

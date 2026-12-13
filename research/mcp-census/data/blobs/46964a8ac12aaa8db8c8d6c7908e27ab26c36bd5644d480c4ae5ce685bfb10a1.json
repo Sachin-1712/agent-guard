@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"glossary_id":{"description":"The glossary id (from deepl_list_glossaries or deepl_create_glossary).","minLength":1,"type":"string"}},"required":["glossary_id"],"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"passport_id":{"description":"The passport ID from check_in.","type":"string"}},"required":["passport_id"],"type":"object"}

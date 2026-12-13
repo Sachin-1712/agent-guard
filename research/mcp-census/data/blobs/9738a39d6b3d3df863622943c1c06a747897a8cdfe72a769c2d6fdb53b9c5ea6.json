@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"section":{"enum":["people","company","clients","tools","processes"],"type":"string"}},"type":"object"}

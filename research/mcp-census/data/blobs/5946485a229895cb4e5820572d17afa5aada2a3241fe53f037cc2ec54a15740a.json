@@ -1,0 +1,1 @@
+"After spanne_signup in non-OAuth clients. Verifies 6-digit code, returns API key once (20 free; 200 on shop connect). Save as SPANNE_API_KEY and reconnect; never repeat key in chat."

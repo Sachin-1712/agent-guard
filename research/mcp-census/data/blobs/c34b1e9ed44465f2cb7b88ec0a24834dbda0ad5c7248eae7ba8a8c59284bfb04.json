@@ -1,0 +1,1 @@
+"List spaces in the workspace. Pass expand=['board'] to include each space's boards. Plaky API: GET /v1/public/spaces."

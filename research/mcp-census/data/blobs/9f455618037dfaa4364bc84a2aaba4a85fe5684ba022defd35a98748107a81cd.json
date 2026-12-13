@@ -1,0 +1,1 @@
+"Use this when searching Rightmark Private Sale lots, Price Index benchmarks, Deal Tracker deals, Wanted bounties, guides, or authorized signed-in records by keyword or lot code. Returns opaque rm:* handles for fetch. Do not use when you already have an rm:* handle."

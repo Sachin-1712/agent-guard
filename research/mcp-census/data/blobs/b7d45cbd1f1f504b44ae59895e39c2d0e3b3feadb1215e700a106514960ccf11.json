@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"lang":{"description":"Language for data labels (industries, statement items, categories) and links: en, ja, ko or vi; default en","enum":["en","ja","ko","vi"],"type":"string"}},"type":"object"}

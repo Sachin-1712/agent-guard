@@ -1,0 +1,1 @@
+"Returns a link for the user to open in a browser, where they add one photo of their product to this scene. The link works once, for 15 minutes, and needs no sign-in. Give the link to the user, then call get_scene to see the photo once it is ready. Only scenes whose subject is a product take a photo."

@@ -1,0 +1,1 @@
+"WRITE: Add products or variants to a subscription rule without touching the ones already linked. PUT /subscription-rule/append-product-variants."

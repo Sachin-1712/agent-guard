@@ -1,0 +1,1 @@
+"Send the editors a story the site is missing. Needs an API key in the Authorization header (Bearer <key>); request one at https://distribute.software/submit. Tips go to a review queue and are never published automatically."

@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"task":{"description":"Optional plain description of the task, to filter the catalog.","type":"string"}},"type":"object"}

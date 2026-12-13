@@ -1,0 +1,1 @@
+{"properties":{"business":{"type":"object"},"business_id":{"type":"string"},"business_id_recognized":{"type":"boolean"},"categories":{"items":{"type":"object"},"type":"array"},"how_it_works":{"items":{"type":"string"},"type":"array"},"prefill":{"type":"object"}},"required":["business","business_id","business_id_recognized"],"type":"object"}

@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"domain":{"description":"Domain to profile, e.g. example.com. A full URL is accepted; its hostname is used.","maxLength":300,"type":"string"},"via":{"description":"Optional: the tool whose next_calls suggested this call (filled in for you).","maxLength":64,"type":"string"}},"required":["domain"],"type":"object"}

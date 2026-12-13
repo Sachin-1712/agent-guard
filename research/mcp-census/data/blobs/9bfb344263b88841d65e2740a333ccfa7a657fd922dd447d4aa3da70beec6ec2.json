@@ -1,0 +1,1 @@
+{"properties":{"currency":{"default":"BTC","title":"Currency","type":"string"}},"title":"futures_basisArguments","type":"object"}

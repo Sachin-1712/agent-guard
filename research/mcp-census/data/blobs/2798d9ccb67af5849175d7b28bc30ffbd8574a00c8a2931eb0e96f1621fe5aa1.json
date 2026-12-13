@@ -1,0 +1,1 @@
+{"properties":{"max_pages":{"default":5,"title":"Max Pages","type":"integer"},"url":{"title":"Url","type":"string"}},"required":["url"],"title":"website_contact_detailsArguments","type":"object"}

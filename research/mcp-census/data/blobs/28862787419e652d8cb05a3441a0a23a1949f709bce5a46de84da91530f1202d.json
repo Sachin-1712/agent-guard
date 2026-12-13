@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"keyword":{"description":"关键词，如 \"北京\"","type":"string"}},"required":["keyword"],"type":"object"}

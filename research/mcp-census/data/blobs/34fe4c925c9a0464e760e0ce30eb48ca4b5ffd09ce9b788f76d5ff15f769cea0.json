@@ -1,0 +1,1 @@
+{"properties":{"end":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"End"},"start":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Start"},"window_hours":{"default":3,"title":"Window Hours","type":"number"},"zone":{"title":"Zone","type":"string"}},"required":["zone"],"title":"eu_power_pricesArguments","type":"object"}

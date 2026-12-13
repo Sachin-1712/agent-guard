@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"monitorId":{"description":"One monitor ID to include recent cycles.","type":"string"}},"type":"object"}

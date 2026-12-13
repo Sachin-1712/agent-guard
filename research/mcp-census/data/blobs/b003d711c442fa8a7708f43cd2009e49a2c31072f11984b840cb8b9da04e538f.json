@@ -1,0 +1,1 @@
+"Deterministically resolve a folder by name/ID/URL and rename it (PUT /folders/{id}). dry_run=true (default) previews the rename."

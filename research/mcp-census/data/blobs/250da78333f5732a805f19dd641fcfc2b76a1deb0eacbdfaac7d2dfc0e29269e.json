@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"disclosure_tier":{"enum":["L1","L2","L3"],"type":"string"},"skill_id":{"type":"string"}},"required":["skill_id"],"type":"object"}

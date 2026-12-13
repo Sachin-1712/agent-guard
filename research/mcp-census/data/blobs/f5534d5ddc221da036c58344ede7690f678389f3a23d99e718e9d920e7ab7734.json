@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"id":{"description":"Program id from find_lenders.","pattern":"^[a-z0-9-]{3,130}$","type":"string"},"institution":{"description":"Institution name, if no id.","maxLength":80,"minLength":2,"type":"string"}},"type":"object"}

@@ -1,0 +1,1 @@
+"Explain a cron expression (5 fields, names like mon-fri, or @daily) in plain English and list its next run times in any UTC offset. Use to check schedules before deploying jobs."

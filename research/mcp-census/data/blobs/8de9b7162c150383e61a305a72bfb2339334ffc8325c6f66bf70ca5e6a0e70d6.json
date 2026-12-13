@@ -1,0 +1,1 @@
+"One item. part = 'summary' (metadata + short summary), 'outline' (every anchor with its first words),\n    'text' or 'transcript' (full words, paged at 4,000 words; pass the returned cursor for the next page)."

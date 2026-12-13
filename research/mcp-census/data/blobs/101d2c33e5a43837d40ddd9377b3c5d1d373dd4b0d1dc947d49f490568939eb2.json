@@ -1,0 +1,1 @@
+{"properties":{"app_slug":{"type":"string"},"release_id":{"type":"string"},"rollout_percent":{"maximum":100,"minimum":1,"type":"integer"}},"required":["app_slug","release_id","rollout_percent"],"type":"object"}

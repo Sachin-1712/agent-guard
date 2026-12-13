@@ -1,0 +1,1 @@
+{"properties":{"chain":{"default":"sol","description":"Blockchain: sol (Solana), eth (Ethereum), base, arbitrum or bsc (BNB Smart Chain). Default sol.","enum":["sol","eth","base","arbitrum","bsc"],"type":"string"},"signedTx":{"description":"Signed transaction (base64 for Solana, 0x hex for EVM)","type":"string"}},"required":["signedTx"],"type":"object"}

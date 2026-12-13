@@ -1,0 +1,1 @@
+{"properties":{"limit":{"default":25,"title":"Limit","type":"integer"},"metric":{"default":"revenue","title":"Metric","type":"string"},"order":{"default":"desc","title":"Order","type":"string"},"period":{"default":"CY2024","title":"Period","type":"string"}},"title":"sec_metric_screenArguments","type":"object"}

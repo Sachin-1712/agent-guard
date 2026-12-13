@@ -1,0 +1,1 @@
+{"properties":{"url":{"description":"absolute https URL of the MCP endpoint, e.g. https://host/mcp","type":"string"},"urls":{"description":"batch form: 2 to 5 absolute https URLs, checked with the same battery in one call (each one counts against the same daily egress budget as a single preflight)","items":{"type":"string"},"type":"array"}},"type":"object"}

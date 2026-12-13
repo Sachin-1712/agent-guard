@@ -1,0 +1,1 @@
+{"additionalProperties":false,"minProperties":1,"properties":{"canonical":{"maxLength":2048,"type":"string"},"description":{"maxLength":2048,"type":"string"},"robots":{"maxLength":512,"type":"string"},"title":{"maxLength":512,"type":"string"}},"type":"object"}

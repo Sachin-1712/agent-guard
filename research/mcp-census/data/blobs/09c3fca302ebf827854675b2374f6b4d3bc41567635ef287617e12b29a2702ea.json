@@ -1,0 +1,1 @@
+"Every field of the Shift Pattern Generator enquiry: key, label, type, whether required, help text and the allowed options where there are any. Pass answers to submit_enquiry keyed by field key."

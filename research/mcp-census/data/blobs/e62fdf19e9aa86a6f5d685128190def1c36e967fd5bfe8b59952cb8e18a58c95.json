@@ -1,0 +1,1 @@
+{"properties":{"base":{"description":"Base currency, default USD","type":"string"},"symbols":{"description":"Optional comma-separated quote currencies","type":"string"}},"type":"object"}

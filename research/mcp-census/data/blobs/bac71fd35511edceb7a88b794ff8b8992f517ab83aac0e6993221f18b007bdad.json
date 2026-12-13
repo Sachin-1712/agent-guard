@@ -1,0 +1,1 @@
+{"properties":{"amount":{"description":"Optional amount of from-asset","type":"number"},"from":{"description":"Optional asset to send, e.g. btc, sol, usdt","type":"string"},"private":{"description":"Optional: link to the private UnchainedSwap route","type":"boolean"},"to":{"description":"Optional asset to receive, e.g. xmr","type":"string"}},"required":[],"type":"object"}

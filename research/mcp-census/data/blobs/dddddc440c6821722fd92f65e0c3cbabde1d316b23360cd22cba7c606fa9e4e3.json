@@ -1,0 +1,1 @@
+"Get full details of a scenario including all its questions.\n\n        Args:\n            scenario_id: UUID of the scenario.\n        "

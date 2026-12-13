@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"family":{"anyOf":[{"const":4,"type":"number"},{"const":6,"type":"number"}]},"target":{"maxLength":253,"minLength":1,"type":"string"}},"required":["target"],"type":"object"}

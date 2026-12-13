@@ -1,0 +1,1 @@
+{"properties":{"ticker":{"description":"Ticker, e.g. AAPL (symbol also accepted)","type":"string"}},"required":["ticker"],"type":"object"}

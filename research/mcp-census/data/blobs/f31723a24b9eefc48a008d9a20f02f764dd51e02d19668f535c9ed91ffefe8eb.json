@@ -1,0 +1,1 @@
+"List all videos in a playlist. Returns array of {id, video_id, order, video: {id, title, duration}}."

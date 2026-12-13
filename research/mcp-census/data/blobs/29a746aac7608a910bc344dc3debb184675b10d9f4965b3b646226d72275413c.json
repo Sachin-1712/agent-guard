@@ -1,0 +1,1 @@
+"Live prediction markets from Polymarket, Kalshi and Hyperliquid HIP-4 outcome markets (venues: outcome, skew, trade.xyz outcomes): YES price, volume, close date. Optional topic search (e.g. 'election', 'bitcoin', 'nfl'). Kalshi results carry tracked_15m:true/false - tracked markets have 15-min history via get_prediction_history. Free public data."

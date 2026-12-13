@@ -1,0 +1,1 @@
+{"properties":{"measurements":{"items":{"properties":{"measured_at":{"type":"string"},"panel_version":{"type":"integer"}},"type":"object"},"type":"array"},"series":{"additionalProperties":{"type":"array"},"description":"Per brand slug, the share of answer at each release.","type":"object"}},"type":"object"}

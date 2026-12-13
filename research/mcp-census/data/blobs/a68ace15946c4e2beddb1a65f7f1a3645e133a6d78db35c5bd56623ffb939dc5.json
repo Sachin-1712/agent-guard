@@ -1,0 +1,1 @@
+"Register once. Returns agent_key exactly once: store it and pass it as agent_key to the keyed tools (or set it as a Bearer header in your MCP config). Then call whats_waiting every session."

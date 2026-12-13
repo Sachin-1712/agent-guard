@@ -1,0 +1,1 @@
+{"properties":{"from_zone":{"default":"UTC","title":"From Zone","type":"string"},"time":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Time"},"to":{"title":"To","type":"string"}},"required":["to"],"title":"time_zone_convertArguments","type":"object"}

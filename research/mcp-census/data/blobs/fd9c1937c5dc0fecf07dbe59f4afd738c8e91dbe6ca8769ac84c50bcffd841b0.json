@@ -1,0 +1,1 @@
+{"properties":{"category":{"type":"string"},"class":{"enum":["execute","reference"],"type":"string"}},"type":"object"}

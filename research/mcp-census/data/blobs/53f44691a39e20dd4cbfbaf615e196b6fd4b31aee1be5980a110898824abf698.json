@@ -1,0 +1,1 @@
+{"properties":{"app_slug":{"type":"string"}},"required":["app_slug"],"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"limit":{"default":10,"type":"integer"},"offset":{"default":0,"type":"integer"},"passages_per_paper":{"default":2,"type":"integer"},"question":{"type":"string"},"year_from":{"type":"integer"},"year_to":{"type":"integer"}},"required":["question"],"type":"object"}

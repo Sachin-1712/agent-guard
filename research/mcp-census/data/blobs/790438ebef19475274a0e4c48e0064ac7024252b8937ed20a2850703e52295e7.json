@@ -1,0 +1,1 @@
+"Enrich the business profile from its website.\n\n        Scrapes the website URL, extracts structured profile fields, and writes\n        them to the business profile. Only blank fields are filled.\n\n        Args:\n            website_url: Optional URL to enrich from. If omitted, the profile's\n                stored website URL is used.\n        "

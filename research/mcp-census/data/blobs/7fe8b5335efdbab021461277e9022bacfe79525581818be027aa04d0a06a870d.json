@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"asset":{"default":"USDC","description":"Supported account asset symbol.","type":"string"}},"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"url":{"title":"Url","type":"string"}},"required":["url"],"title":"http_headersArguments","type":"object"}

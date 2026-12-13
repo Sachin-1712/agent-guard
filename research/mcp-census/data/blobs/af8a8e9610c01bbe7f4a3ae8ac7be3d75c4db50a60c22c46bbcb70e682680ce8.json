@@ -1,0 +1,1 @@
+"Get the account's business profile.\n\n        The business profile is account-level: one profile owned by the\n        account and shared across all of its workspaces (there is no\n        per-workspace profile). Returns the company profile, employees,\n        products, competitors, and auto-setup status.\n        "

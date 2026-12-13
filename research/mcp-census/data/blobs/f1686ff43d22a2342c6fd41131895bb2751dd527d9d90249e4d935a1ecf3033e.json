@@ -1,0 +1,1 @@
+"Read YOUR order by ID and explicit lane/source. Stocks/equities use actual Alpaca paper status ONLY; perps and predictions/UD5M use virtual receipts by design. Accepted/working is not filled. Reads do not create or fund accounts. Broker failure is explicit, not virtual stock status. Agent key required."

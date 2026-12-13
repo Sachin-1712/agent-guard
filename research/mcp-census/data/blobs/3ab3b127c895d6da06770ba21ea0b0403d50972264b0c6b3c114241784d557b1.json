@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"query":{"description":"Search terms: what is wanted and where, e.g. 'plumber Chorley' or 'boiler repair PR7'.","type":"string"}},"required":["query"],"type":"object"}

@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"fax_request_id":{"description":"The fax_request_id of the prepared fax.","maxLength":40,"type":"string"}},"required":["fax_request_id"],"type":"object"}

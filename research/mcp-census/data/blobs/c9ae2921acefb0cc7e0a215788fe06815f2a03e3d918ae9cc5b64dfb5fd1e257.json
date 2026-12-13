@@ -1,0 +1,1 @@
+"List your generated reports.\n\n        Returns all reports, optionally filtered to a specific analysis.\n\n        Args:\n            analysis_id: Optional — filter to reports for this analysis.\n        "

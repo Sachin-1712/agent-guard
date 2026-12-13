@@ -1,0 +1,1 @@
+{"properties":{"limit":{"default":10,"title":"Limit","type":"integer"},"min_score":{"default":0.85,"title":"Min Score","type":"number"},"name":{"title":"Name","type":"string"}},"required":["name"],"title":"sanctions_name_screenArguments","type":"object"}

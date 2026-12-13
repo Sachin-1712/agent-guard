@@ -1,0 +1,1 @@
+"Clone a scenario template as your own custom scenario.\n\n        Creates a copy of a system template that you can then customize.\n\n        Args:\n            template_id: UUID of the template to clone.\n            name: Optional custom name for the cloned scenario.\n        "

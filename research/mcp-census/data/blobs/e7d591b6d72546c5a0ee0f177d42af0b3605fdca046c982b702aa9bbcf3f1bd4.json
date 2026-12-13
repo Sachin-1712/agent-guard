@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"approved_only":{"type":"boolean"},"disclosure_tier":{"enum":["L1","L2","L3"],"type":"string"},"limit":{"type":"integer"},"query":{"type":"string"}},"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"databases":{"anyOf":[{"items":{"type":"string"},"type":"array"},{"type":"string"},{"type":"null"}],"default":null},"evalue":{"default":1e-10,"type":"number"},"max_hits":{"default":20,"type":"integer"},"sequence":{"type":"string"}},"required":["sequence"],"type":"object"}

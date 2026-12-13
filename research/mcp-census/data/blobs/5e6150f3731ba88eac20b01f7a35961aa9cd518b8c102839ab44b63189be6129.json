@@ -1,0 +1,1 @@
+{"properties":{"data":{"description":"Structured tool output payload.","type":"object"},"roi_proof":{"description":"Token compression and cost-savings verification metrics.","type":"object"},"status":{"description":"Execution status ('ok' or 'payment_required').","type":"string"}},"required":["status"],"type":"object"}

@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"state":{"description":"Two-letter state or territory code, e.g. NY. Omit for the whole US.","pattern":"^[A-Za-z]{2}$","type":"string"}},"type":"object"}

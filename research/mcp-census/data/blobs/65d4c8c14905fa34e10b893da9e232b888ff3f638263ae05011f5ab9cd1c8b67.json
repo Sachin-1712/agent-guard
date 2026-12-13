@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"id":{"description":"The id of a result returned by `search`.","type":"string"}},"required":["id"],"type":"object"}

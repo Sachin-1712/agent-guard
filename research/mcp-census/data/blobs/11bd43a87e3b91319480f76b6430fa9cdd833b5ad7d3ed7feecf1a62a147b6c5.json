@@ -1,0 +1,1 @@
+{"properties":{"countries":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Countries"}},"title":"central_bank_ratesArguments","type":"object"}

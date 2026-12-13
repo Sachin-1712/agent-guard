@@ -1,0 +1,1 @@
+"Retrieve a job’s recorded assertions, execution scope, requirement grades, repair guidance and measured time. Supply exactly one ID. Use job_id from a receipt or request_id from the original submission if the reply was lost. A lookup starts no new worker."

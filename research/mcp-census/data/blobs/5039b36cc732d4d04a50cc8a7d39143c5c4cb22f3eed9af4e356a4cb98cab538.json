@@ -1,0 +1,1 @@
+{"properties":{"lang":{"description":"Language of the answer. Default en.","enum":["en","he","ru","ar","fr"],"type":"string"},"query":{"description":"Optional area name filter, e.g. \"Marjan\"","type":"string"}},"type":"object"}

@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"answers":{"additionalProperties":{"anyOf":[{"maxLength":20,"type":"string"},{"type":"number"}]},"propertyNames":{"maxLength":30,"type":"string"},"type":"object"},"lane":{"enum":["PC","BC"],"type":"string"}},"required":["answers","lane"],"type":"object"}

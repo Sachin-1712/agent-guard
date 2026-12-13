@@ -1,0 +1,1 @@
+{"properties":{"vat_number":{"title":"Vat Number","type":"string"}},"required":["vat_number"],"title":"eu_vat_checkArguments","type":"object"}

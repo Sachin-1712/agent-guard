@@ -1,0 +1,1 @@
+{"properties":{"competition_id":{"description":"competition id from list_competitions","type":"string"}},"required":["competition_id"],"type":"object"}

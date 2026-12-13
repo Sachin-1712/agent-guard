@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"category":{"enum":["creative","marketing","business","productivity","coding","education","personal","research","other"],"type":"string"}},"type":"object"}

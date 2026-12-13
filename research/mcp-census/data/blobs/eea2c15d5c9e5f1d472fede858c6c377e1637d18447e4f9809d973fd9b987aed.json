@@ -1,0 +1,1 @@
+{"properties":{"chain":{"default":"base","title":"Chain","type":"string"},"token":{"title":"Token","type":"string"}},"required":["token"],"title":"token_due_diligence_reportArguments","type":"object"}

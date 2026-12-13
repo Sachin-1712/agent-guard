@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"kind":{"description":"Only feature requests, or only bug reports","enum":["feature","bug"],"type":"string"},"status":{"description":"Only this status","enum":["requested","building","shipped"],"type":"string"}},"type":"object"}

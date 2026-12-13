@@ -1,0 +1,1 @@
+{"properties":{"days":{"default":14,"title":"Days","type":"integer"},"key":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Key"},"uses":{"default":1,"title":"Uses","type":"integer"}},"title":"inviteArguments","type":"object"}

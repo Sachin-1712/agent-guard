@@ -1,0 +1,1 @@
+"Get detailed information about a specific analysis.\n\n        Returns metadata, processing runs, and optionally audio intelligence\n        (emotions, sentiment, topics) for a meeting analysis.\n\n        Args:\n            analysis_id: UUID of the analysis.\n            include_audio_intelligence: If true, include emotion/sentiment/topic data.\n        "

@@ -1,0 +1,1 @@
+{"properties":{"gene":{"type":"string"},"group":{"type":"string"},"min_n":{"default":5,"type":"integer"},"panel":{"type":"string"},"trait":{"type":"string"},"trial":{"type":"string"}},"required":["gene"],"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"company":{"title":"Company","type":"string"}},"required":["company"],"title":"company_financial_health_reportArguments","type":"object"}

@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"query":{"description":"Service or pricing phrase, e.g. remont łazienki, malowanie, gładź, elektryka.","maxLength":120,"minLength":2,"type":"string"}},"required":["query"],"type":"object"}

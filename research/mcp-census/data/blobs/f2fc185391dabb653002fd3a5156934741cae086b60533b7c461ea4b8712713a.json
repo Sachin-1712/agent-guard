@@ -1,0 +1,1 @@
+{"properties":{"package":{"title":"Package","type":"string"}},"required":["package"],"title":"npm_packageArguments","type":"object"}

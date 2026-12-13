@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"category":{"type":"string"},"limit":{"type":"integer"},"policy_id":{"type":"string"},"query":{"type":"string"}},"type":"object"}

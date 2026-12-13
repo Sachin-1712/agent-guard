@@ -1,0 +1,1 @@
+{"properties":{"address":{"title":"Address","type":"string"}},"required":["address"],"title":"wallet_profile_reportArguments","type":"object"}

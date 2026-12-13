@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"domain":{"maxLength":253,"minLength":1,"type":"string"},"selector":{"pattern":"^[A-Za-z0-9_-]{1,63}$","type":"string"}},"required":["domain","selector"],"type":"object"}

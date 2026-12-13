@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"body":{"description":"Plain text of the note.","maxLength":20000,"minLength":1,"type":"string"},"conversation_id":{"description":"The conversation id.","type":"string"}},"required":["body","conversation_id"],"type":"object"}

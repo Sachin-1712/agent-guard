@@ -1,0 +1,1 @@
+{"properties":{"analysis_id":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Analysis Id"},"question":{"title":"Question","type":"string"},"scenario_id":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Scenario Id"}},"required":["question"],"title":"search_transcriptsArguments","type":"object"}

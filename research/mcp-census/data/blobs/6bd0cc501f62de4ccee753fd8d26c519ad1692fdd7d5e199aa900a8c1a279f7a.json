@@ -1,0 +1,1 @@
+"Read exact ROS 2 Jazzy field declarations, request/response or goal/result/feedback sections, nested message types, Python imports and C++ type names. Also locates pinned rclpy API references. Accepts a full or short name, a single Python from-import, or a package-qualified ROS interface filename. If several symbols match, choose a fully qualified candidate."

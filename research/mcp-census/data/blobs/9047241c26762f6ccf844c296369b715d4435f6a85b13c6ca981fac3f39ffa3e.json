@@ -1,0 +1,1 @@
+{"properties":{"hours":{"default":24,"title":"Hours","type":"integer"},"postcode":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Postcode"}},"title":"uk_grid_carbonArguments","type":"object"}

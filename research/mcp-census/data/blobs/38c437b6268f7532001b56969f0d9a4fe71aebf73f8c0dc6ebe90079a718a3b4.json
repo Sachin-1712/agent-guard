@@ -1,0 +1,1 @@
+"Gets one location by the locationId that find_deals_nearby returns: its address, phone, opening hours for each day, typical spend, photos and every deal it offers now. Use it when the shopper asks about one place, such as whether it is open on Sunday."

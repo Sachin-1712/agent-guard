@@ -1,0 +1,1 @@
+"Build wallet-bound unsigned approve/deposit or redeem templates from live pool state. Amount inputs are exact base-unit integer strings with 6 decimals. Averray never signs, receives, brokers, or relays these transactions."

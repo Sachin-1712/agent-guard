@@ -1,0 +1,1 @@
+{"properties":{"code":{"title":"Code","type":"string"},"key":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Key"},"label":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Label"},"name":{"title":"Name","type":"string"}},"required":["code","name"],"title":"pairArguments","type":"object"}

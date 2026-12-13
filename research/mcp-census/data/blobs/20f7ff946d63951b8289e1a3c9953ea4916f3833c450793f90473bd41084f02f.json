@@ -1,0 +1,1 @@
+{"properties":{"license_type":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"License Type"},"limit":{"default":10,"title":"Limit","type":"integer"},"q":{"title":"Q","type":"string"}},"required":["q"],"title":"free_image_searchArguments","type":"object"}

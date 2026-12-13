@@ -1,0 +1,1 @@
+{"properties":{"page":{"description":"Default 1","type":"number"},"per_page":{"description":"Default 50, max 100","type":"number"},"status":{"description":"Optional status code filter","type":"number"}},"type":"object"}

@@ -1,0 +1,1 @@
+"List what the Singapore Buying Desk quotes. Returns the office and IT supply categories, each with the specs needed to price it, then the event print and merch categories with whether each gets an instant price, plus the operator's company details. Use it to check whether an item is covered before quoting. Example input: {}."

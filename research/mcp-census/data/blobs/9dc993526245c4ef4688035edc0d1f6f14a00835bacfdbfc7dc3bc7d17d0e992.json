@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"limit":{"default":5,"maximum":20,"minimum":1,"type":"integer"},"query":{"description":"keywords","type":"string"}},"required":["query"],"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"chain":{"default":"ethereum","title":"Chain","type":"string"},"fee":{"anyOf":[{"type":"integer"},{"type":"null"}],"default":null,"title":"Fee"},"token_in":{"title":"Token In","type":"string"},"token_out":{"default":"USDC","title":"Token Out","type":"string"}},"required":["token_in"],"title":"uniswap_priceArguments","type":"object"}

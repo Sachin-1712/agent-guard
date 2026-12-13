@@ -1,0 +1,1 @@
+"Get a previously generated report.\n\n        Returns the full report with executive summary, findings, concerns,\n        recommendations, and cost/token details.\n\n        Args:\n            report_id: UUID of the report.\n        "

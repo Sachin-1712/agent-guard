@@ -1,0 +1,1 @@
+"Compatibility alias of get_wifi_facts for a flight number with no date. Use when the user asks for a quick WiFi answer and get_wifi_facts is not available. Returns the same answer line, confidence, last_observed and basis, without the dated tail prediction. Otherwise use get_wifi_facts."

@@ -1,0 +1,1 @@
+{"properties":{"candidates":{"type":"array"},"message":{"type":["null","string"]},"person":{"type":["null","object"]},"scope":{"type":["null","string"]},"status":{"type":"string"},"your_items":{"type":"array"}},"required":["status"],"type":"object"}

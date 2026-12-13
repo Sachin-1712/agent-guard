@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"language":{"description":"Preferred language for free-text fields (de, en, nl). Optional; codes, times and prices are language-independent.","enum":["de","en","nl"],"type":"string"}},"type":"object"}

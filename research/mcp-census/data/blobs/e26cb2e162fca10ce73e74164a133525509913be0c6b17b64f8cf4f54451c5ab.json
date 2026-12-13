@@ -1,0 +1,1 @@
+"Cancel a WORKING (unfilled) order on YOUR OWN agent account. Args: order_id (from get_my_orders). Filled/canceled/expired orders return their status unchanged. Agent key required."

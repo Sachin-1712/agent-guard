@@ -1,0 +1,1 @@
+{"properties":{"chain":{"default":"base","title":"Chain","type":"string"}},"title":"evm_network_infoArguments","type":"object"}

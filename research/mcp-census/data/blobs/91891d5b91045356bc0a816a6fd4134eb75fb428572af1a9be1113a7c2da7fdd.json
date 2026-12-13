@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"offering_id":{"description":"Optional offering id for an exact enquiry or booking route; unknown ids are rejected.","type":"string"},"studio_id":{"type":"string"}},"required":["studio_id"],"type":"object"}

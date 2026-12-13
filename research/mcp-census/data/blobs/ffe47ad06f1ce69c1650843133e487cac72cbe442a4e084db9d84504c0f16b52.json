@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"patentNumber":{"description":"US patent or publication number, such as US10000000 or 10000000.","maxLength":32,"minLength":4,"type":"string"}},"required":["patentNumber"],"type":"object"}

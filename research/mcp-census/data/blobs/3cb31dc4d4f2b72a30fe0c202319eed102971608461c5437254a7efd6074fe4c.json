@@ -1,0 +1,1 @@
+{"properties":{"domain":{"title":"Domain","type":"string"}},"required":["domain"],"title":"email_securityArguments","type":"object"}

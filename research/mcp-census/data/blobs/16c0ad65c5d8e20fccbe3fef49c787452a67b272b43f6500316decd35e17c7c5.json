@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"page":{"description":"Page number, from 1 (default 1); 50 per page. Pass the previous reply's next_page.","exclusiveMinimum":0,"maximum":100000,"type":"integer"}},"type":"object"}

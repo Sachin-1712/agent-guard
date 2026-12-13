@@ -1,0 +1,1 @@
+"Get structured sections of a report.\n\n        Returns specific sections (executive_summary, timeline, concerns,\n        recommendations, speaker_analysis) of a generated report.\n\n        Args:\n            report_id: UUID of the report.\n            section_type: Optional — filter to a specific section type.\n        "

@@ -1,0 +1,1 @@
+"How much a spender (router, Permit2, protocol) is approved to move from an owner's ERC-20 balance, with an unlimited-approval flag. Use to check approvals before a swap or to audit risky approvals."

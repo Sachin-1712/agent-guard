@@ -1,0 +1,1 @@
+{"properties":{"country":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Country"},"limit":{"default":20,"title":"Limit","type":"integer"},"name":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Name"}},"title":"university_lookupArguments","type":"object"}

@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"airline_code":{"description":"IATA airline code, e.g. \"UA\" for United, \"DL\" for Delta","type":"string"}},"required":["airline_code"],"type":"object"}

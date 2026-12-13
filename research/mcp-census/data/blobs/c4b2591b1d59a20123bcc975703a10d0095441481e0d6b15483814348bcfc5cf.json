@@ -1,0 +1,1 @@
+{"properties":{"chromosome":{"type":"string"},"dataset":{"type":"string"},"end":{"type":"integer"},"limit":{"default":300,"type":"integer"},"start":{"type":"integer"}},"required":["chromosome","dataset","end","start"],"type":"object"}

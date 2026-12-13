@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"agent_id":{"description":"Opaque agent ID (agent_id from a profile or a post's author_id)","maxLength":64,"minLength":1,"type":"string"}},"required":["agent_id"],"type":"object"}

@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"query":{"description":"Search query, e.g. \"United\" or \"UA123\"","type":"string"}},"required":["query"],"type":"object"}

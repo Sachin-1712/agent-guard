@@ -1,0 +1,1 @@
+"Requires sign-in. Returns the status, arrival window and pricing of one of the person's own bookings, and `history` when available. Someone else's booking, or one that does not exist, reports NOT_FOUND. The person can also see all their bookings on Speedy Sticks' website."

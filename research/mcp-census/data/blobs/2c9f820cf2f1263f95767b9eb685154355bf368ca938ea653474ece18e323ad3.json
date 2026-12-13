@@ -1,0 +1,1 @@
+{"properties":{"message":{"type":["null","string"]},"scope":{"type":["null","string"]},"sections":{"type":"object"},"status":{"type":"string"}},"required":["sections","status"],"type":"object"}

@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"from":{"maxLength":32,"pattern":"^[A-Za-z0-9._-]{1,32}$","type":"string"},"slug":{"maxLength":64,"pattern":"^[a-z0-9-]{1,64}$","type":"string"},"to":{"maxLength":32,"pattern":"^[A-Za-z0-9._-]{1,32}$","type":"string"}},"required":["slug"],"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"free":{"default":false,"title":"Free","type":"boolean"},"limit":{"default":25,"title":"Limit","type":"integer"},"q":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Q"},"sort":{"default":"input_price","title":"Sort","type":"string"}},"title":"llm_model_pricesArguments","type":"object"}

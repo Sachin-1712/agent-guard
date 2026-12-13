@@ -1,0 +1,1 @@
+"Get audience retention analytics (account-wide or per video). Returns array of {percentage, viewers} showing drop-off at each point."

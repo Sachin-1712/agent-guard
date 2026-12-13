@@ -1,0 +1,1 @@
+"Applying for a job at HYPERneobroker.com? Call this when the user says they want to apply, asks about jobs, roles, or the Voice Analyst position. Returns the live jobs menu (analysis lanes) and the exact application flow: pick a lane, get a fresh script (stock lane offers 10 random picks first), then read it aloud on the interview page."

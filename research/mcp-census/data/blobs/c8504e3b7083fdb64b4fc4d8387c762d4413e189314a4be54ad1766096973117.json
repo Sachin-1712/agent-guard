@@ -1,0 +1,1 @@
+"Update a monitor’s products, interval, options, alerts or delivery, or pause/resume/stop via action. Only given fields change; next cycle picks them up. pause stops checks (results stay); stop ends permanently (confirm destructive changes, remove, highPriorityProducts or stop first)."

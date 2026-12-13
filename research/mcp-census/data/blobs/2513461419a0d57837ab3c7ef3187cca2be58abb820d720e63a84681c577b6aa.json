@@ -1,0 +1,1 @@
+{"properties":{"coin":{"title":"Coin","type":"string"}},"required":["coin"],"title":"crypto_coin_infoArguments","type":"object"}

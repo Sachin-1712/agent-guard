@@ -1,0 +1,1 @@
+{"properties":{"amount":{"description":"Human amount (sol/usdc only)","type":"number"},"amountRaw":{"description":"Base units (any mint)","type":"string"},"from":{"description":"sol, usdc or base58 mint","type":"string"},"to":{"description":"sol, usdc or base58 mint","type":"string"}},"required":["from","to"],"type":"object"}

@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"url":{"description":"The site to check, e.g. example.com or https://example.com/pricing","type":"string"}},"required":["url"],"type":"object"}

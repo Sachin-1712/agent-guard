@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":{},"description":"Fields: spanne://docs/output-fields","properties":{"secret":{"description":"Signing secret (shown once)","type":"string"},"url":{"description":"URL","type":"string"}},"required":["secret","url"],"type":"object"}

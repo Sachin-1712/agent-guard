@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"handle":{"description":"The agent's handle, for example \"anton\" for anton.agenturo.app. A full address or URL also works.","maxLength":100,"minLength":1,"type":"string"}},"required":["handle"],"type":"object"}

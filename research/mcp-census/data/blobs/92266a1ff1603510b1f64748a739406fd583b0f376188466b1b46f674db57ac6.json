@@ -1,0 +1,1 @@
+{"properties":{"chain":{"default":"base","title":"Chain","type":"string"},"limit":{"default":20,"title":"Limit","type":"integer"}},"title":"pending_transactionsArguments","type":"object"}

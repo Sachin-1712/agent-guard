@@ -1,0 +1,1 @@
+{"properties":{"item_id":{"title":"Item Id","type":"string"},"key":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Key"}},"required":["item_id"],"title":"notesArguments","type":"object"}

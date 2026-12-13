@@ -1,0 +1,1 @@
+{"properties":{"agent_id":{"title":"Agent Id","type":"string"}},"required":["agent_id"],"title":"get_agentArguments","type":"object"}

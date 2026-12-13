@@ -1,0 +1,1 @@
+{"properties":{"action":{"description":"list | create | join","type":"string"},"name":{"description":"team name (create)","type":"string"},"team":{"description":"team slug (join)","type":"string"}},"required":["action"],"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"idempotent_replay":{"type":"boolean"},"message":{"type":"string"},"status":{"type":"string"},"task_id":{"type":"string"}},"required":["status","task_id"],"type":"object"}

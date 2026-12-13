@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"cursor":{"type":"string"},"enrich":{"type":"boolean"},"limit":{"maximum":100,"minimum":1,"type":"integer"},"target":{"enum":["monday","claude","all"],"type":"string"}},"type":"object"}

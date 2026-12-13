@@ -1,0 +1,1 @@
+{"properties":{"platform":{"description":"Identifier platform to look up by, e.g. \"github_repo\" or \"npm_package\". Use with value.","type":"string"},"slug":{"description":"The PulseGate slug of the listing.","type":"string"},"value":{"description":"The identifier on that platform, e.g. owner/name for github_repo.","type":"string"}},"type":"object"}

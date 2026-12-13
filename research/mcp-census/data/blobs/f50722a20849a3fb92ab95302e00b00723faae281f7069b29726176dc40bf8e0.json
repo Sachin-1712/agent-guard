@@ -1,0 +1,1 @@
+{"properties":{"limit":{"default":15,"type":"integer"},"min_anchors":{"default":3,"type":"integer"},"species":{"type":"string"},"targets":{"items":{"type":"string"},"type":"array"},"trait":{"type":"string"},"window_kb":{"default":500,"type":"integer"}},"required":["trait"],"type":"object"}

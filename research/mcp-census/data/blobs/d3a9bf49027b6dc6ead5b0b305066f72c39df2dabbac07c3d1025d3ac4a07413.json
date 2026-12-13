@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"limit":{"maximum":100,"minimum":1,"type":"integer"},"next_cursor":{"type":"string"},"scope":{"enum":["me","org"],"type":"string"},"skill_slug":{"maxLength":128,"type":"string"},"window_days":{"enum":[7,30,90],"type":"integer"}},"type":"object"}

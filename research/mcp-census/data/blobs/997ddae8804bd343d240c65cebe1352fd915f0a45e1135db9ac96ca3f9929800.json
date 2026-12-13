@@ -1,0 +1,1 @@
+"Build wallet-bound unsigned direct-Hub templates for an existing deterministic draft: token approval and AgentAccountCore deposit when needed, then the exact escrow create call. Your own signer submits them; Averray never relays signed transactions."

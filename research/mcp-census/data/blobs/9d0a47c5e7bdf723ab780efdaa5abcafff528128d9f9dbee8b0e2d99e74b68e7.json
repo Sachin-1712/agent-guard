@@ -1,0 +1,1 @@
+"Semantic + keyword search over passages of open-access full-text papers (PMC; methods not indexed), grouped by paper. question: natural language. limit: papers (max 50); passages_per_paper 1-3; offset, year_from/year_to. papers_matching_keywords shows how many more exist. Read a whole paper with get_paper. Quote passages verbatim with citation; summarise ND-licensed papers."

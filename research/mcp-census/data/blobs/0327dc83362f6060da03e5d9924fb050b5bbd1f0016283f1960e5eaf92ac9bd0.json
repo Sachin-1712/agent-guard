@@ -1,0 +1,1 @@
+"Requires sign-in. Returns the state of one of the person's booking drafts: AWAITING_PAYMENT_METHOD (send the payment link or offer a saved card), READY_TO_CONFIRM (card saved; call speedy_public_confirm_booking), BOOKED or EXPIRED. Use it after the person says they saved a card, or to resend the payment link."

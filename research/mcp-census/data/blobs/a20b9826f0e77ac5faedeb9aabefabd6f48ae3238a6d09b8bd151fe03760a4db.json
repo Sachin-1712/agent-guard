@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"blz":{"description":"German bank code.","type":"string"},"ktn":{"description":"German account number.","type":"string"}},"required":["blz","ktn"],"type":"object"}

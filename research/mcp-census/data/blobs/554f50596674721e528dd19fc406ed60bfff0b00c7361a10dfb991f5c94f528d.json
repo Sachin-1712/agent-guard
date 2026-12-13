@@ -1,0 +1,1 @@
+"Returns the supported motor and driver catalog when called without arguments. For a specified motor, driver, pin assignment and board, generates an Arduino Uno R3 sketch or identifies missing details. Uses zero Hosted minutes."

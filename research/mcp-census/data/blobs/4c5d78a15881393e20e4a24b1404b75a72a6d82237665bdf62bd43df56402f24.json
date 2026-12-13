@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"name":{"description":"The business name, or part of it.","type":"string"},"postcode":{"description":"UK postcode to search near, if known. Without one, the search widens to 50 miles.","type":"string"}},"required":["name"],"type":"object"}

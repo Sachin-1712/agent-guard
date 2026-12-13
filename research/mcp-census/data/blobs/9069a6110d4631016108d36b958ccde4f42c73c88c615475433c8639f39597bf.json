@@ -1,0 +1,1 @@
+"Return the files of a Lean 4 starter project that depends on Lean Directory core libraries; nothing is written to disk. Lake dependencies are pinned to a release tag and the lockfile records each library's source hash, but lake build does not check those hashes, and only running lake build on your machine has the kernel check the code."

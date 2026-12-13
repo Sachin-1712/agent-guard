@@ -1,0 +1,1 @@
+"Check status of a swap order. Poll every 20-30s. Lifecycle: waiting->confirming->exchanging->done."

@@ -1,0 +1,1 @@
+"Company fundamentals straight from SEC filings (EDGAR XBRL company facts, as-filed, no estimates): latest annual revenue, net income, diluted EPS, margins, YoY growth, diluted share count, fiscal period. Args: ticker (e.g. AAPL). Free public data, no key. Coverage: large-cap US filers, growing daily."

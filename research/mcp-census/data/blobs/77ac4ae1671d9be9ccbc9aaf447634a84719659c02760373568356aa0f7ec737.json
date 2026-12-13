@@ -1,0 +1,1 @@
+"Use this when retrieving the full structured metadata, provenance, and compliance summary of a single Rightmark record using an opaque rm:* handle returned by search or listing tools. Do not use for raw file downloads or unformatted keyword queries."

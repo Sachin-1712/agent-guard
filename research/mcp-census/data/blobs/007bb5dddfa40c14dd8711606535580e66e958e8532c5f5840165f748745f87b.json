@@ -1,0 +1,1 @@
+"Returns the status of a take, a film or a redo started by confirm_spend, given its job id. While the status is queued or running, wait the number of seconds in retryAfterSeconds and call again. A finished take returns a link to its image, which lasts 10 minutes. Read-only."

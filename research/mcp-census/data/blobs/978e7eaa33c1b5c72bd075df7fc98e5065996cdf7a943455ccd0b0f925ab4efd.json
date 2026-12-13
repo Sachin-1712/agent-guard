@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"path":{"description":"Page path or full URL, e.g. '/pricing' or 'https://get-flowie.com/platform/intake-to-pay'.","type":"string"}},"required":["path"],"type":"object"}

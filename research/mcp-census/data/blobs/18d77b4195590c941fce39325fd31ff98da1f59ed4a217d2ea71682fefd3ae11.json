@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"tema":{"description":"Qué quieres saber, p. ej. \"cómo pedir el NI number\" o \"acabo de llegar, qué hago primero\".","maxLength":200,"minLength":2,"type":"string"}},"required":["tema"],"type":"object"}

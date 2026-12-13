@@ -1,0 +1,1 @@
+"Get the full transcript of a meeting.\n\n        Returns the complete transcript with speaker labels and timestamps.\n\n        Args:\n            analysis_id: UUID of the analysis.\n            format: Output format — 'markdown' (default) or 'json'.\n        "

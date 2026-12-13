@@ -1,0 +1,1 @@
+"Validate an IBAN: country, correct length, ISO 13616 checksum, bank code and BBAN, with a reason when invalid (likely typo, wrong length). Works offline for about 80 countries. Use before sending a bank transfer or saving payout details."

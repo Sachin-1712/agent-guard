@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"postal_code":{"pattern":"^\\d{5}$","type":"string"}},"required":["postal_code"],"type":"object"}

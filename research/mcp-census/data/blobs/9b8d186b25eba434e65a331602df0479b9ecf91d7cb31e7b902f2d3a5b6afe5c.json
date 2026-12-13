@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"comparison_ids":{"description":"Comparison IDs to delete (max 50)","items":{"type":"string"},"maxItems":50,"minItems":1,"type":"array"}},"required":["comparison_ids"],"type":"object"}

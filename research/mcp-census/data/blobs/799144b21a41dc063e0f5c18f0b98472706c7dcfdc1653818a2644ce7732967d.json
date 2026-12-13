@@ -1,0 +1,1 @@
+{"properties":{"from_unit":{"title":"From Unit","type":"string"},"to_unit":{"title":"To Unit","type":"string"},"value":{"title":"Value","type":"number"}},"required":["from_unit","to_unit","value"],"title":"convert_unitsArguments","type":"object"}

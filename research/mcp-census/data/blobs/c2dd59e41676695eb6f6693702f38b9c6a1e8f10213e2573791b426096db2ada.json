@@ -1,0 +1,1 @@
+"Match a task to accessible deployed agents by their stored instructions and skills. Returns candidate evidence and limitations; never runs or creates an agent."

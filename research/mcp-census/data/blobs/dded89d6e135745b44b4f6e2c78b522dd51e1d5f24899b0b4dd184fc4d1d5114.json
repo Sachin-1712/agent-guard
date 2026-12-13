@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"vatNumber":{"description":"EU VAT number including 2-letter country prefix (e.g. 'LT100004278519')","minLength":4,"type":"string"}},"required":["vatNumber"],"type":"object"}

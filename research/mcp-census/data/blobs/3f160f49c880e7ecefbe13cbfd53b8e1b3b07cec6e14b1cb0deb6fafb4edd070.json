@@ -1,0 +1,1 @@
+"Find passages by words or a question, across all channels. Returns short snippets with the exact place\n    (anchor) and the original link; use fragment() for the full passage."

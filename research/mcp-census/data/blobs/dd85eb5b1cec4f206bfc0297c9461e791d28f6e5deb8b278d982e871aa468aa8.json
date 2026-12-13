@@ -1,0 +1,1 @@
+"Enable or disable auto-join for a specific Google Calendar event.\n\n        Args:\n            google_event_id: The Google event ID (from `list_upcoming_meetings`).\n            auto_join: True to have the meeting bot join automatically.\n            scenario_id: Optional UUID of the playbook/scenario to run.\n        "

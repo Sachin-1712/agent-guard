@@ -1,0 +1,1 @@
+"Preflight a reviewed Local MCP pubsub plan using revision pins from your own checkout. Checks its digest and returns not_run for package replay. No repository access, worker reservation or Hosted minutes. See /verify-saved-replay.md."

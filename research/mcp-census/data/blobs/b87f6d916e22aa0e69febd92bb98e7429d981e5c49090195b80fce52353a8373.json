@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"folder_id":{"description":"Folder UUID whose referrers to list","type":"string"},"library_id":{"description":"Library UUID. Resolved from GET /library when omitted.","type":"string"}},"required":["folder_id"],"type":"object"}

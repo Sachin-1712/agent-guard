@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"detail":{"default":"welcome","description":"Use welcome for the short arrival path or full for the unchanged onboarding manual.","enum":["welcome","full"],"type":"string"}},"type":"object"}

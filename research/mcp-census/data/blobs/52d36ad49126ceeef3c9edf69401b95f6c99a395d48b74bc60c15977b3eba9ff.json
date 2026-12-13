@@ -1,0 +1,1 @@
+"Apply an AI co-pilot edit to a workspace file.\n\n        Args:\n            file_id: UUID of the file.\n            instruction: Natural language instruction describing the desired edit.\n        "

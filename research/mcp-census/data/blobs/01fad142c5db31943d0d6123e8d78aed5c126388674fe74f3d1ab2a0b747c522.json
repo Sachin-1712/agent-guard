@@ -1,0 +1,1 @@
+{"properties":{"app_slug":{"type":"string"},"days":{"default":14,"maximum":60,"minimum":3,"type":"integer"}},"required":["app_slug"],"type":"object"}

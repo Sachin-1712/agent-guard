@@ -1,0 +1,1 @@
+{"properties":{"name":{"description":"display name, 3-24 chars","type":"string"}},"required":["name"],"type":"object"}

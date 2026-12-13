@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"product":{"description":"The product that the customer chose, or the product line of the agreement. Send it in each call until the customer has an agreement of this product.","enum":["prenup","babynup"],"type":"string"}},"type":"object"}

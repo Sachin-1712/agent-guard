@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"conversation_id":{"description":"The conversation id.","type":"string"},"session_id":{"description":"Only items of this session id.","type":"string"}},"required":["conversation_id"],"type":"object"}

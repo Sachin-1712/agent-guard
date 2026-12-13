@@ -1,0 +1,1 @@
+{"properties":{"expansions":{"type":"array"},"gaps":{"type":"array"},"status":{"type":"string"}},"required":["expansions","status"],"type":"object"}

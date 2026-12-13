@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"placeId":{"description":"Id of the place, from search_places","maxLength":200,"minLength":1,"type":"string"}},"required":["placeId"],"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"limit":{"default":25,"type":"integer"},"species":{"type":"string"},"trait":{"type":"string"}},"required":["trait"],"type":"object"}

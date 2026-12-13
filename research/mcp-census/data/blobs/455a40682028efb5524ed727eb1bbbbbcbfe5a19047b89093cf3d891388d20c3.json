@@ -1,0 +1,1 @@
+"Prices a take, the film (shoot, with or without the sharper finish) or filming one shot again (redo) for one of the connected account's scenes, with the credit balance, the balance after, any shortfall and how much of today's limit is left. Spends nothing. Returns a quote id that lasts 10 minutes: show the user the price, and only after they agree, pass the id to confirm_spend."

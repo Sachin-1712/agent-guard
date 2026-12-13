@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"contact":{"description":"Phone, email, address, contact form URLs and steps.","type":"object"}},"required":["contact"],"type":"object"}

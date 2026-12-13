@@ -1,0 +1,1 @@
+{"properties":{"gene":{"type":"string"},"limit":{"default":20,"type":"integer"},"species":{"type":"string"},"trait":{"type":"string"}},"type":"object"}

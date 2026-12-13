@@ -1,0 +1,1 @@
+{"properties":{"genes":{"anyOf":[{"items":{"type":"string"},"type":"array"},{"type":"string"}]},"panel":{"type":"string"}},"required":["genes"],"type":"object"}

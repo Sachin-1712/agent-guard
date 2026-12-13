@@ -1,0 +1,1 @@
+{"properties":{"modality":{"description":"Traditional Chinese bodywork modality to inspect for medical contraindications and aftercare","enum":["deep-tuina","fire-cupping","gua-sha","foot-soak"],"type":"string"}},"required":["modality"],"type":"object"}

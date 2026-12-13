@@ -1,0 +1,1 @@
+"Lists the designs a scene can be made of, with a title, tagline, category, a poster, a short preview clip and a live demo link for each. Filter by words or category and page through the results with the cursor. Use it to find a design, then pass its slug to create_scene. It needs no scope beyond the connection."

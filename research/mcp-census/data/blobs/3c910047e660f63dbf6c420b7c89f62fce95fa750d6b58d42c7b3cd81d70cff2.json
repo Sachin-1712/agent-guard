@@ -1,0 +1,1 @@
+{"properties":{"hourly":{"default":false,"title":"Hourly","type":"boolean"},"lat":{"title":"Lat","type":"number"},"lon":{"title":"Lon","type":"number"},"periods":{"default":14,"title":"Periods","type":"integer"}},"required":["lat","lon"],"title":"us_weather_forecastArguments","type":"object"}

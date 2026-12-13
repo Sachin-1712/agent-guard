@@ -1,0 +1,1 @@
+{"properties":{"make":{"title":"Make","type":"string"},"model":{"title":"Model","type":"string"},"year":{"title":"Year","type":"integer"}},"required":["make","model","year"],"title":"vehicle_recallsArguments","type":"object"}

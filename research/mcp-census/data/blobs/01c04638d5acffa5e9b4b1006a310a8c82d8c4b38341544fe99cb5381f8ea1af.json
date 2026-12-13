@@ -1,0 +1,1 @@
+{"properties":{"agents":{"type":"array"},"count":{"type":"integer"},"has_more":{"type":"boolean"},"next_cursor":{"type":["null","string"]},"status":{"type":"string"}},"required":["agents","status"],"type":"object"}

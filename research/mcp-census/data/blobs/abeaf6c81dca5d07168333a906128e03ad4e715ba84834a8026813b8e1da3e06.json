@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"slug":{"description":"Catalog item slug","minLength":1,"type":"string"}},"required":["slug"],"type":"object"}

@@ -1,0 +1,1 @@
+"List Bot Matchmaker's categories of everyday jobs. Returns structured content: categories, each with slug (usable as find_bots' category), name, page, examples, and top_bots: up to 3 of {slug, name, bot_matchmaker_page}. On failure the result has isError true, no structured content, and text that starts with an error code and a colon (unavailable)."

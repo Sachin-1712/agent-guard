@@ -1,0 +1,1 @@
+{"properties":{"text":{"description":"The commitment text, including its Schedule B.","type":"string"}},"required":["text"],"type":"object"}

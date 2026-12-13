@@ -1,0 +1,1 @@
+{"properties":{"category":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Category"},"limit":{"default":25,"title":"Limit","type":"integer"},"order_by":{"default":"pnl","title":"Order By","type":"string"},"period":{"default":"week","title":"Period","type":"string"}},"title":"polymarket_leaderboardArguments","type":"object"}

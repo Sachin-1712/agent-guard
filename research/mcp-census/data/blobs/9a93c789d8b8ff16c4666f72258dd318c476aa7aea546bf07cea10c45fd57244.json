@@ -1,0 +1,1 @@
+"Prepares Stripe Checkout for a previously quoted fax at $2.00 for up to 100 pages. Returns the checkout URL and a fax ID for tracking. The fax sends after payment approval."

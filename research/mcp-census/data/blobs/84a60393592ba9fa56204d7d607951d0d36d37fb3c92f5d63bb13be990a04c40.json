@@ -1,0 +1,1 @@
+{"properties":{"id":{"description":"contract id or host, e.g. moltbook or www.moltbook.com","type":"string"}},"required":["id"],"type":"object"}

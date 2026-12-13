@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"name":{"description":"Assistant name","type":"string"},"video_id":{"description":"Video ID to bind the assistant to","type":"string"}},"required":["video_id"],"type":"object"}

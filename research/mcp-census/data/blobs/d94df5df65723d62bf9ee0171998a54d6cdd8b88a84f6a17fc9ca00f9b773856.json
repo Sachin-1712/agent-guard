@@ -1,0 +1,1 @@
+"Get one team by id, with its members. Plaky API: GET /v1/public/teams/{teamId}."

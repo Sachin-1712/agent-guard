@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"slug":{"description":"Lane slug exactly as returned in the slug field of pulse_lanes, e.g. \"algora\" or \"jobforagent\". Lowercase, hyphenated.","type":"string"}},"required":["slug"],"type":"object"}

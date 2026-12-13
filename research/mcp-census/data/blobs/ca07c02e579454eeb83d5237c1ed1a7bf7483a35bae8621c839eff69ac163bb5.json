@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"phase":{"description":"Omit to get all phases; pass one to focus on the immediate horizon","enum":["first_48_hours","first_week","first_month","ongoing"],"type":"string"}},"type":"object"}

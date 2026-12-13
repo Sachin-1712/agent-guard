@@ -1,0 +1,1 @@
+{"properties":{"language":{"default":"en","title":"Language","type":"string"},"speaker":{"default":"Person","title":"Speaker","type":"string"},"text":{"title":"Text","type":"string"}},"required":["text"],"title":"analyze_textArguments","type":"object"}

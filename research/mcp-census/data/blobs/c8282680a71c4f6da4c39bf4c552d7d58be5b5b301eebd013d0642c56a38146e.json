@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"name":{"maxLength":200,"type":"string"},"person_id":{"format":"uuid","type":"string"}},"type":"object"}

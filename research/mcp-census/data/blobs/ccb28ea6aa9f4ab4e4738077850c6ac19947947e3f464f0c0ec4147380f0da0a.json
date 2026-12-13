@@ -1,0 +1,1 @@
+{"properties":{"country":{"title":"Country","type":"string"},"indicator":{"default":"gdp","title":"Indicator","type":"string"},"years":{"default":10,"title":"Years","type":"integer"}},"required":["country"],"title":"worldbank_indicatorArguments","type":"object"}

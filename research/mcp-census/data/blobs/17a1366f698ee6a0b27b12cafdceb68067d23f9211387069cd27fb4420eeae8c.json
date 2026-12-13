@@ -1,0 +1,1 @@
+{"properties":{"limit":{"default":5,"title":"Limit","type":"integer"},"period":{"default":"annual","title":"Period","type":"string"},"ticker":{"title":"Ticker","type":"string"}},"required":["ticker"],"title":"us_company_fundamentalsArguments","type":"object"}

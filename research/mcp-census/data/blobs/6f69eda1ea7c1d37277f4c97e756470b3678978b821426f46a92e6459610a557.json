@@ -1,0 +1,1 @@
+"List all watermark groups. Returns array of {id, name, active, video_ids: [], folder_ids: [], created_at}."

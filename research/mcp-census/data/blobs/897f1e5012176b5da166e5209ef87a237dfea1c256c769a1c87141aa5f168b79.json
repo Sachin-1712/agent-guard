@@ -1,0 +1,1 @@
+"Acknowledge an agent monitoring alert.\n\n        Args:\n            alert_id: UUID of the alert.\n        "

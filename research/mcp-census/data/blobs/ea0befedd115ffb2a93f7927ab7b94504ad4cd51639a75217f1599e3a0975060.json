@@ -1,0 +1,1 @@
+{"properties":{"currency":{"default":"BTC","title":"Currency","type":"string"},"expiries":{"default":6,"title":"Expiries","type":"integer"}},"title":"crypto_optionsArguments","type":"object"}

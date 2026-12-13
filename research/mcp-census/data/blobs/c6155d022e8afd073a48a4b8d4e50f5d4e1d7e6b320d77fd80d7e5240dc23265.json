@@ -1,0 +1,1 @@
+"Delete one of the user's albums: the album only. Its songs, their live pages and their rendered recordings stay; a shared album's address stops working. Two calls: without confirm nothing is deleted and the answer says which album would go (its title, songs and address); the same call with confirm: true deletes it. Only when the user asked for it. Needs project:delete:owned."

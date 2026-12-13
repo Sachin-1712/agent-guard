@@ -1,0 +1,1 @@
+{"properties":{"region":{"default":"eastus","title":"Region","type":"string"},"service":{"default":"Virtual Machines","title":"Service","type":"string"},"sku":{"title":"Sku","type":"string"}},"required":["sku"],"title":"azure_vm_pricesArguments","type":"object"}

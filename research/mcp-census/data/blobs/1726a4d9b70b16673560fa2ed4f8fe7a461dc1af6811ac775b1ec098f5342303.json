@@ -1,0 +1,1 @@
+{"properties":{"amount":{"default":1,"title":"Amount","type":"number"},"base":{"default":"USD","title":"Base","type":"string"},"date":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Date"},"symbols":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Symbols"}},"title":"fx_ratesArguments","type":"object"}

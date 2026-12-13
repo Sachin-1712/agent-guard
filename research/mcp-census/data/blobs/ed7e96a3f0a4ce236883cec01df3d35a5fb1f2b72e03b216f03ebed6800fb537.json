@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"customer_id":{"description":"The customer id.","type":"string"},"status":{"description":"Only tasks with this status.","enum":["OPEN","CLOSED"],"type":"string"}},"required":["customer_id"],"type":"object"}

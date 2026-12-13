@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"category":{"maxLength":40,"type":"string"},"query":{"description":"Matched against slug, package name and summary.","maxLength":100,"type":"string"},"tier":{"enum":["core","ecosystem","community"],"type":"string"}},"required":[],"type":"object"}

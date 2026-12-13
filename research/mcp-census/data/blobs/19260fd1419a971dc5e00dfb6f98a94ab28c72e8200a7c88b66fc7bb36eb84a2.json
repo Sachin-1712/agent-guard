@@ -1,0 +1,1 @@
+{"properties":{"action":{"description":"Whether to retrieve or update the home profile","enum":["get","update"],"type":"string"},"fields":{"description":"Fields to update when action is 'update'","type":"object"}},"required":["action"],"type":"object"}

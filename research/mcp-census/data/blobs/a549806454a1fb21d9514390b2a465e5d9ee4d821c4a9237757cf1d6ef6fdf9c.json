@@ -1,0 +1,1 @@
+{"properties":{"text":{"description":"The draft answer, in markdown, with its citations and quotations.","title":"Text","type":"string"}},"required":["text"],"title":"check_answerArguments","type":"object"}

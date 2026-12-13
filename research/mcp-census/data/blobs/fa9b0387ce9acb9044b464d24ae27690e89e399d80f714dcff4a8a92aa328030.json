@@ -1,0 +1,1 @@
+{"properties":{"panel":{"type":"string"},"parents":{"type":"string"},"progeny_confidence":{"default":0.95,"type":"number"},"targets":{"type":"string"}},"required":["parents","targets"],"type":"object"}

@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"article":{"description":"Article metadata plus content_markdown.","type":"object"}},"required":["article"],"type":"object"}

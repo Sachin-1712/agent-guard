@@ -1,0 +1,1 @@
+"Reserve a job for your signed-in wallet. This on-chain write can exceed 10 seconds and may lock stake, so inspect preflightJob first. If the response times out, call claimJob again with the same wallet and jobId; it is idempotent and returns your existing claim without creating a second one."

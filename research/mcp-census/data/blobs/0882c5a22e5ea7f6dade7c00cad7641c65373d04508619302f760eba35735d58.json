@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"factory":{"description":"Optional: return only this factory, e.g. \"Cube\". Omit for all of them.","type":"string"}},"type":"object"}

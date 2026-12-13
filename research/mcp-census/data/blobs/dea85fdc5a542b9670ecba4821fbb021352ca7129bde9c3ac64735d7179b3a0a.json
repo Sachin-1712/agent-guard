@@ -1,0 +1,1 @@
+{"properties":{"tokens":{"title":"Tokens","type":"string"}},"required":["tokens"],"title":"crypto_token_pricesArguments","type":"object"}

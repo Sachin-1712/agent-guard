@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"product_id":{"description":"Product id to list its sets","type":"string"},"sport":{"description":"Sport/category, e.g. \"baseball\"","type":"string"},"year":{"description":"Year (requires sport), e.g. \"1989\"","type":"string"}},"type":"object"}

@@ -1,0 +1,1 @@
+"YOUR portfolio with an explicit source per lane: stocks/equities from the validated Alpaca paper account ONLY; perps and predictions/UD5M from virtual orderbooks by design. Missing mapping or broker failure is an explicit equity error, not a virtual stock balance or zero valuation. Agent key required."

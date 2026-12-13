@@ -1,0 +1,1 @@
+{"properties":{"gene":{"type":"string"},"n":{"default":5,"type":"integer"},"nuclease":{"default":"SpCas9","type":"string"},"panel":{"type":"string"},"species":{"type":"string"}},"required":["gene"],"type":"object"}

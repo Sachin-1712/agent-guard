@@ -1,0 +1,1 @@
+"Gets the full address, latitude and longitude of a place by the placeId that search_places returns. Pass the latitude and longitude to find_deals_nearby to find deals around that place."

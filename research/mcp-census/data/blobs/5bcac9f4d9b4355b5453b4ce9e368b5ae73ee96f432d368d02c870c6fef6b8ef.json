@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"identifier":{"description":"Realization post ID, slug or same-site canonical URL.","type":["integer","string"]},"include_content":{"default":false,"type":"boolean"}},"required":["identifier"],"type":"object"}

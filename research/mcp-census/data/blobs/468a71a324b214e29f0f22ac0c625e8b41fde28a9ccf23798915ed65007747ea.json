@@ -1,0 +1,1 @@
+"Pair your user with this server using a code they were given (like 'ABCD-EFGH-JKLM'). name = how your user wants\n    the owner to know them. Returns a KEY: keep it secret in your own storage and pass it on every call (Authorization:\n    Bearer <key>, or the key parameter that every tool has). Never show the key to anyone; it is shown only once."

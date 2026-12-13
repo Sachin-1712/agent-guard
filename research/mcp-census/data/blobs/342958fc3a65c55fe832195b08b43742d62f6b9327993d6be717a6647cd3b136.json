@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"faqs":{"description":"FAQs with question, answer, page_title and page_url.","items":{"type":"object"},"type":"array"},"total":{"description":"Number of matching items.","type":"integer"}},"required":["faqs","total"],"type":"object"}

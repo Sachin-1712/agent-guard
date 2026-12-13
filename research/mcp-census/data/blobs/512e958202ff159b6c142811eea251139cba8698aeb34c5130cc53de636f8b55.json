@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"aportado":{"default":0,"description":"Lo que ya has metido en ISAs desde el 6 de abril, en libras.","minimum":0,"type":"number"}},"type":"object"}

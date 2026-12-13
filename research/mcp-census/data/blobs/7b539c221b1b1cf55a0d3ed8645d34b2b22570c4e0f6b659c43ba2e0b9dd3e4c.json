@@ -1,0 +1,1 @@
+{"properties":{"address":{"description":"Public wallet address","type":"string"},"chain":{"default":"sol","description":"Blockchain: sol (Solana), eth (Ethereum), base, arbitrum or bsc (BNB Smart Chain). Default sol.","enum":["sol","eth","base","arbitrum","bsc"],"type":"string"},"limit":{"description":"1-25, default 10","type":"number"}},"required":["address"],"type":"object"}

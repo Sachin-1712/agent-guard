@@ -1,0 +1,1 @@
+{"properties":{"chain":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Chain"},"hash":{"title":"Hash","type":"string"}},"required":["hash"],"title":"evm_transaction_statusArguments","type":"object"}

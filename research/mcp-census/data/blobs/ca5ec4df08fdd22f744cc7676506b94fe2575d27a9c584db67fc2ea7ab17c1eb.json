@@ -1,0 +1,1 @@
+"Check if a Solana token (SPL mint) is a rug pull / scam. Returns risk score and warning flags. Solana only for now; other chains return unsupported."

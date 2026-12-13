@@ -1,0 +1,1 @@
+"Search Speedi for local tradespeople and services, and whether they have set themselves free right now. query is what is wanted and where, such as 'plumber Chorley' or 'boiler repair PR7'. Returns businesses with ids; use fetch with an id for the full record. Read-only."

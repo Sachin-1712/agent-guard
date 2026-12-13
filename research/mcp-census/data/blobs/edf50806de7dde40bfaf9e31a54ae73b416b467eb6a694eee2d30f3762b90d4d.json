@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"idempotencyKey":{"minLength":1,"type":"string"},"jobId":{"minLength":1,"type":"string"}},"required":["jobId"],"type":"object"}

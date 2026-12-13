@@ -1,0 +1,1 @@
+"WRITE: Remove items from a subscription by item id. The customer stops receiving and paying for them. PUT /subscription action=remove_items."

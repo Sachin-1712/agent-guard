@@ -1,0 +1,1 @@
+"Get one space by id. Pass expand=['board'] to include its boards. Plaky API: GET /v1/public/spaces/{spaceId}."

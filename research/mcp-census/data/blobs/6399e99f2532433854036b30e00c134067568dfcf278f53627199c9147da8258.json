@@ -1,0 +1,1 @@
+{"properties":{"conversation_id":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Conversation Id"},"question":{"title":"Question","type":"string"},"report_id":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Report Id"}},"required":["question"],"title":"ask_ariaArguments","type":"object"}

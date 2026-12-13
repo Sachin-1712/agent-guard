@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"name":{"description":"Your module's name, e.g. \"ship-core\".","maxLength":48,"minLength":2,"pattern":"^[a-z0-9]+(?:-[a-z0-9]+)*$","type":"string"}},"required":["name"],"type":"object"}

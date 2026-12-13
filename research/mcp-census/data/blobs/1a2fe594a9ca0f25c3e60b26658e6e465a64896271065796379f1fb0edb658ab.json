@@ -1,0 +1,1 @@
+{"properties":{"cases":{"type":"array"},"coverage":{"type":["object","string"]},"message":{"type":"string"},"request_id":{"type":["null","string"]},"retrieved_at":{"type":"string"},"status":{"type":"string"}},"required":["status"],"type":"object"}

@@ -1,0 +1,1 @@
+"Plant Reactome metabolic and signalling pathways of a gene (Gramene), with the top-level category and a link to the pathway diagram. gene: an Ensembl Plants gene ID or a gene name/symbol. Pathways are projected from rice by orthology, so say they are inferred. Use pathway_genes for the reverse (all genes of a pathway)."

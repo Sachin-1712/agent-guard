@@ -1,0 +1,1 @@
+"List off-plan projects from the site catalogue. Filter by area, developer, budget, handover year or free text. Returns name, developer, area, starting price, handover, unit types and the page URL. Sold-out projects are excluded unless include_sold_out is true."

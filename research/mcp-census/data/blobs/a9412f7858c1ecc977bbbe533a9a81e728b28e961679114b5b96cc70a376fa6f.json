@@ -1,0 +1,1 @@
+"Return the clean Markdown of a single get-flowie.com page. Pass a path like '/platform/ai-agents' or '/e-invoicing/france' (or a full https://get-flowie.com/... URL). Use after search_flowie to read a page's full content cheaply."

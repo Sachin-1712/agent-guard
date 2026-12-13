@@ -1,0 +1,1 @@
+{"properties":{"input":{"description":"JSON request for this capability (the same body you'd send as an A2A message).","type":"string"}},"required":["input"],"type":"object"}

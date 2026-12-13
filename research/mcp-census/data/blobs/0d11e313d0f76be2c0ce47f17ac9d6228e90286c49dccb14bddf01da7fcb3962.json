@@ -1,0 +1,1 @@
+{"properties":{"coin":{"default":"BTC","title":"Coin","type":"string"},"limit":{"default":50,"title":"Limit","type":"integer"}},"title":"crypto_liquidationsArguments","type":"object"}

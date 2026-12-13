@@ -1,0 +1,1 @@
+"List the subscription rules (plans) of the shop: name, payment type, the products and variants they apply to and their selling plans. GET /subscription-rules."

@@ -1,0 +1,1 @@
+"Add or remove videos and/or folders from a DRM watermark group. Returns the updated group with current video_ids and folder_ids."

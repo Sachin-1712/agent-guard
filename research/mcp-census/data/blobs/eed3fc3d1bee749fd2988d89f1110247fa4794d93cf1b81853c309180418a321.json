@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"category":{"description":"all|defi|spot|perp|stablecoin|bridge or platform type; unknown values passed through; empty if no match.","type":"string"}},"type":"object"}

@@ -1,0 +1,1 @@
+"Build a NON-CUSTODIAL Solana DEX swap via RiftBeam aggregator (Orca + Raydium CLMM native IX, Jupiter fallback, 0.40% fee). Returns UNSIGNED base64 VersionedTransaction — sign with your wallet and send. Non-custodial."

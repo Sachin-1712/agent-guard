@@ -1,0 +1,1 @@
+{"properties":{"coins":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Coins"},"limit":{"default":30,"title":"Limit","type":"integer"},"sort":{"default":"open_interest","title":"Sort","type":"string"}},"title":"perp_funding_ratesArguments","type":"object"}

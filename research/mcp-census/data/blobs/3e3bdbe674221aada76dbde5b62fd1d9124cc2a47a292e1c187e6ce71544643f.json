@@ -1,0 +1,1 @@
+{"properties":{"coverage":{"type":["object","string"]},"entities":{"type":"array"},"message":{"type":"string"},"relationships":{"type":"array"},"request_id":{"type":["null","string"]},"retrieved_at":{"type":"string"},"status":{"type":"string"}},"required":["status"],"type":"object"}

@@ -1,0 +1,1 @@
+"Validate JSON (with line and column of errors), pretty-print, minify, sort keys, list all paths, show its shape, or extract a value by path like $.items[0].name or $.items[*]."

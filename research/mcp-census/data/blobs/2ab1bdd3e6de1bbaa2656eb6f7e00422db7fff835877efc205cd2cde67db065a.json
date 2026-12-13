@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"kind":{"description":"dependent or pet.","enum":["dependent","pet"],"type":"string"}},"required":["kind"],"type":"object"}

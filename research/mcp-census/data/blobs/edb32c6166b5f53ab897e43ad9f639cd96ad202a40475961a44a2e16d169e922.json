@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"ibans":{"description":"IBANs to validate.","items":{"type":"string"},"type":"array"}},"required":["ibans"],"type":"object"}

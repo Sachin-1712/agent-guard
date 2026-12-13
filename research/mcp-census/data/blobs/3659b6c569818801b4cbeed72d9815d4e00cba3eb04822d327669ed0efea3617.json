@@ -1,0 +1,1 @@
+{"properties":{"data":{"title":"Data","type":"string"},"encoding":{"default":"base64","title":"Encoding","type":"string"},"filename":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Filename"}},"required":["data"],"title":"file_typeArguments","type":"object"}

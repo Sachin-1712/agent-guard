@@ -1,0 +1,1 @@
+"Validate a BIC and return validation details. Required parameter: bic. Counts as one IBAN-Test API request. Authentication is required for execution; anonymous clients may discover this tool. Register or log in to create an API key: https://www.iban-test.eu/Registration. Configured free limit: 10 API requests per 24-hour period."

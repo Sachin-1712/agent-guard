@@ -1,0 +1,1 @@
+"Validate a German bank code and account number. Required parameters: blz, ktn. Counts as one IBAN-Test API request. Authentication is required for execution; anonymous clients may discover this tool. Register or log in to create an API key: https://www.iban-test.eu/Registration. Configured free limit: 10 API requests per 24-hour period."

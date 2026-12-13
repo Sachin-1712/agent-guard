@@ -1,0 +1,1 @@
+"Saves the customer's US phone number, which First uses for texts about the service. An empty phone removes it. Confirm the number with the customer before you call this tool, and tell the customer: \"By providing your phone number you consent to receiving transactional texts.\" At the welcome steps, send the phone with finish_welcome_steps instead."

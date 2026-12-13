@@ -1,0 +1,1 @@
+{"properties":{"txid":{"title":"Txid","type":"string"}},"required":["txid"],"title":"bitcoin_transactionArguments","type":"object"}

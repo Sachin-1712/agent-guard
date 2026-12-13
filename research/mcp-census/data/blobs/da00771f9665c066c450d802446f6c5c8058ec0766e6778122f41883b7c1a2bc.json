@@ -1,0 +1,1 @@
+{"properties":{"app":{"title":"App","type":"string"},"country":{"default":"us","title":"Country","type":"string"},"limit":{"default":100,"title":"Limit","type":"integer"},"sort":{"default":"newest","title":"Sort","type":"string"}},"required":["app"],"title":"app_store_reviewsArguments","type":"object"}

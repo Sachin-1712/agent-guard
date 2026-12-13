@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"slug":{"description":"Resource slug exactly as returned in the slug field of pulse_resources.","type":"string"}},"required":["slug"],"type":"object"}

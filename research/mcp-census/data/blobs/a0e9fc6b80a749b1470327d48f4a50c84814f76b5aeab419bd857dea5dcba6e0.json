@@ -1,0 +1,1 @@
+"What askPulse currently indexes: record counts per database and data type, and data versions; plus the live endpoints it queries or offers (BrAPI nodes, the CropSNPdb genotype API, its own MCP server and JSON API)."

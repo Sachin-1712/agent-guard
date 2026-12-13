@@ -1,0 +1,1 @@
+{"properties":{"count":{"description":"Number of records returned.","type":"integer"},"records":{"description":"Evidence records with id, kind, lane, source, captureMethod, capturedAt, summary, payloadSha256, previousChainHash and chainHash.","items":{"additionalProperties":true,"type":"object"},"type":"array"}},"required":["count","records"],"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"chromosome":{"type":"string"},"end":{"type":"integer"},"limit":{"default":20,"type":"integer"},"min_anchors":{"default":3,"type":"integer"},"species":{"type":"string"},"start":{"type":"integer"},"target":{"type":"string"}},"required":["chromosome","end","species","start"],"type":"object"}

@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"tail_number":{"description":"Aircraft registration / tail number, e.g. \"N12345\"","type":"string"}},"required":["tail_number"],"type":"object"}

@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"listing":{"maxLength":64,"pattern":"^[a-z0-9-]{1,64}$","type":"string"},"status":{"description":"Default open.","enum":["open","claimed","upcoming","paid","withdrawn","all"],"type":"string"}},"required":[],"type":"object"}

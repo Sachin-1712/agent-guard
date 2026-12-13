@@ -1,0 +1,1 @@
+{"properties":{"checks":{"items":{"properties":{"detail":{"type":"string"},"field":{"type":"string"},"status":{"enum":["present","missing","review","unspecified"],"type":"string"}},"required":["detail","field","status"],"type":"object"},"type":"array"},"next":{"format":"uri","type":"string"},"scope":{"type":"string"}},"required":["checks","next","scope"],"type":"object"}

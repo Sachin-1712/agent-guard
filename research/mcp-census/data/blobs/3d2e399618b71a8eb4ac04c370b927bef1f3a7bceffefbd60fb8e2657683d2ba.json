@@ -1,0 +1,1 @@
+{"properties":{"channels_without_data":{"type":"array"},"data_since":{"type":["null","string"]},"has_more":{"type":"boolean"},"message":{"type":"string"},"next_cursor":{"type":["null","string"]},"skills":{"type":"array"},"status":{"type":"string"},"window_days":{"type":"integer"}},"required":["skills","status","window_days"],"type":"object"}

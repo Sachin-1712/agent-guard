@@ -1,0 +1,1 @@
+{"properties":{"key":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Key"},"walk":{"default":1,"title":"Walk","type":"integer"}},"title":"recommendsArguments","type":"object"}

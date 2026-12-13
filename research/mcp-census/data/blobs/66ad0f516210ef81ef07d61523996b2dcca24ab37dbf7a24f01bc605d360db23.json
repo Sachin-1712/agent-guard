@@ -1,0 +1,1 @@
+{"properties":{"gene":{"type":"string"},"include_promoter":{"default":false,"type":"boolean"},"limit":{"default":15,"type":"integer"},"species":{"type":"string"}},"required":["gene"],"type":"object"}

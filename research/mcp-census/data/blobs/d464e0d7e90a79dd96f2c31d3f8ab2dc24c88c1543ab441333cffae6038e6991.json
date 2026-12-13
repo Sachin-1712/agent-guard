@@ -1,0 +1,1 @@
+"Use this when the user wants to see or choose a map poster's style: its colors, a mood (minimalist, black and white, vintage, blueprint, dark or pastel) or a theme by name. Lists the MapPoster themes (color styles) with their key colors, whether the PNG download covers them, and which ones are for personal use only. Pass the theme key to create_poster."

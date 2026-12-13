@@ -1,0 +1,1 @@
+"Build an UNSIGNED transfer transaction (native coin or token) for a wallet the caller controls. Non-custodial: returns the unsigned transaction plus a pre-flight simulation (e.g. insufficient balance). Sign it locally, then call submit_signed. Chains: sol, eth, base, arbitrum, bsc."

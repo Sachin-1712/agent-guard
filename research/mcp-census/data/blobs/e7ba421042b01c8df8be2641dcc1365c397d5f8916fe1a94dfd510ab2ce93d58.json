@@ -1,0 +1,1 @@
+{"properties":{"coverage":{"type":["object","string"]},"effort_estimate":{"type":"object"},"message":{"type":"string"},"request_id":{"type":["null","string"]},"retrieved_at":{"type":"string"},"status":{"type":"string"},"workflow_options":{"type":"array"}},"required":["status"],"type":"object"}

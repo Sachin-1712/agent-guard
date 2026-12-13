@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"customer_id":{"description":"The customer id (from gladly_find_customers).","type":"string"}},"required":["customer_id"],"type":"object"}

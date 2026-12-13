@@ -1,0 +1,1 @@
+"Search Scan Ninja's public pages, service catalog and blog posts by keyword and return ranked matches with titles, URLs and summaries. Use this first when you do not know which page answers a question; then call get_page with a result's path for the full text."

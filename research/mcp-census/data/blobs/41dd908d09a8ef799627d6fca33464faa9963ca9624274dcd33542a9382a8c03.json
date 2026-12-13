@@ -1,0 +1,1 @@
+"Ask a question about recent technology news, e.g. 'What did Apple announce this week?'. Returns a short answer written from the site's stories, with the stories it cites. Slower than search_stories; use search_stories for plain lookups."

@@ -1,0 +1,1 @@
+"List all folders. Returns array of {id, name, parent_folder_id, status, created_at, videos_count}."

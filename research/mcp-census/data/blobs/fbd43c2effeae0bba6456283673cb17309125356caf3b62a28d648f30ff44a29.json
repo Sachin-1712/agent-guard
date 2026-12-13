@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"scene":{"description":"A scene id from list_scenes.","maxLength":64,"minLength":1,"type":"string"},"slug":{"description":"The scene's design slug, from list_scenes.","maxLength":120,"minLength":1,"type":"string"}},"required":["slug"],"type":"object"}

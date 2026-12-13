@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"projectId":{"description":"A project open in the user's editor (r3_whoami lists them).","type":"string"},"systems":{"description":"Which of the editor's Run / Stop buttons: physics, code, audio, music. Leave out for all of them.","items":{"type":"string"},"type":"array"}},"required":["projectId"],"type":"object"}

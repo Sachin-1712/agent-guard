@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"jobId":{"minLength":1,"type":"string"},"wallet":{"type":"string"}},"required":["jobId"],"type":"object"}

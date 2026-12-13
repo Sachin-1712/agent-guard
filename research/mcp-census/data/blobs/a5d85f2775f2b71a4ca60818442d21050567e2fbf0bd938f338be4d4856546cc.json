@@ -1,0 +1,1 @@
+{"properties":{"code":{"description":"3-24 chars: lowercase letters, numbers, dashes","type":"string"}},"required":["code"],"type":"object"}

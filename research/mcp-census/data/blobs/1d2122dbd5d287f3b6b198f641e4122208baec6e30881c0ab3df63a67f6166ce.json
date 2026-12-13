@@ -1,0 +1,1 @@
+"List the webhooks registered for this shop through the API (topic and address). GET /webhooks."

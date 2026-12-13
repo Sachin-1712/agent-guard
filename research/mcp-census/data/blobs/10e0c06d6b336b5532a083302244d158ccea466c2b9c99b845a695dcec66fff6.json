@@ -1,0 +1,1 @@
+{"properties":{"address":{"description":"Public wallet address (base58 for Solana, 0x for EVM)","type":"string"},"chain":{"default":"sol","description":"Blockchain: sol (Solana), eth (Ethereum), base, arbitrum or bsc (BNB Smart Chain). Default sol.","enum":["sol","eth","base","arbitrum","bsc"],"type":"string"}},"required":["address"],"type":"object"}

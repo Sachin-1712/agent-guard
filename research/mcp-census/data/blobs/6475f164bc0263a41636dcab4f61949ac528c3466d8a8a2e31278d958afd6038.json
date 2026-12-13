@@ -1,0 +1,1 @@
+"List this R3 account's shared code modules: named pieces of script stored once (e.g. \"ship-core\") that any Code component in any project imports with `const core = this.import('ship-core')`. Each with its latest version. r3_module_read shows one's code; r3_module_write creates or changes one; r3_module_usage says where it is used. See the how-to \"HOWTO_CODE_MODULES.md\"."

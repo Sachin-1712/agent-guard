@@ -1,0 +1,1 @@
+"Secret CSV feed URL for latest succeeded run (free, no key; url, urlDe, =IMPORTDATA). show checks state; rotate creates/replaces URL once (confirm before replacing); revoke ends it. Treat URL like a password."

@@ -1,0 +1,1 @@
+"Check the status of a custom quote request or order by its reference. Returns its status (received, acknowledged, quoted or closed), the timestamps for each step, the reply-by time, its history and the firm quote once issued. Example input: {\"reference\":\"Q-ABC123\"}."

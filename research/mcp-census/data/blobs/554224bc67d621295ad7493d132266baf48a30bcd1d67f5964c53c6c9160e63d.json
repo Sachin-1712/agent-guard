@@ -1,0 +1,1 @@
+"Get a watermark group's details. Returns {id, name, video_ids: [], folder_ids: [], created_at}."

@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"app_url":{"type":"string"},"kind":{"type":"string"},"text":{"type":"string"},"title":{"type":"string"}},"required":["app_url","kind","text","title"],"type":"object"}

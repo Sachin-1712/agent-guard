@@ -1,0 +1,1 @@
+{"properties":{"amount":{"description":"Amount in source asset","type":"number"},"from":{"description":"Source ticker, e.g. btc, sol, usdc","type":"string"},"to":{"description":"Destination ticker, e.g. xmr, eth","type":"string"}},"required":["amount","from","to"],"type":"object"}

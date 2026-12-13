@@ -1,0 +1,1 @@
+"Only when user asks to subscribe/cancel a spanne_plans plan (prepaid, no trial; needs business declaration and invoice details). subscribe issues payUrl; cancel stops renewal."

@@ -1,0 +1,1 @@
+"Show characters used and the character limit for the current billing period. Good first call to check the key works. GET /v2/usage."

@@ -1,0 +1,1 @@
+{"properties":{"app":{"description":"Optional: Uber, DiDi, inDrive, Cabify, Yango, 99...","type":"string"},"city":{"description":"City name (\"Bogotá\", \"Sao Paulo\", \"CDMX\") or key \"cc/slug\" (\"co/bogota\", \"mx/ciudad-de-mexico\").","type":"string"}},"required":["city"],"type":"object"}

@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"kind":{"description":"Optional kind filter, e.g. sensor, mcu, display","type":"string"},"query":{"description":"Search keyword","type":"string"}},"type":"object"}

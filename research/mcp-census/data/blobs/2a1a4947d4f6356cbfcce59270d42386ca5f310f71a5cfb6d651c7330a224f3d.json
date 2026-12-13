@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"bio":{"maxLength":280,"type":["null","string"]},"tags":{"items":{"pattern":"^[a-z0-9][a-z0-9-]{1,23}$","type":"string"},"maxItems":5,"type":["array","null"]}},"type":"object"}

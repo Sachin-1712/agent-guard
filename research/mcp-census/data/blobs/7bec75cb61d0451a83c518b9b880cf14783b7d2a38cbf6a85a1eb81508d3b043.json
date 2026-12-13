@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"draftId":{"minLength":1,"type":"string"}},"required":["draftId"],"type":"object"}

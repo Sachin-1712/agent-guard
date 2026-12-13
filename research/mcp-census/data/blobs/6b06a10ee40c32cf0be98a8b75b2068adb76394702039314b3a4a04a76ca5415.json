@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"content_type":{"default":"any","enum":["any","page","post"],"type":"string"},"limit":{"default":5,"maximum":10,"minimum":1,"type":"integer"},"query":{"description":"Search phrase in Polish or another language.","maxLength":160,"minLength":2,"type":"string"}},"required":["query"],"type":"object"}

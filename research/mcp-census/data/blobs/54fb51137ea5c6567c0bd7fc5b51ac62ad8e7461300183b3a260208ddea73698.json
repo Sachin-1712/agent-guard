@@ -1,0 +1,1 @@
+"Trigger an on-demand Apple Silicon macOS 26 / Xcode 26 build in the cloud using the Zero-Mac Signing Vault and automatically deliver the compiled .ipa directly to Apple TestFlight."

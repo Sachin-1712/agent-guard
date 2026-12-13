@@ -1,0 +1,1 @@
+{"properties":{"key":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Key"}},"title":"collectionsArguments","type":"object"}

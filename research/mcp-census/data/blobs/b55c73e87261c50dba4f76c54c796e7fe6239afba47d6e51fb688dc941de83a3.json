@@ -1,0 +1,1 @@
+{"properties":{"chain":{"default":"ethereum","title":"Chain","type":"string"},"hash":{"title":"Hash","type":"string"}},"required":["hash"],"title":"tx_receiptArguments","type":"object"}

@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"feedback_id":{"maxLength":64,"minLength":1,"type":"string"}},"required":["feedback_id"],"type":"object"}

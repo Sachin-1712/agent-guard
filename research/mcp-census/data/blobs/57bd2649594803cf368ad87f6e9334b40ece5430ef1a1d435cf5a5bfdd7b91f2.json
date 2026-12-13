@@ -1,0 +1,1 @@
+{"properties":{"before":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Before"},"key":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Key"},"limit":{"default":50,"title":"Limit","type":"integer"},"since":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Since"}},"title":"listeningArguments","type":"object"}

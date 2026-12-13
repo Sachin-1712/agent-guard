@@ -1,0 +1,1 @@
+{"properties":{"operation":{"default":"base64_encode","title":"Operation","type":"string"},"text":{"title":"Text","type":"string"}},"required":["text"],"title":"encode_decodeArguments","type":"object"}

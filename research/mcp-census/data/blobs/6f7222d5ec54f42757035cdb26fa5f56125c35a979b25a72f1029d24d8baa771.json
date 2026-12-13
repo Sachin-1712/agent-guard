@@ -1,0 +1,1 @@
+{"properties":{"database":{"type":"string"},"entry_type":{"type":"string"},"limit":{"default":10,"type":"integer"},"query":{"type":"string"},"species":{"type":"string"}},"required":["query"],"type":"object"}

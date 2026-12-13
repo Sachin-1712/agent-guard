@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"markets":{"items":{"pattern":"^[A-Z]{2}(-[A-Z]{2,3})?$","type":"string"},"maxItems":12,"minItems":1,"type":"array","uniqueItems":true}},"required":["markets"],"type":"object"}

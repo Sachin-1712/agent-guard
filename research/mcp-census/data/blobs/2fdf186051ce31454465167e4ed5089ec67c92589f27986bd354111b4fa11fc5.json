@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"app_url":{"type":"string"},"next_step":{"type":"string"},"status":{"enum":["sent","updated"],"type":"string"}},"required":["app_url","next_step","status"],"type":"object"}

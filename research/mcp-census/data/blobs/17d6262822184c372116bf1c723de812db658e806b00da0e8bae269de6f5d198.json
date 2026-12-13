@@ -1,0 +1,1 @@
+{"properties":{"limit":{"default":10,"type":"integer"},"name":{"type":"string"}},"required":["name"],"type":"object"}

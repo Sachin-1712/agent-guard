@@ -1,0 +1,1 @@
+{"properties":{"gene":{"type":"string"},"max_carriers":{"default":60,"type":"integer"},"panel":{"default":"bean_mdp_adp_712","type":"string"},"trait":{"type":"string"}},"required":["gene"],"type":"object"}

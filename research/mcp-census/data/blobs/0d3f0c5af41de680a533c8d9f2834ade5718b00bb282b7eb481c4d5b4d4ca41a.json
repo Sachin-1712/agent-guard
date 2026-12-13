@@ -1,0 +1,1 @@
+{"properties":{"amountSol":{"description":"SOL to spend (default 0.01)","type":"number"},"mint":{"description":"Pump.fun token mint address (base58)","type":"string"},"slippageBps":{"description":"Max slippage 1-1000 bps, default 100","type":"number"}},"required":["mint"],"type":"object"}

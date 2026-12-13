@@ -1,0 +1,1 @@
+{"properties":{"agi":{"type":"string"},"gene":{"type":"string"},"species":{"type":"string"},"top":{"default":25,"type":"integer"}},"required":["gene"],"type":"object"}

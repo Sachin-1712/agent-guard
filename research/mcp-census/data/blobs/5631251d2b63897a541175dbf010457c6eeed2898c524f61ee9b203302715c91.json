@@ -1,0 +1,1 @@
+"Recommend skills for a task. Pass a plain-language task description; returns ranked skill ids with class, band, credit cost, scores, and match reasons. Free for every tier."

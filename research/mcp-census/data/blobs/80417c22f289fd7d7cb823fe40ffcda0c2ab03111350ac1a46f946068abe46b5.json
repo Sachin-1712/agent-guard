@@ -1,0 +1,1 @@
+"List the glossaries on this account with their language pair, entry count and ready status. Use a glossary id with deepl_translate_text. GET /v2/glossaries."

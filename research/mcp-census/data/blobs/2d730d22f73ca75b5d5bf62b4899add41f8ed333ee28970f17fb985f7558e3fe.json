@@ -1,0 +1,1 @@
+{"properties":{"entity":{"type":"string"},"limit":{"default":50,"type":"integer"},"predicate":{"type":"string"}},"required":["entity"],"type":"object"}

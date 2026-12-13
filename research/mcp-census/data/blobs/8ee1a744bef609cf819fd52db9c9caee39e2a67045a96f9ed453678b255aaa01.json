@@ -1,0 +1,1 @@
+{"properties":{"lang":{"default":"en","title":"Lang","type":"string"},"topic":{"title":"Topic","type":"string"}},"required":["topic"],"title":"wikipedia_summaryArguments","type":"object"}

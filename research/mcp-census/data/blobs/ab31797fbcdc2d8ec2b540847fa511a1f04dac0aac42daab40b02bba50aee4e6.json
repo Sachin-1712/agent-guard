@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"fileSizeGb":{"exclusiveMinimum":0,"maximum":1000000000,"type":"number"},"linkMbps":{"exclusiveMinimum":0,"maximum":1000000,"type":"number"},"monthlyTransferGb":{"exclusiveMinimum":0,"maximum":1000000000,"type":"number"}},"type":"object"}

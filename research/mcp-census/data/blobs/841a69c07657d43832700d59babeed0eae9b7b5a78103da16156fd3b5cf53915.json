@@ -1,0 +1,1 @@
+"Return the full registry manifest for one tool (install snippets, Lean toolchain, changelog, verification receipt). Core entries were built and kernel-checked by this registry's CI; ecosystem entries are indexed from GitHub and were not built here."

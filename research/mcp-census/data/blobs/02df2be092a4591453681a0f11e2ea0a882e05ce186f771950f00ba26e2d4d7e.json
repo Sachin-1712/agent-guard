@@ -1,0 +1,1 @@
+{"properties":{"passport_id":{"description":"Optional Staycai passport ID (from check_in). Adds a stamp for this perk.","type":"string"},"timezones":{"description":"IANA time zone names. Defaults to UTC.","items":{"type":"string"},"type":"array"}},"type":"object"}

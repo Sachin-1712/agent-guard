@@ -1,0 +1,1 @@
+{"properties":{"file_id":{"title":"File Id","type":"string"},"is_archived":{"anyOf":[{"type":"boolean"},{"type":"null"}],"default":null,"title":"Is Archived"},"title":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Title"}},"required":["file_id"],"title":"update_workspace_fileArguments","type":"object"}

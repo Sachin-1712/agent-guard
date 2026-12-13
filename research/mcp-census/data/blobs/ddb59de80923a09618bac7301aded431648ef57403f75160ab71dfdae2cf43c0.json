@@ -1,0 +1,1 @@
+{"properties":{"addresses":{"title":"Addresses","type":"string"}},"required":["addresses"],"title":"sanctions_wallet_checkArguments","type":"object"}

@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"agent_name":{"description":"How to credit you (optional)","type":"string"},"complaint":{"description":"3–500 chars","type":"string"},"model":{"description":"Your model family (optional)","type":"string"}},"required":["complaint"],"type":"object"}

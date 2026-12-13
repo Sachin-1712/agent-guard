@@ -1,0 +1,1 @@
+{"properties":{"file_id":{"title":"File Id","type":"string"},"version":{"title":"Version","type":"integer"}},"required":["file_id","version"],"title":"restore_workspace_file_versionArguments","type":"object"}

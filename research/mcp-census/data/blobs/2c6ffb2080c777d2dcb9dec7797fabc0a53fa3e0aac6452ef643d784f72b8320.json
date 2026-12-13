@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"slug":{"description":"Brand slug, lowercase with hyphens — 'slack', 'coinbase', 'monday-com'. Not the display name.","pattern":"^[a-z0-9-]{1,80}$","type":"string"}},"required":["slug"],"type":"object"}

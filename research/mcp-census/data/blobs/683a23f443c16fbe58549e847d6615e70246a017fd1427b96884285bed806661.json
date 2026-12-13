@@ -1,0 +1,1 @@
+"Read a mint over Solana RPC and report its authorities, supply, Token-2022 extension scan, fee config and risk flags (no overall pass or fail). RPC data is trusted at the reported slot and a JS mirror computed the facts; the Lean kernel checked the MintProof predicates on the modeled layouts, not this mint, unless you compile the includeLean certificate."

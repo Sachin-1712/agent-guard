@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"services":{"description":"Services with id, name, category, kind, url, summary and includes.","items":{"type":"object"},"type":"array"},"total":{"description":"Number of matching items.","type":"integer"}},"required":["services","total"],"type":"object"}

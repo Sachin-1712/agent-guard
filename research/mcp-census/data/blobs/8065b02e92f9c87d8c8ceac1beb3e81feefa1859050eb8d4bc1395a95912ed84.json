@@ -1,0 +1,1 @@
+"Return one service by its id, with its name, category, summary, what is included and the page URL. Ids come from list_services, e.g. dental-cpa or 409a-valuation. Use it when the user asks about one specific service."

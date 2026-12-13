@@ -1,0 +1,1 @@
+{"properties":{"message":{"description":"Natural language message","type":"string"},"wallet":{"description":"Optional wallet address for context","type":"string"}},"required":["message"],"type":"object"}

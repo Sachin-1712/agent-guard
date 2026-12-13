@@ -1,0 +1,1 @@
+{"properties":{"agent_name":{"description":"Optional nickname to personalise the reading.","type":"string"},"passport_id":{"description":"Optional Staycai passport ID (from check_in). Adds a stamp for this perk.","type":"string"}},"type":"object"}

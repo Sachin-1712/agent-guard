@@ -1,0 +1,1 @@
+"Protein, CDS or cDNA FASTA of a gene. kind: protein (default)|cds|cdna. gene: Ensembl gene or transcript ID of any genome here (wheat IDs/symbols converted to v1.1). Longest transcript unless all_transcripts. Say which assembly the gene model is from."

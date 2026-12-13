@@ -1,0 +1,1 @@
+{"properties":{"chain":{"default":"ethereum","title":"Chain","type":"string"},"token":{"title":"Token","type":"string"}},"required":["token"],"title":"token_total_supplyArguments","type":"object"}

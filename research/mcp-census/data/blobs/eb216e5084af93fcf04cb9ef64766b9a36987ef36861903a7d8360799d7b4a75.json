@@ -1,0 +1,1 @@
+{"properties":{"country":{"title":"Country","type":"string"}},"required":["country"],"title":"country_infoArguments","type":"object"}

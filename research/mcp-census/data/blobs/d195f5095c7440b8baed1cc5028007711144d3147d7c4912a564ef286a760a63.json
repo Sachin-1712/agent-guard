@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"email":{"description":"The address the person gave for this notification.","type":"string"},"providerId":{"description":"The provider's id, exactly as find_available_providers returned it.","type":"string"}},"required":["email","providerId"],"type":"object"}

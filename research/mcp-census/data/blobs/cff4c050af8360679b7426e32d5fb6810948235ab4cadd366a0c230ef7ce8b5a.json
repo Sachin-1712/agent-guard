@@ -1,0 +1,1 @@
+{"properties":{"ecosystem":{"default":"npm","title":"Ecosystem","type":"string"},"package":{"title":"Package","type":"string"},"version":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Version"}},"required":["package"],"title":"package_vulnerabilitiesArguments","type":"object"}

@@ -1,0 +1,1 @@
+"Read a run and its billing state for free by runId; matches GET /verify/runs/{runId}. Read live price and payment requirements from https://api.averray.com/.well-known/x402; USDC on Base eip155:8453. No verdict, no charge. Inconclusive runs are not billed."

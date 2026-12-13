@@ -1,0 +1,1 @@
+{"properties":{"domains":{"title":"Domains","type":"string"},"tlds":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Tlds"}},"required":["domains"],"title":"domain_availabilityArguments","type":"object"}

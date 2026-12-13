@@ -1,0 +1,1 @@
+"List all AI video assistants. Returns array of {id, name, status, videos: [{id, title}], created_at}."

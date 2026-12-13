@@ -1,0 +1,1 @@
+{"properties":{"chain":{"default":"base","title":"Chain","type":"string"},"token":{"title":"Token","type":"string"}},"required":["token"],"title":"token_risk_checkArguments","type":"object"}

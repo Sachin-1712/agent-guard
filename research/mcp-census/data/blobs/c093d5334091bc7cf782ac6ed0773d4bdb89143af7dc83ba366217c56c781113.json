@@ -1,0 +1,1 @@
+"List your meeting analyses.\n\n        Returns a paginated list of your audio/video analyses sorted by most recent.\n        Each analysis represents one recorded meeting or call.\n\n        Args:\n            limit: Maximum number of analyses to return (1-100, default 20).\n            offset: Pagination offset (default 0).\n        "

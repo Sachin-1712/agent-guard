@@ -1,0 +1,1 @@
+{"properties":{"count":{"default":5,"title":"Count","type":"integer"},"expression":{"title":"Expression","type":"string"},"timezone_offset_hours":{"default":0,"title":"Timezone Offset Hours","type":"number"}},"required":["expression"],"title":"cron_explainArguments","type":"object"}

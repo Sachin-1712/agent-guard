@@ -1,0 +1,1 @@
+{"properties":{"chain":{"title":"Chain","type":"string"}},"required":["chain"],"title":"evm_gas_feesArguments","type":"object"}

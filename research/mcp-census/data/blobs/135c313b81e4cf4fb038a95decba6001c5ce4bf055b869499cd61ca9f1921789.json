@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"action":{"description":"rotate (once) or revoke.","enum":["rotate","revoke"],"type":"string"},"monitorId":{"description":"Monitor ID.","type":"string"}},"required":["action","monitorId"],"type":"object"}

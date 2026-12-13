@@ -1,0 +1,1 @@
+{"properties":{"domain":{"title":"Domain","type":"string"},"types":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Types"}},"required":["domain"],"title":"dns_lookupArguments","type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"category":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Category"},"limit":{"default":50,"title":"Limit","type":"integer"}},"title":"crypto_top_coinsArguments","type":"object"}

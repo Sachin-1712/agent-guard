@@ -1,0 +1,1 @@
+"Create a glossary for one language pair from entries you provide (tab- or comma-separated, one entry per line). Creating a glossary uses no characters. POST /v2/glossaries."

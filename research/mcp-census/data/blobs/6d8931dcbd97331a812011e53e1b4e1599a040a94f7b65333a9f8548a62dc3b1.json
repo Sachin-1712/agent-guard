@@ -1,0 +1,1 @@
+{"properties":{"chain":{"default":"ethereum","title":"Chain","type":"string"},"contract":{"title":"Contract","type":"string"},"token_id":{"title":"Token Id","type":"string"}},"required":["contract","token_id"],"title":"nft_ownerArguments","type":"object"}

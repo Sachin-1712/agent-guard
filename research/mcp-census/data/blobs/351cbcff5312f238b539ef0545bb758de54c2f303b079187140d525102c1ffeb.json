@@ -1,0 +1,1 @@
+{"properties":{"report_id":{"title":"Report Id","type":"string"},"section_type":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Section Type"}},"required":["report_id"],"title":"get_report_sectionsArguments","type":"object"}

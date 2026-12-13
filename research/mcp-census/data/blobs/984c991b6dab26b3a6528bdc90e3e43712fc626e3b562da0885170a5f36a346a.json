@@ -1,0 +1,1 @@
+"Check the DS and DNSKEY records for a domain and whether a validating resolver sets the AD flag on its answers."

@@ -1,0 +1,1 @@
+{"properties":{"days":{"default":3,"title":"Days","type":"integer"},"lat":{"anyOf":[{"type":"number"},{"type":"null"}],"default":null,"title":"Lat"},"lon":{"anyOf":[{"type":"number"},{"type":"null"}],"default":null,"title":"Lon"},"place":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Place"}},"title":"weather_forecastArguments","type":"object"}

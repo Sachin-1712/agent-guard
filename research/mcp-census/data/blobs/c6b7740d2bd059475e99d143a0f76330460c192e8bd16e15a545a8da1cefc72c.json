@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"limit":{"default":5,"description":"Max articles to return (default 5, max 20)","maximum":20,"minimum":1,"type":"number"},"query":{"description":"The user's question or search keywords about Panda Video","type":"string"}},"required":["query"],"type":"object"}

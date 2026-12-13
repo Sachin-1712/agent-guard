@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"id":{"anyOf":[{"maxLength":300,"type":"string"},{"type":"number"}],"description":"Edition id, such as \"042\" or \"P001\", or an edition URL. Default: the newest edition."}},"type":"object"}

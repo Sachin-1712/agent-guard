@@ -1,0 +1,1 @@
+{"properties":{"ticker":{"title":"Ticker","type":"string"}},"required":["ticker"],"title":"us_company_profileArguments","type":"object"}

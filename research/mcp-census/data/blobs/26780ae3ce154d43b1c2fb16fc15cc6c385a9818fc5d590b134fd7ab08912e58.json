@@ -1,0 +1,1 @@
+"Summarise the releases between two versions of a registry tool, flagging breaking changes and migration notes. It reads the changelog recorded in the manifest and does not inspect unindexed commits."

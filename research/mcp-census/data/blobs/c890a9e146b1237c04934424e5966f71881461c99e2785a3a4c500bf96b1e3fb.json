@@ -1,0 +1,1 @@
+"Adds one upvote to a request on Brick & Mortar's public board, by id from list_feature_requests. One vote per caller; a repeat call adds nothing."

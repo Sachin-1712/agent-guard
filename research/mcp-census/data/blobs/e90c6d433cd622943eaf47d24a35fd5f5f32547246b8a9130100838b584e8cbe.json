@@ -1,0 +1,1 @@
+{"properties":{"cards":{"description":"Verified agent cards with name, description, skills, serviceUrl, pricing, version, status and timestamps.","items":{"additionalProperties":true,"type":"object"},"type":"array"},"count":{"description":"Total cards matching the filter.","type":"integer"}},"required":["cards","count"],"type":"object"}

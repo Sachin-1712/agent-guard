@@ -1,0 +1,1 @@
+{"properties":{"encoding":{"default":"utf8","title":"Encoding","type":"string"},"text":{"title":"Text","type":"string"}},"required":["text"],"title":"hash_textArguments","type":"object"}

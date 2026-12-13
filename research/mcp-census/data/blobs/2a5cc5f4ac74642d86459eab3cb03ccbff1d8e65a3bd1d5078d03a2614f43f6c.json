@@ -1,0 +1,1 @@
+"List the firm's services (service lines and specialty pages such as dental practice accounting or 409A valuation), optionally filtered by category or free text. Each entry has an id, summary, inclusions and page URL; pass the id to get_service."

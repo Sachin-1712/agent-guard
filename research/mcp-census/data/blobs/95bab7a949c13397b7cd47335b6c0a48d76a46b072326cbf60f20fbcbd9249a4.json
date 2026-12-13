@@ -1,0 +1,1 @@
+{"properties":{"anchor":{"title":"Anchor","type":"string"},"context":{"default":0,"title":"Context","type":"integer"},"item_id":{"title":"Item Id","type":"string"},"key":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Key"}},"required":["anchor","item_id"],"title":"fragmentArguments","type":"object"}

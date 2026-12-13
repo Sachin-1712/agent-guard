@@ -1,0 +1,1 @@
+"Runs a standalone Python ROS 2 Jazzy script for the selected check in an isolated VM. A run reserves Hosted time. Identical submissions with the same request ID refer to the same run. Changed inputs require a new ID. Read verification.status for the executed case and verification.requirements for missing or failed checks. result.verdict covers only the recorded assertions."

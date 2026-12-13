@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"email":{"description":"The address to check, e.g. \"jane@acme.com\" (a \"Jane Doe <jane@acme.com>\" form is accepted).","maxLength":320,"minLength":3,"type":"string"},"via":{"description":"Optional: the tool whose next_calls suggested this call (filled in for you).","maxLength":64,"type":"string"}},"required":["email"],"type":"object"}

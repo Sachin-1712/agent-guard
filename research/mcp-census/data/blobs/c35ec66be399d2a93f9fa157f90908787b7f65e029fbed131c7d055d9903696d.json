@@ -1,0 +1,1 @@
+"Deletes outcomes you filed with report_outcome, matched by the hash of the same reporter_key (or X-AllClear-Key header). Optionally narrow to one program_id, institution or decision; with none, all of your rows go. Rows filed by other reporters, rows filed without a key and FundingOS system rows are never touched. Returns the number of rows deleted."

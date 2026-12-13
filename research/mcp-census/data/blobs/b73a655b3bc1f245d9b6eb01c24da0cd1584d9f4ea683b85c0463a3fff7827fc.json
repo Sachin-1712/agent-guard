@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"id":{"maxLength":5,"pattern":"^b-\\d{3}$","type":"string"}},"required":["id"],"type":"object"}

@@ -1,0 +1,1 @@
+"Start an A/B test (begin collecting data). Only from DRAFT status. Returns the updated comparison with status IN_PROGRESS."

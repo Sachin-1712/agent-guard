@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"entity_id":{"maxLength":255,"minLength":1,"type":"string"},"entity_type":{"enum":["board","agent","project","term","person"],"type":"string"},"limit":{"maximum":100,"minimum":1,"type":"integer"}},"required":["entity_id","entity_type"],"type":"object"}

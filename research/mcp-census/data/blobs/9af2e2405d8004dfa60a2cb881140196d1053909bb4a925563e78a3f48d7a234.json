@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":{},"description":"Fields: spanne://docs/output-fields","properties":{"stores":{"description":"Account stores"}},"required":["stores"],"type":"object"}

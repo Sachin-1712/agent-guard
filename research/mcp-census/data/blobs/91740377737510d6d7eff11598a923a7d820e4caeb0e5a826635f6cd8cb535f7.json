@@ -1,0 +1,1 @@
+{"properties":{"scenario_id":{"title":"Scenario Id","type":"string"}},"required":["scenario_id"],"title":"get_scenarioArguments","type":"object"}

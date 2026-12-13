@@ -1,0 +1,1 @@
+{"properties":{"id":{"description":"The page's path on this site.","type":"string"},"text":{"description":"The page as markdown.","type":"string"},"title":{"description":"The page's title.","type":"string"},"url":{"description":"The page's address, for citing it.","type":"string"}},"required":["id","text","title","url"],"type":"object"}

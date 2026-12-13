@@ -1,0 +1,1 @@
+{"properties":{"address":{"title":"Address","type":"string"},"chain":{"default":"ethereum","title":"Chain","type":"string"}},"required":["address"],"title":"account_nonceArguments","type":"object"}

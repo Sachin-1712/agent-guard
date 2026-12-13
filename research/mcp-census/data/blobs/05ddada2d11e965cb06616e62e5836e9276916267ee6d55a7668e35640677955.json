@@ -1,0 +1,1 @@
+{"properties":{"id":{"description":"Order ID from swap_create","type":"string"},"provider":{"description":"Provider from swap_create response","type":"string"}},"required":["id"],"type":"object"}

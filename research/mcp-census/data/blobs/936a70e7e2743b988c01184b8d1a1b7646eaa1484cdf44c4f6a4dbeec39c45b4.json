@@ -1,0 +1,1 @@
+"Get all custom fields for a video. Returns array of {id, key, value} metadata pairs."

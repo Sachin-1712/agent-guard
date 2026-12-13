@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"service":{"description":"The service entry.","type":"object"}},"required":["service"],"type":"object"}

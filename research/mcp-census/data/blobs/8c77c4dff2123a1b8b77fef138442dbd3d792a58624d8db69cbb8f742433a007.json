@@ -1,0 +1,1 @@
+"Execute deterministic JSON validation and return PASS or FAIL. Requires authorized native x402 payment of 0.01 USDC on Base Mainnet per batch (1–10 records, up to 4096 bytes). No external HTTP call or Apify account required. Arguments: {\"records\":[{\"id\":\"example\"}],\"requiredFields\":[\"id\"]}."

@@ -1,0 +1,1 @@
+{"additionalProperties":true,"properties":{"kind":{"description":"Resource kind.","type":"string"},"name":{"description":"Display name.","type":"string"},"slug":{"description":"Resource slug.","type":"string"}},"required":["kind","name","slug"],"type":"object"}

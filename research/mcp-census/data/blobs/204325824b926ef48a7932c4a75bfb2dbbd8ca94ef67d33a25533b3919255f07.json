@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"slug":{"description":"Project slug to delete","minLength":1,"type":"string"}},"required":["slug"],"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"iban":{"title":"Iban","type":"string"}},"required":["iban"],"title":"iban_validateArguments","type":"object"}

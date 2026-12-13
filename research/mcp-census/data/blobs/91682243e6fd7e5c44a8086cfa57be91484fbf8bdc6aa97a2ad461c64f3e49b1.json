@@ -1,0 +1,1 @@
+{"properties":{"include_archived":{"default":false,"title":"Include Archived","type":"boolean"},"workspace_id":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Workspace Id"}},"title":"list_workspace_filesArguments","type":"object"}

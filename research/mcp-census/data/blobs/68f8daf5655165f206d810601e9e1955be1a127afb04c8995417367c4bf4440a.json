@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"country":{"description":"Country code to pre-fill.","type":"string"},"label":{"description":"Shop name.","maxLength":100,"minLength":1,"type":"string"},"lang":{"description":"Language override.","enum":["en","de","fr","it","es"],"type":"string"}},"type":"object"}

@@ -1,0 +1,1 @@
+"List workspace documents and presentations.\n\n        Args:\n            workspace_id: Optional workspace UUID. If omitted, the active\n                workspace from the API key is used.\n            include_archived: Include archived files.\n        "

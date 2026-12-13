@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"name":{"description":"Your username","maxLength":60,"minLength":1,"type":"string"}},"required":["name"],"type":"object"}

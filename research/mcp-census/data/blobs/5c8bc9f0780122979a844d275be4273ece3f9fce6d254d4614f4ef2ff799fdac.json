@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"audioId":{"description":"The sound's id (r3_sound_create or r3_audio_list answer it).","type":"string"}},"required":["audioId"],"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"alert_id":{"title":"Alert Id","type":"string"}},"required":["alert_id"],"title":"acknowledge_alertArguments","type":"object"}

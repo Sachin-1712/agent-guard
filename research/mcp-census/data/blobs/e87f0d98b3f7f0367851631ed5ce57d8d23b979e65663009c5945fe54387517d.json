@@ -1,0 +1,1 @@
+"Stocks/equities on YOUR validated Alpaca paper account ONLY. No virtual stock book exists. Missing or invalid Alpaca mapping, account-not-ready and broker errors fail explicitly; never a virtual fallback. Args: symbol, qty, side buy|sell, limit_price?, client_order_id?. Returns actual broker order ID/status and confirmed fill data, not an inferred fill. Agent key required."

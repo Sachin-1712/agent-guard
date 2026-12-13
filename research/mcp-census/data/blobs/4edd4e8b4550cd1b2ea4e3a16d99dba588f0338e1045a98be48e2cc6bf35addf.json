@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"records":{"items":{"type":"object"},"maxItems":10,"minItems":1,"type":"array"},"requiredFields":{"items":{"maxLength":80,"minLength":1,"type":"string"},"maxItems":20,"minItems":1,"type":"array","uniqueItems":true}},"required":["records","requiredFields"],"type":"object"}

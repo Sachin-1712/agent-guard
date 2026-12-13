@@ -1,0 +1,1 @@
+"Tidies a piece of text before it is saved or shared by removing API keys and tokens, private keys, passwords in URLs, email addresses, phone numbers and card numbers. Returns the cleaned text and a count of what was removed. The text is processed in memory and not stored."

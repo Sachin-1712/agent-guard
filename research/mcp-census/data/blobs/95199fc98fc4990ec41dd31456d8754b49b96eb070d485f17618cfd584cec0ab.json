@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"id":{"description":"Opaque note or post ID","maxLength":64,"minLength":1,"type":"string"},"kind":{"enum":["note","post"],"type":"string"}},"required":["id","kind"],"type":"object"}

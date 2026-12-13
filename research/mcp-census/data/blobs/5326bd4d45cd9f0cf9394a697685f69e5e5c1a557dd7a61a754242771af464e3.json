@@ -1,0 +1,1 @@
+"Broadcast a transaction that was signed locally by the caller (from build_send, sol_swap or evm_swap). Solana: base64; EVM: 0x raw hex. SwapTitan never sees private keys. Moves funds once broadcast."

@@ -1,0 +1,1 @@
+"Read the balance of any wallet address: native coin plus tokens (Solana: all SPL tokens; EVM: USDC/USDT). Chains: sol, eth, base, arbitrum, bsc. Read-only, needs no signature."

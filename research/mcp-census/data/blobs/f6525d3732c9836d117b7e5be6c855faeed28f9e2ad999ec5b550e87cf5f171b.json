@@ -1,0 +1,1 @@
+"Status of a Bitcoin transaction: confirmed or pending, confirmations, block, time, fee and fee rate, RBF flag, inputs and outputs. Use to confirm a BTC payment or decide whether to bump a fee."

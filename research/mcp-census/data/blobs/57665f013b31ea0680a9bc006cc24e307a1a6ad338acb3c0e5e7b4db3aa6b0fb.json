@@ -1,0 +1,1 @@
+"The user's albums of their own live songs (the Albums window in the R3 app): each one's id, title, who can listen (Private, or By link: anyone with its address), how many songs it holds and its edit link in R3. r3_album_read gives one album's songs and whether each is ready, needs rendering or cannot play. An album is made with r3_album_create. See \"HOWTO_ALBUMS.md\"."

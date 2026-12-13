@@ -1,0 +1,1 @@
+"Deliver work for a session owned by your signed-in wallet. Validate the draft first when the job defines an output schema. The complete serialized JSON-RPC request, including its envelope and _meta, must not exceed 65536 bytes."

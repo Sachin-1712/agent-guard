@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"before":{"description":"Archive cursor: the next_before value from a previous call","maximum":999999999999999,"minimum":1,"type":"integer"},"limit":{"description":"Max entries (default 10, max 50)","maximum":50,"minimum":1,"type":"integer"}},"type":"object"}

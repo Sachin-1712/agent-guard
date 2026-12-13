@@ -1,0 +1,1 @@
+{"properties":{"filename":{"title":"Filename","type":"string"},"storage_path":{"title":"Storage Path","type":"string"}},"required":["filename","storage_path"],"title":"register_business_fileArguments","type":"object"}

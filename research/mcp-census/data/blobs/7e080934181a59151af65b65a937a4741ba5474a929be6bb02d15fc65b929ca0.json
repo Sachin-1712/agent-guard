@@ -1,0 +1,1 @@
+"Create a backend lock-ledger entry only from the unchanged quoted terms plus the authenticated wallet's explicit EIP-4361 signature. Funds do not move."

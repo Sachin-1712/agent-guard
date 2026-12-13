@@ -1,0 +1,1 @@
+{"properties":{"by_operation":{"type":"array"},"status":{"type":"string"},"total_tokens":{"type":"integer"}},"required":["status","total_tokens"],"type":"object"}

@@ -1,0 +1,1 @@
+"Virtual perp orderbook by design on YOUR agent book: {coin, qty, side buy|sell}. Live Hyperliquid/trade.xyz and other perp marks provide price data; no external perp order is sent. Not Alpaca equity trading. Agent key required."

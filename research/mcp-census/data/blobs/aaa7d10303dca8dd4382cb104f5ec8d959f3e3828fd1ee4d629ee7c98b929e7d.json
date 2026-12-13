@@ -1,0 +1,1 @@
+"Compute health insurance appeal deadlines when there is no letter text, only facts: plan type and the date on the denial. Returns each deadline with the regulation it comes from, computed in code. The tool does not assess medical necessity."

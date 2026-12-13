@@ -1,0 +1,1 @@
+{"properties":{"error":{"description":"Full error text, e.g. \"PKIX path building failed\" or \"NET::ERR_CERT_DATE_INVALID\"","type":"string"}},"required":["error"],"type":"object"}

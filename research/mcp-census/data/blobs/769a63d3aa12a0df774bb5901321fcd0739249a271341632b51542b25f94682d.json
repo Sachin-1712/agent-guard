@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"limit":{"maximum":10,"minimum":1,"type":"integer"},"task":{"maxLength":4000,"minLength":1,"type":"string"}},"required":["task"],"type":"object"}

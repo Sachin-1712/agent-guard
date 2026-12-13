@@ -1,0 +1,1 @@
+"Create a non-custodial wallet safely. For agents: returns a ready-to-run snippet (JavaScript and/or Python) that generates Solana + EVM keys LOCALLY, plus the sign-and-submit flow for build_send / sol_swap / evm_swap -> submit_signed. For humans: link to UnchainedWallet. Never generates, returns or stores private keys on the server."

@@ -1,0 +1,1 @@
+{"properties":{"ip":{"title":"Ip","type":"string"}},"required":["ip"],"title":"ip_lookupArguments","type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"airport":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Airport"}},"title":"airport_statusArguments","type":"object"}

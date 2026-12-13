@@ -1,0 +1,1 @@
+{"properties":{"description":{"description":"Page summary.","type":"string"},"markdown":{"description":"Page content as markdown.","type":"string"},"title":{"description":"Page title.","type":"string"},"url":{"description":"Canonical page URL.","type":"string"}},"required":["markdown","title","url"],"type":"object"}

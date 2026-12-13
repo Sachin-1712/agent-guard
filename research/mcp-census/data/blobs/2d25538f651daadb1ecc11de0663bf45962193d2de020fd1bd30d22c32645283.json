@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"deleteAt":{"description":"ISO-8601 deletion timestamp","type":"string"},"linkId":{"description":"Carryo page link identifier","type":"string"},"revokedAt":{"description":"ISO-8601 revocation timestamp","type":"string"}},"required":["deleteAt","linkId","revokedAt"],"type":"object"}

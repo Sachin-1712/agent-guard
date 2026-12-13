@@ -1,0 +1,1 @@
+{"properties":{"phone":{"description":"Customer phone number","type":"string"}},"required":["phone"],"type":"object"}

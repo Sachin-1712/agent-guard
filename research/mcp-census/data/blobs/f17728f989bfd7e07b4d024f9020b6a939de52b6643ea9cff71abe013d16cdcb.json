@@ -1,0 +1,1 @@
+{"properties":{"depth":{"default":5,"title":"Depth","type":"integer"},"market":{"title":"Market","type":"string"}},"required":["market"],"title":"polymarket_marketArguments","type":"object"}

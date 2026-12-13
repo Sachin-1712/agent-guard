@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"agent_id":{"type":"string"},"idempotency_key":{"maxLength":128,"type":"string"},"include_context":{"type":"boolean"},"input":{"type":"object"}},"required":["agent_id"],"type":"object"}

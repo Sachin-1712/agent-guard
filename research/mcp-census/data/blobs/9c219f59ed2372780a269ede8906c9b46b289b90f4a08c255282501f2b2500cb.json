@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"folder_id":{"description":"Folder ID to save into","type":"string"},"segment_id":{"description":"Segment ID","type":"string"},"title":{"description":"Title for the saved video","type":"string"}},"required":["segment_id"],"type":"object"}

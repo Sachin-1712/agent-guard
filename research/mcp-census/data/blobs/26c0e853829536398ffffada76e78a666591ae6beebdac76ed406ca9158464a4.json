@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"currentGb":{"exclusiveMinimum":0,"maximum":1000000000,"type":"number"},"monthlyGrowthPercent":{"maximum":100,"minimum":0,"type":"number"},"months":{"maximum":120,"minimum":1,"type":"integer"}},"required":["currentGb","monthlyGrowthPercent","months"],"type":"object"}

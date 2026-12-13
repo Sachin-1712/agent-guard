@@ -1,0 +1,1 @@
+"Get one conversation item (message, email, note, call) by id. Gladly API: GET /api/v1/conversation-items/{itemId}."

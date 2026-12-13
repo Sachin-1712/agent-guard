@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"answer":{"type":"string"},"notice":{"type":"string"},"privacy_url":{"type":"string"},"terms_url":{"type":"string"},"thread_id":{"type":"string"}},"required":["answer","thread_id"],"type":"object"}

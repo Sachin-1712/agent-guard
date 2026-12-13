@@ -1,0 +1,1 @@
+{"properties":{"bot":{"description":"The bot's slug from find_bots, or its name.","type":"string"}},"required":["bot"],"type":"object"}

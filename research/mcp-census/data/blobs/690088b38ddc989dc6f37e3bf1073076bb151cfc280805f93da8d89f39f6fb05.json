@@ -1,0 +1,1 @@
+{"properties":{"analysis_id":{"title":"Analysis Id","type":"string"}},"required":["analysis_id"],"title":"get_text_upload_resultArguments","type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"kind":{"default":"trending","title":"Kind","type":"string"},"limit":{"default":20,"title":"Limit","type":"integer"},"network":{"default":"base","title":"Network","type":"string"}},"title":"dex_trending_poolsArguments","type":"object"}

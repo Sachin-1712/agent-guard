@@ -1,0 +1,1 @@
+{"properties":{"coin":{"description":"Optional coin or market filter","type":"string"}},"type":"object"}

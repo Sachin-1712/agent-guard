@@ -1,0 +1,1 @@
+{"properties":{"chain":{"description":"bsc (BNB Smart Chain, the default), eth (Ethereum), base (Base) or arc (Arc)","enum":["bsc","eth","base","arc"],"type":"string"},"limit":{"description":"How many markets, 1 to 200 (default 50)","pattern":"^[0-9]{1,3}$","type":"string"}},"type":"object"}

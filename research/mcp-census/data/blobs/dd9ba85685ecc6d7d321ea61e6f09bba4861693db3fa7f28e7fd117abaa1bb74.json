@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"inbox_id":{"description":"The inbox id (from gladly_list_inboxes).","type":"string"}},"required":["inbox_id"],"type":"object"}

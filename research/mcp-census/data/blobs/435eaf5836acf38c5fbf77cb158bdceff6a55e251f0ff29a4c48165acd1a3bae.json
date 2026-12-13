@@ -1,0 +1,1 @@
+{"properties":{"block":{"default":"latest","title":"Block","type":"string"},"chain":{"default":"ethereum","title":"Chain","type":"string"}},"title":"evm_blockArguments","type":"object"}

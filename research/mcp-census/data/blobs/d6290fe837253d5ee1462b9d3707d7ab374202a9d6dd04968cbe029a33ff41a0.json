@@ -1,0 +1,1 @@
+{"properties":{"limit":{"default":20,"title":"Limit","type":"integer"},"q":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Q"},"sort":{"default":"relevance","title":"Sort","type":"string"}},"title":"hacker_newsArguments","type":"object"}

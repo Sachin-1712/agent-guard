@@ -1,0 +1,1 @@
+{"properties":{"limit":{"default":200,"title":"Limit","type":"integer"},"scope":{"default":"all","title":"Scope","type":"string"},"url":{"title":"Url","type":"string"}},"required":["url"],"title":"extract_linksArguments","type":"object"}

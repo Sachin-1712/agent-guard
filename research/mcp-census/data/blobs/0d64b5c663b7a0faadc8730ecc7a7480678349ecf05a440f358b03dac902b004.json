@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"id":{"description":"Evidence record id to fetch on its own, as found in a lane's evidence[] or a previous call. Takes precedence over lane.","type":"string"},"lane":{"description":"Lane slug (from pulse_lanes): returns every evidence record linked to that lane.","type":"string"}},"type":"object"}

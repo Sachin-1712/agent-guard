@@ -1,0 +1,1 @@
+"Extract the Schedule B (Part II) exceptions from a title commitment PDF given as base64. Returns each exception exactly as stated, the recording data stated inside it, and the page each item came from. Extraction only: nothing is classified, judged or given a legal conclusion."

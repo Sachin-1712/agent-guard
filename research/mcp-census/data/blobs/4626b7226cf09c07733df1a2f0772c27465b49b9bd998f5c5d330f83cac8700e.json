@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"step":{"description":"The step or the page to read. Leave it out for the current step.","enum":["financial-views","partners-premarital-property","partners-postmarital-property","postmarital-property","premarital-property","shared-property"],"type":"string"}},"type":"object"}

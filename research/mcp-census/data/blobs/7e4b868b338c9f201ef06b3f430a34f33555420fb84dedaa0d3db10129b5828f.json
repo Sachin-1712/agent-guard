@@ -1,0 +1,1 @@
+"Get details of one RunColors product: description, brand, colour, and every size variant with price, availability, GTIN and SKU. Pass the product URL returned by search_products."

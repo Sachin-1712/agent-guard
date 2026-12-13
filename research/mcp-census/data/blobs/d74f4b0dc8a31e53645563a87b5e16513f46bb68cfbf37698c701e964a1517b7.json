@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"assistant_id":{"description":"AI assistant ID","type":"string"},"name":{"description":"New name","type":"string"},"status":{"description":"New status (e.g. 'ready', 'disabled')","type":"string"}},"required":["assistant_id"],"type":"object"}

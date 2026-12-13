@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"limit":{"default":20,"maximum":300,"minimum":1,"type":"integer"},"query":{"description":"Optional service or price phrase, e.g. remont łazienki, malowanie, elektryka.","maxLength":120,"type":"string"}},"type":"object"}

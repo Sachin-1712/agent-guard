@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"cursor":{"type":"string"},"limit":{"maximum":50,"minimum":1,"type":"integer"},"sections":{"items":{"enum":["profile","work_context","knowledge","connections","preferences"],"type":"string"},"type":"array"}},"type":"object"}

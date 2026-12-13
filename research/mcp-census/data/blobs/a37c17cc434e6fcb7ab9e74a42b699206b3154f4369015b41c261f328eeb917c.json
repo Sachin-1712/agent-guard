@@ -1,0 +1,1 @@
+"Move an item to another item group on the same board. The item is added to the end of the target group. Plaky API: PATCH .../items/{itemId}/group."

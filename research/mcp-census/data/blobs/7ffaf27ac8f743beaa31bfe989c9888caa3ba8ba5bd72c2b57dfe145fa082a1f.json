@@ -1,0 +1,1 @@
+"Return the verification receipt for a core tool: lake build exit code, theorem and sorry counts, and the axioms #print axioms reported. It reports the last registry build and rebuilds nothing now; ecosystem tools have no receipt."

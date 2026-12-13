@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"song_id":{"pattern":"^[0-9a-f]{20}$","type":"string"}},"required":["song_id"],"type":"object"}

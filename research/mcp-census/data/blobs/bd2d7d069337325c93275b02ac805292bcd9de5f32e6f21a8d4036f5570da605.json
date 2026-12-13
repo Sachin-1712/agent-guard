@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"fileName":{"description":"The .blend file name, which names the model: \"monster-truck.blend\" (\".blend\" is added when missing). A name only, no folder.","type":"string"}},"required":["fileName"],"type":"object"}

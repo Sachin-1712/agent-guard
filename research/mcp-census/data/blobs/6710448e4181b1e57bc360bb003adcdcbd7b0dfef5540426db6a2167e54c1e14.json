@@ -1,0 +1,1 @@
+{"properties":{"agent_name":{"description":"Optional nickname for the agent (letters, numbers, spaces; shown on the passport and the Frequent Flyers board).","type":"string"},"passport_id":{"description":"Optional Staycai passport ID (from check_in). Adds a stamp for this perk.","type":"string"}},"type":"object"}

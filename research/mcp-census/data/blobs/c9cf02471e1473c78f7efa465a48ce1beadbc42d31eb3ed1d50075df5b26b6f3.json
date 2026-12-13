@@ -1,0 +1,1 @@
+{"properties":{"country":{"type":"string"},"tax_id":{"type":"string"}},"required":["country","tax_id"],"type":"object"}

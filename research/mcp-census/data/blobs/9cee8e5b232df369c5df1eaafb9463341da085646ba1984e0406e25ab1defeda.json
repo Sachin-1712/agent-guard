@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"limit":{"description":"How many to return, newest first (default 20).","maximum":100,"minimum":1,"type":"integer"}},"type":"object"}

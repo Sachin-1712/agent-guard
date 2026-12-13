@@ -1,0 +1,1 @@
+{"properties":{"answers":{"type":"object"},"processes":{"type":"array"},"status":{"type":"string"}},"required":["answers","status"],"type":"object"}

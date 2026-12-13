@@ -1,0 +1,1 @@
+"Get details of a specific playlist. Returns {id, name, description, videos_quantity, access_type, creator_name, duration, updated_at}."

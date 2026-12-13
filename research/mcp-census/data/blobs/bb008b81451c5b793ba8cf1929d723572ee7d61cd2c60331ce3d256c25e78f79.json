@@ -1,0 +1,1 @@
+{"properties":{"key":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Key"},"name":{"title":"Name","type":"string"}},"required":["name"],"title":"set_nameArguments","type":"object"}

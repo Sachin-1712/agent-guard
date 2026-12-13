@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"limit":{"default":10,"description":"Attempts, 1–50.","maximum":50,"minimum":1,"type":"integer"},"sendTest":{"default":false,"description":"Send webhook.test and wait <=15 s.","type":"boolean"}},"type":"object"}

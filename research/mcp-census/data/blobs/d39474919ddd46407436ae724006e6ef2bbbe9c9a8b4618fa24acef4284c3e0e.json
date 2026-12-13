@@ -1,0 +1,1 @@
+{"properties":{"gene":{"type":"string"},"limit":{"default":30,"type":"integer"},"phenotype":{"type":"string"}},"type":"object"}

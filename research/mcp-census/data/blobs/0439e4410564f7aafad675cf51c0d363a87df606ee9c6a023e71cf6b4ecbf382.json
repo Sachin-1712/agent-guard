@@ -1,0 +1,1 @@
+{"properties":{"chromosome":{"type":"string"},"cm_end":{"type":"number"},"cm_start":{"type":"number"},"end":{"type":"integer"},"limit":{"default":50,"type":"integer"},"marker":{"type":"string"},"start":{"type":"integer"},"trait":{"type":"string"}},"type":"object"}

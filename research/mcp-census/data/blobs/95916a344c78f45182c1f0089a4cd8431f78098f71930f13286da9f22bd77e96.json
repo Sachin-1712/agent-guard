@@ -1,0 +1,1 @@
+{"properties":{"key":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Key"},"reference":{"title":"Reference","type":"string"}},"required":["reference"],"title":"verse_toolArguments","type":"object"}

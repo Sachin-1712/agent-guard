@@ -1,0 +1,1 @@
+{"properties":{"app_slug":{"type":"string"},"force_update_enabled":{"type":"boolean"},"maintenance_enabled":{"type":"boolean"},"maintenance_message":{"type":"string"},"min_android_version":{"type":"string"},"min_ios_version":{"type":"string"}},"required":["app_slug"],"type":"object"}

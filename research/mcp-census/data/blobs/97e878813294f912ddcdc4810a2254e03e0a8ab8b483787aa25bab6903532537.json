@@ -1,0 +1,1 @@
+{"properties":{"data":{"title":"Data","type":"string"},"operation":{"default":"validate","title":"Operation","type":"string"},"path":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Path"}},"required":["data"],"title":"json_toolsArguments","type":"object"}

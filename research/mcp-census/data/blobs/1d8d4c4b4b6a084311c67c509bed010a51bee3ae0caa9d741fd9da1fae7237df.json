@@ -1,0 +1,1 @@
+{"properties":{"gene":{"type":"string"},"limit_members":{"default":3,"type":"integer"}},"required":["gene"],"type":"object"}

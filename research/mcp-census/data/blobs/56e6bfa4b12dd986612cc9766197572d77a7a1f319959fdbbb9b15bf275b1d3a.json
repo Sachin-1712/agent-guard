@@ -1,0 +1,1 @@
+{"properties":{"amount":{"default":1,"title":"Amount","type":"number"},"to":{"default":"USD","title":"To","type":"string"},"token":{"default":"BTC","title":"Token","type":"string"}},"title":"crypto_convertArguments","type":"object"}

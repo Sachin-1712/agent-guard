@@ -1,0 +1,1 @@
+"Parse a free-text card description or eBay-style listing title (e.g. \"1989 Upper Deck Ken Griffey Jr #1 PSA 10\") and return the best database matches with a confidence note."

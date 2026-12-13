@@ -1,0 +1,1 @@
+{"properties":{"name":{"description":"Record name, e.g. _acme-challenge.example.com","type":"string"},"type":{"enum":["A","AAAA","CNAME","TXT","MX","NS","CAA","SOA"],"type":"string"}},"required":["name","type"],"type":"object"}

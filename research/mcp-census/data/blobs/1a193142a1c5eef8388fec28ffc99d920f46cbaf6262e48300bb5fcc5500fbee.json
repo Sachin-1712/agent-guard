@@ -1,0 +1,1 @@
+{"properties":{"message":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Message"}},"title":"paid_pingArguments","type":"object"}

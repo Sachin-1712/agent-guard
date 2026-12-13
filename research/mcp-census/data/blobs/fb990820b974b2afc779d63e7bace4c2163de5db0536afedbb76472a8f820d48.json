@@ -1,0 +1,1 @@
+{"properties":{"key":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Key"},"question":{"title":"Question","type":"string"}},"required":["question"],"title":"askArguments","type":"object"}

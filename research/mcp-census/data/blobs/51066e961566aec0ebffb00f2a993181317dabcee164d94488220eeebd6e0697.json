@@ -1,0 +1,1 @@
+"Balance of any ERC-20 token (contract address, or USDC/USDT/DAI by symbol) for a wallet or ENS name on Ethereum, Base, Arbitrum, Optimism or Polygon: raw and decimal-adjusted amount, symbol and decimals; up to 20 tokens per call. Use before transfers, swaps or payments."

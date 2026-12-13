@@ -1,0 +1,1 @@
+{"properties":{"category":{"enum":["earbuds","powerbank","smartwatch","ssd","monitor","skincare","makeup","kitchen","home-appliance","daily"],"type":"string"}},"type":"object"}

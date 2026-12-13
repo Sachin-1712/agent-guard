@@ -1,0 +1,1 @@
+{"properties":{"limit":{"default":50,"type":"integer"},"line":{"type":"string"},"panel":{"type":"string"},"pmcid":{"type":"string"},"trait":{"type":"string"}},"type":"object"}

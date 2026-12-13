@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"gugun":{"description":"시군구. sido 와 함께 주면 급여종류별 건수 / District","maxLength":20,"minLength":1,"type":"string"},"sido":{"description":"시도. 없으면 시도별 합계 / Province; omit for totals","maxLength":20,"minLength":2,"type":"string"}},"type":"object"}

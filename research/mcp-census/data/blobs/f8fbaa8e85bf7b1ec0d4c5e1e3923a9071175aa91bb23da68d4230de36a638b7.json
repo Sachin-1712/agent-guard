@@ -1,0 +1,1 @@
+{"properties":{"plant":{"description":"plant","type":"string"}},"required":["plant"],"type":"object"}

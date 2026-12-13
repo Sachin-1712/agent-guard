@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":{},"description":"Fields: spanne://docs/output-fields","properties":{"heldRequest":{"description":"Test held request"},"next":{"description":"Next step","type":"string"},"topUp":{"description":"Top-up invoice"}},"required":["next","topUp"],"type":"object"}

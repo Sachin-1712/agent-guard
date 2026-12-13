@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"limit":{"default":20,"maximum":50,"minimum":1,"type":"integer"},"tag":{"description":"Optional MCU tag filter","type":"string"}},"type":"object"}

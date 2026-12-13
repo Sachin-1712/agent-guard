@@ -1,0 +1,1 @@
+{"properties":{"keep_emails":{"default":false,"description":"Set true to leave email addresses in place.","type":"boolean"},"passport_id":{"description":"Optional Staycai passport ID (from check_in). Adds a stamp for this perk.","type":"string"},"text":{"description":"The text to tidy (notes, logs, a draft message).","type":"string"}},"required":["text"],"type":"object"}

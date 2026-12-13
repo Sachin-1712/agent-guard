@@ -1,0 +1,1 @@
+{"properties":{"app_slug":{"type":"string"},"changelog":{"type":"string"},"title":{"type":"string"},"ttl_hours":{"default":24,"type":"integer"}},"required":["app_slug"],"type":"object"}

@@ -1,0 +1,1 @@
+"Lists the business types and sub types that places on yWaldo are filed under, such as a restaurant type with its cuisines. Use it before find_deals_nearby when the shopper asks for a kind of place, and pass the exact names as businessType and businessSubTypes."

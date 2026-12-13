@@ -1,0 +1,1 @@
+"Whether new uploads are encrypted automatically (Encrypted Anti-Download / HLS encryption for future videos). Returns {library_id, status}."

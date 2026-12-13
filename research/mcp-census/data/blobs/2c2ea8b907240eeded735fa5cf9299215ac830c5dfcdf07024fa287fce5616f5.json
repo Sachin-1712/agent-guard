@@ -1,0 +1,1 @@
+"Delete a glossary by id. The glossary cannot be used in translations after deletion. DELETE /v2/glossaries/{glossary_id}."

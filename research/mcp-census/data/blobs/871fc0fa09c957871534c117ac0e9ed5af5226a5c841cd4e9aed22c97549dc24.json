@@ -1,0 +1,1 @@
+{"properties":{"flank":{"default":100000,"type":"integer"},"genes":{"default":true,"type":"boolean"},"markers":{"type":"string"}},"required":["markers"],"type":"object"}

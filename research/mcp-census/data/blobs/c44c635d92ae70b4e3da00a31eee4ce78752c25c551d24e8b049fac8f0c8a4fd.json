@@ -1,0 +1,1 @@
+"Create a new user in the organization. Returns the created {id, name, email, role_id}."

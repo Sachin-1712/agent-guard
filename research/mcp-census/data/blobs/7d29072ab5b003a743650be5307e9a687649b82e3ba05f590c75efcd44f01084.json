@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"app_url":{"type":"string"},"partner_items":{"items":{"type":"object"},"type":"array"},"status":{"enum":["saved"],"type":"string"}},"required":["app_url","partner_items","status"],"type":"object"}

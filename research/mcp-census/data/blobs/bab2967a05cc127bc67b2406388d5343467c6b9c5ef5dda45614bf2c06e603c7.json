@@ -1,0 +1,1 @@
+"Next transaction nonce of an EVM address (confirmed and pending), pending tx count, native balance, contract flag and EIP-7702 delegate. Use before signing or to detect stuck transactions."

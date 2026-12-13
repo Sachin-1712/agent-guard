@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"projectId":{"description":"The project to open, from r3_project_list or r3_project_create.","type":"string"}},"required":["projectId"],"type":"object"}

@@ -1,0 +1,1 @@
+"Generate a read-only automatic account setup plan.\n\n        Proposes workspaces, boards, agents, and invites based on the business\n        profile. Nothing is created; use `apply_auto_setup` to apply the plan.\n\n        Owner-only.\n        "

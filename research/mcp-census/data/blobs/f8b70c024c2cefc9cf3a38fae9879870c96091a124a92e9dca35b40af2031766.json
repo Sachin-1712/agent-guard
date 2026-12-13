@@ -1,0 +1,1 @@
+{"properties":{"what":{"description":"Choose weather for the forecast, psi for haze and air-quality readings, or both. If left out, both are returned.","enum":["weather","psi","both"],"type":"string"}},"type":"object"}

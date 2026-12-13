@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"blenderModelId":{"description":"The Blender model, from r3_blender_list.","type":"string"},"projectId":{"description":"The project to look in.","type":"string"}},"required":["blenderModelId","projectId"],"type":"object"}

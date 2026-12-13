@@ -1,0 +1,1 @@
+"Build wallet-bound unsigned Hub USDC approve and AgentAccountCore deposit templates. AgentAccountCore has no depositFor: nobody can deposit on your behalf, a brokered claim does not broker the deposit, and your wallet pays gas in DOT, signs, and broadcasts both transactions."

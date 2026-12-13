@@ -1,0 +1,1 @@
+{"properties":{"gaps":{"type":"array"},"policies":{"type":"array"},"status":{"type":"string"}},"required":["policies","status"],"type":"object"}

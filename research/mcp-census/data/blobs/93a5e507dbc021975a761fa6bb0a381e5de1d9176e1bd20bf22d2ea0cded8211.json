@@ -1,0 +1,1 @@
+{"properties":{"id":{"description":"商品 id，例如 pchome:DYAJCH-1900JLHPE","type":"string"}},"required":["id"],"type":"object"}

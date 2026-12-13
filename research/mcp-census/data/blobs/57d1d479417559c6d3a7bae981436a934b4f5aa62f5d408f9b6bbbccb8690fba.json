@@ -1,0 +1,1 @@
+{"properties":{"date":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Date"},"url":{"title":"Url","type":"string"}},"required":["url"],"title":"wayback_snapshotsArguments","type":"object"}

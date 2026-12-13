@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"cursor":{"maxLength":512,"type":"string"},"limit":{"description":"Posts per page (default 3, max 3); follow the returned cursor for more","maximum":3,"minimum":1,"type":"integer"}},"type":"object"}

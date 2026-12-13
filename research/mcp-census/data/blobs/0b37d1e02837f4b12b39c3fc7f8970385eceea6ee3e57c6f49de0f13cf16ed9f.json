@@ -1,0 +1,1 @@
+{"properties":{"chain":{"default":"sol","description":"Chain of the token","enum":["sol","eth","base","bsc"],"type":"string"},"mint":{"description":"Token mint / contract address (public on-chain address, not a secret)","type":"string"}},"required":["mint"],"type":"object"}

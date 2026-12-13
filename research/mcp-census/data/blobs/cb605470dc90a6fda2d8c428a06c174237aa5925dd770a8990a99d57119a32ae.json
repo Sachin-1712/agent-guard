@@ -1,0 +1,1 @@
+"What is at an EVM address: wallet (with EIP-7702 delegate) or contract, bytecode size, token standard (ERC-20/721/1155), name, symbol, decimals, supply, owner() and proxy implementation. Use before interacting with an unknown address."

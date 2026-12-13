@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"definition":{"description":"The same definition object accepted by POST /jobs/draft, including built-in inputSchemaRef and outputSchemaRef values.","type":"object"}},"required":["definition"],"type":"object"}

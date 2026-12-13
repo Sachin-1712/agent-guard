@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"phone":{"type":"string"},"status":{"enum":["saved","removed"],"type":"string"}},"required":["status"],"type":"object"}

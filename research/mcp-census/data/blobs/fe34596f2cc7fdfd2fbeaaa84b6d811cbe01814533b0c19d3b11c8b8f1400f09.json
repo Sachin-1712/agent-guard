@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"days":{"type":"integer"},"scope":{"enum":["self","org"],"type":"string"}},"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"count":{"default":1,"title":"Count","type":"integer"},"kind":{"default":"uuid","title":"Kind","type":"string"},"length":{"default":16,"title":"Length","type":"integer"},"max_value":{"default":6,"title":"Max Value","type":"integer"},"min_value":{"default":1,"title":"Min Value","type":"integer"}},"title":"random_valuesArguments","type":"object"}

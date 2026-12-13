@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"domains":{"description":"One to 20 domains or URLs, e.g. example.com. Separate bare domains with commas or semicolons. Separate URLs with spaces or new lines to preserve URL punctuation. IDNs are accepted.","maxLength":41000,"type":"string"}},"required":["domains"],"type":"object"}

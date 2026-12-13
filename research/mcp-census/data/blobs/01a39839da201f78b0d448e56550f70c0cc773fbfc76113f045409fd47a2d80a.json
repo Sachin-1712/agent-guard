@@ -1,0 +1,1 @@
+{"properties":{"order_id":{"description":"The order id to cancel","type":"string"}},"required":["order_id"],"type":"object"}

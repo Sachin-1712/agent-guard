@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"hospital":{"description":"Hospital or system name (e.g. \"Ellis Hospital\"), its hospital.loans slug (e.g. \"kaleida-health\") or an 8-digit FHA number (e.g. \"11413003\").","maxLength":120,"minLength":2,"type":"string"}},"required":["hospital"],"type":"object"}

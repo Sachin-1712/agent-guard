@@ -1,0 +1,1 @@
+{"properties":{"tracking_no":{"description":"Carrier tracking number, e.g. TH0139...","type":"string"}},"required":["tracking_no"],"type":"object"}

@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"phone":{"description":"A US phone number with 10 digits, or \"\" to remove it.","type":"string"}},"required":["phone"],"type":"object"}

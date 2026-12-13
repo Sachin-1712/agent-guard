@@ -1,0 +1,1 @@
+{"properties":{"symbol":{"description":"Ticker: AAPL, TSLA, BTC, ETH, GOLD, SPX, NDX, DJI","type":"string"}},"required":["symbol"],"type":"object"}

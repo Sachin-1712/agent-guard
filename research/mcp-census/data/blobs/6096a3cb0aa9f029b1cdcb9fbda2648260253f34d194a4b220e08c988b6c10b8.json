@@ -1,0 +1,1 @@
+{"properties":{"coverage":{"type":["object","string"]},"message":{"type":"string"},"preview":{"type":"object"},"request_id":{"type":["null","string"]},"retrieved_at":{"type":"string"},"status":{"type":"string"},"task_id":{"type":"string"}},"required":["status"],"type":"object"}

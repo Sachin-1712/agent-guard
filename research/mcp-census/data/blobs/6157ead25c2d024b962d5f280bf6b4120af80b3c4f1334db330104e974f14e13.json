@@ -1,0 +1,1 @@
+{"properties":{"agent_id":{"title":"Agent Id","type":"string"},"secret_name":{"title":"Secret Name","type":"string"},"secret_value":{"title":"Secret Value","type":"string"}},"required":["agent_id","secret_name","secret_value"],"title":"set_agent_secretArguments","type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"lang":{"description":"Language of the answer. Default en.","enum":["en","he","ru","ar","fr"],"type":"string"},"name":{"description":"Project name e.g. \"Radisson Blu by RAK\". Used when the slug is unknown.","type":"string"},"slug":{"description":"Project slug e.g. \"costa-mare\"","type":"string"}},"type":"object"}

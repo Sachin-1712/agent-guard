@@ -1,0 +1,1 @@
+{"properties":{"models":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Models"},"output_tokens":{"default":0,"title":"Output Tokens","type":"integer"},"text":{"title":"Text","type":"string"}},"required":["text"],"title":"token_costArguments","type":"object"}

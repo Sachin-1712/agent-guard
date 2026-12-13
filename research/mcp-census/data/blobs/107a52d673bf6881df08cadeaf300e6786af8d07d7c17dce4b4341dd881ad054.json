@@ -1,0 +1,1 @@
+{"properties":{"limit":{"default":20,"title":"Limit","type":"integer"},"q":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Q"},"sort":{"default":"trending","title":"Sort","type":"string"},"task":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Task"}},"title":"huggingface_modelsArguments","type":"object"}

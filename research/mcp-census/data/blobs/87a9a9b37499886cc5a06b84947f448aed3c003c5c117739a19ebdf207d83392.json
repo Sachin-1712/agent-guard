@@ -1,0 +1,1 @@
+"Execute the deterministic grid-navigation case. Save the returned bundle to replay every sensor reading, pose, map update and planning event offline. The built-in fixture uses zero Hosted worker minutes."

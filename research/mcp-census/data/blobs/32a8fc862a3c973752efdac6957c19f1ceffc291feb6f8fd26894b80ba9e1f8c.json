@@ -1,0 +1,1 @@
+"Acknowledge an alert.\n\n        Mark an alert as acknowledged so it's no longer flagged as pending.\n\n        Args:\n            alert_id: UUID of the alert to acknowledge.\n        "

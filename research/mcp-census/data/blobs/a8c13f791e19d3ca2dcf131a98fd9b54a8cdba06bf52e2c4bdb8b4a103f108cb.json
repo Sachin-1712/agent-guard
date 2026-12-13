@@ -1,0 +1,1 @@
+{"properties":{"language":{"default":"en","title":"Language","type":"string"},"word":{"title":"Word","type":"string"}},"required":["word"],"title":"define_wordArguments","type":"object"}

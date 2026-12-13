@@ -1,0 +1,1 @@
+"Build a complete wallet-bound unsigned AgentAccountCore withdrawal and, optionally, an onward ERC-20 transfer. Eligible workers may set requestGasGrant on this live intent for the lifetime-once 0.03 DOT first-withdrawal grant. Your wallet still signs and broadcasts; Averray never relays it."

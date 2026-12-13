@@ -1,0 +1,1 @@
+"Lines sharing a reference line's SNP haplotype in a region (<= 5 Mb), e.g. the Cascadia haplotype around a gene. Uses markers polymorphic in the panel (min_maf); a match needs calls at >= min_called and <= max_mismatch differences. Report informative_markers and fraction_matching; a 'note' means the haplotype is common and not diagnostic."

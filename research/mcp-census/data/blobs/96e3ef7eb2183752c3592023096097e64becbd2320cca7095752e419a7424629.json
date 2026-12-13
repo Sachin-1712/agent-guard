@@ -1,0 +1,1 @@
+"Lists saved Hosted ROS runs, newest first, with job IDs, times, verdicts and the case when available. Returns five by default. The next_before_job_id cursor identifies the next page of older runs. Uses zero Hosted minutes."

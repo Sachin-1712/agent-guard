@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"brand":{"type":"string"},"next":{"type":"string"},"photoAllowed":{"type":"boolean"},"product":{"type":"string"},"scene":{"type":"string"},"slug":{"type":"string"}},"required":["brand","next","photoAllowed","product","scene","slug"],"type":"object"}

@@ -1,0 +1,1 @@
+"Report a deployed program's status: CI-reproduced Lean proof attestation, our hash of the live bytecode, upgrade authority, and OtterSec verified-build status as supporting information. It trusts the RPC node's ProgramData and OtterSec's build service, and only a CI-reproduced attestation that matches the live deployment raises the status."

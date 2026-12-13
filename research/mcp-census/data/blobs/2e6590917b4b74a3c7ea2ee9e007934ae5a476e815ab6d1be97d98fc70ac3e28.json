@@ -1,0 +1,1 @@
+{"properties":{"id":{"description":"The id (slug) of the piece, exactly as returned in the id field of search_pieces.","type":"string"}},"required":["id"],"type":"object"}

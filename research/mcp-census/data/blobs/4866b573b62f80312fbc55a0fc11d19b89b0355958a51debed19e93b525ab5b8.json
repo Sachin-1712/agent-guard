@@ -1,0 +1,1 @@
+{"properties":{"pair":{"default":"BTC-USDT","title":"Pair","type":"string"},"size_usd":{"default":100000,"title":"Size Usd","type":"number"},"venue":{"default":"okx","title":"Venue","type":"string"}},"title":"orderbook_depthArguments","type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"days_back":{"default":7,"title":"Days Back","type":"integer"},"scenario_id":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"title":"Scenario Id"}},"title":"weekly_digestArguments","type":"object"}

@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"folder_ref":{"description":"Folder name, ID, or dashboard URL","type":"string"}},"required":["folder_ref"],"type":"object"}

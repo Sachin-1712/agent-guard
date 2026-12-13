@@ -1,0 +1,1 @@
+"Secret CSV feed URL for monitor’s latest results (free, no key). rotate creates/replaces URL once (url, urlDe, =IMPORTDATA); revoke ends it. Treat URL like a password."

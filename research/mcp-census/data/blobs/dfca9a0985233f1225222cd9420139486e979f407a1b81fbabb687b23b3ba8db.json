@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"email":{"description":"User email","format":"email","type":"string"},"name":{"description":"User full name","type":"string"},"role_id":{"description":"Role ID to assign","type":"string"}},"required":["email","name"],"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"gene":{"type":"string"},"members":{"default":30,"type":"integer"},"panel":{"type":"string"}},"required":["gene"],"type":"object"}

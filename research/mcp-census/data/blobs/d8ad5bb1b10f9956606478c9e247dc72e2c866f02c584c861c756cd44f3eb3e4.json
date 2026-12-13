@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"key":{"description":"기관 키. 페이지 주소 `/c/<키>` 의 마지막 부분 / Institution key","maxLength":160,"minLength":8,"pattern":"^(?:[가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z0-9-]{1,120}-)?\\d{5,12}-\\d{2}$","type":"string"}},"required":["key"],"type":"object"}

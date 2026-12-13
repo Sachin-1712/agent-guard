@@ -1,0 +1,1 @@
+"Decode EVM transaction input data: looks up the 4-byte function selector and decodes every argument (addresses, amounts, arrays). Use to see what a transaction or signing request will really do."

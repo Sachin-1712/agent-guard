@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"jobId":{"minLength":1,"type":"string"},"prBody":{"description":"For github_pr: draft PR body to check disclosure against the signed-in claimant. Requires wallet sign-in.","type":"string"},"submission":{}},"required":["jobId","submission"],"type":"object"}

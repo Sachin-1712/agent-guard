@@ -1,0 +1,1 @@
+{"properties":{"blocks":{"default":300,"title":"Blocks","type":"integer"},"chain":{"default":"ethereum","title":"Chain","type":"string"},"limit":{"default":25,"title":"Limit","type":"integer"},"min_amount":{"default":1000000,"title":"Min Amount","type":"number"},"token":{"default":"USDC","title":"Token","type":"string"}},"title":"whale_transfersArguments","type":"object"}

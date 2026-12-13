@@ -1,0 +1,1 @@
+{"properties":{"order_id":{"type":"string"},"status":{"description":"Status code, e.g. 5 = cancelled by seller","type":"number"}},"required":["order_id","status"],"type":"object"}

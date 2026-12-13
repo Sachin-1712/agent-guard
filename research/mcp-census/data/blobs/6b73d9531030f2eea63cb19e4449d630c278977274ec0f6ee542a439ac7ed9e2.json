@@ -1,0 +1,1 @@
+"The smallest paid call: returns the server's UTC time and echoes your message. Use to test an x402 client, wallet and payment flow end to end before calling bigger tools."

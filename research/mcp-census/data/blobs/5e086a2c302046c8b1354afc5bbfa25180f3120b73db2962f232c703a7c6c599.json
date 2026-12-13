@@ -1,0 +1,1 @@
+"Get credits transaction history for a date range. Returns {balance, history: [{id, type, amount, status, description, created_at}]}."

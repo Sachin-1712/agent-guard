@@ -1,0 +1,1 @@
+{"properties":{"chromosome":{"type":"string"},"gene":{"type":"string"},"limit":{"default":25,"type":"integer"},"region":{"type":"string"},"species":{"type":"string"},"trait":{"type":"string"},"window_kb":{"default":2000,"type":"integer"}},"type":"object"}

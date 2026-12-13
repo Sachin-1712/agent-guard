@@ -1,0 +1,1 @@
+{"properties":{"address":{"title":"Address","type":"string"},"block":{"default":"latest","title":"Block","type":"string"},"chain":{"default":"ethereum","title":"Chain","type":"string"},"slot":{"title":"Slot","type":"string"}},"required":["address","slot"],"title":"storage_slotArguments","type":"object"}

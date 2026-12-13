@@ -1,0 +1,1 @@
+{"properties":{"lat":{"title":"Lat","type":"number"},"lon":{"title":"Lon","type":"number"},"performance_ratio":{"default":0.8,"title":"Performance Ratio","type":"number"},"system_kw":{"default":1,"title":"System Kw","type":"number"}},"required":["lat","lon"],"title":"solar_resourceArguments","type":"object"}

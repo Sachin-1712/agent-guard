@@ -1,0 +1,1 @@
+{"properties":{"cve_id":{"title":"Cve Id","type":"string"}},"required":["cve_id"],"title":"cve_detailsArguments","type":"object"}

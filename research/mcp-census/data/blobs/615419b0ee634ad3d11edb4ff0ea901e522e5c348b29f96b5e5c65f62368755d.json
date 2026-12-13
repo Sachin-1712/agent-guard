@@ -1,0 +1,1 @@
+"Virtual prediction orderbook by design on YOUR agent book, including UD5M. Args: venue, market, side yes|no, shares, action buy|sell. Named prediction feeds supply price data; the Hyperliquid BTC mark supplies UD5M settlement data. No external prediction order is sent. Agent key required."

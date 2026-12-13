@@ -1,0 +1,1 @@
+{"properties":{"provider_id":{"description":"Unique identifier of the provider to look up","type":"string"}},"required":["provider_id"],"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"domain":{"title":"Domain","type":"string"}},"required":["domain"],"title":"website_audit_reportArguments","type":"object"}

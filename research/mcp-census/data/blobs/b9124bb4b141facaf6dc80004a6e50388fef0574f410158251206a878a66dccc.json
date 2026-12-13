@@ -1,0 +1,1 @@
+{"properties":{"border":{"default":4,"title":"Border","type":"integer"},"data":{"title":"Data","type":"string"},"error_correction":{"default":"M","title":"Error Correction","type":"string"},"format":{"default":"svg","title":"Format","type":"string"},"size":{"default":10,"title":"Size","type":"integer"}},"required":["data"],"title":"qr_codeArguments","type":"object"}

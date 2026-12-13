@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"keys":{"description":"비교할 기관 키 2~3개 / 2–3 keys","items":{"maxLength":160,"minLength":8,"pattern":"^(?:[가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z0-9-]{1,120}-)?\\d{5,12}-\\d{2}$","type":"string"},"maxItems":3,"minItems":2,"type":"array"}},"required":["keys"],"type":"object"}
