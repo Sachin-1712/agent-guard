@@ -1,0 +1,17 @@
+{
+  "fetched_at": "2026-12-13T02:55:12.247Z",
+  "registry": "https://registry.modelcontextprotocol.io",
+  "sample_size": 200,
+  "max_per_host": 3,
+  "seed": "agentguard-mcp-census-v1",
+  "funnel": {
+    "registry_entries_latest": 90814,
+    "active": 89482,
+    "has_http_remote": 63379,
+    "fixed_https_url": 62878,
+    "no_required_header": 57672,
+    "unique_url": 56908,
+    "after_host_cap": 46083,
+    "sampled": 200
+  }
+}
