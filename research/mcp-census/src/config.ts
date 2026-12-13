@@ -1,7 +1,7 @@
 // Every knob that affects what the probe sends or how much, in one place, so
 // the method section of the report can quote it verbatim.
 
-export const PROBE_VERSION = "0.2.0";
+export const PROBE_VERSION = "0.3.0";
 
 export const REPO_URL = "https://github.com/Sachin-1712/agent-guard";
 

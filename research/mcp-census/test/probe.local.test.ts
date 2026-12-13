@@ -12,7 +12,8 @@ import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { USER_AGENT } from "../src/config.ts";
-import { probeServer } from "../src/probe.ts";
+import { McpError } from "@modelcontextprotocol/sdk/types.js";
+import { classify, probeServer } from "../src/probe.ts";
 
 const TOOLS = [
   {
@@ -196,4 +197,9 @@ test("a request that gets no response is still in the audit log", async () => {
   assert.equal(r.requests[0].method, "initialize");
   assert.equal(r.requests[0].status, null);
   assert.ok(r.requests[0].error, "error code recorded");
+});
+
+test("the SDK's own request timeout (-32001) is classified as timeout", () => {
+  assert.equal(classify(new McpError(-32001, "Request timed out"), null, "initialize"), "timeout");
+  assert.equal(classify(new McpError(-32601, "Method not found"), null, "tools_list"), "tools_list_error");
 });

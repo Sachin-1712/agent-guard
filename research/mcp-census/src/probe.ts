@@ -216,6 +216,12 @@ export function classify(
   if (name === "TimeoutError" || name === "AbortError" || code === "UND_ERR_CONNECT_TIMEOUT" || code === "ETIMEDOUT") {
     return "timeout";
   }
+  // The SDK's own request timeout surfaces as JSON-RPC error -32001.
+  const rpcCode =
+    typeof error === "object" && error !== null && "code" in error && typeof error.code === "number"
+      ? error.code
+      : undefined;
+  if (rpcCode === -32001) return "timeout";
   if (code === "ENOTFOUND" || code === "EAI_AGAIN") return "dns_error";
   const text = errorText(error);
   if (TLS_CODES.test(code) || (lastStatus === null && TLS_TEXT.test(text))) return "tls_error";
