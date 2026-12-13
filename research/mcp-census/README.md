@@ -130,9 +130,10 @@ npm run probe       # one run, appends to data/
 `CENSUS_DIR=/some/dir npm run probe` reads `servers.csv` from that directory
 and writes `data/` there instead. Use it for dry runs.
 
-The daily run is `.github/workflows/mcp-census.yml`. It is **off until the
-repository variable `MCP_CENSUS_ENABLED` is set to `true`**. A manual run
-from the Actions tab always works.
+The daily run is `.github/workflows/mcp-census.yml` (07:23 UTC). The study
+window is the 14 scheduled runs from 2026-12-14 to 2026-12-27. Two pilot
+runs on 2026-12-13 were used to fix probe bugs and are excluded; see
+`data/pilot/README.md`.
 
 ## Known limitations
 
