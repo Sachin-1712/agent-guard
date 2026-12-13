@@ -1,0 +1,23 @@
+{
+  "name": "agentguard-mcp-census",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Daily read-only probe of public remote MCP servers: reachability, handshake latency and tool-schema changes.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build-list": "node src/build-server-list.ts",
+    "probe": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/run.ts",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test 'test/*.test.ts'",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "typescript": "5.9.3"
+  }
+}
