@@ -1,0 +1,62 @@
+name: MCP census (daily probe)
+
+# Probes the servers in research/mcp-census/servers.csv once a day and commits
+# the results to research/mcp-census/data/.
+#
+# OFF BY DEFAULT. The scheduled run only does anything once the repository
+# variable MCP_CENSUS_ENABLED is set to "true"
+# (Settings -> Secrets and variables -> Actions -> Variables).
+# A manual "Run workflow" from the Actions tab always runs.
+
+on:
+  schedule:
+    - cron: "23 7 * * *" # 07:23 UTC daily (off the hour to avoid the top-of-hour queue)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mcp-census
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    if: github.event_name == 'workflow_dispatch' || vars.MCP_CENSUS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: research/mcp-census
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: research/mcp-census/package-lock.json
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Unit + local end-to-end tests
+        run: npm test
+
+      - name: Probe servers
+        run: npm run probe
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No new data."
+            exit 0
+          fi
+          git commit -m "data(mcp-census): daily probe $(date -u +%F)"
+          for attempt in 1 2 3 4; do
+            git pull --rebase && git push && exit 0
+            sleep $((attempt * 10))
+          done
+          exit 1
