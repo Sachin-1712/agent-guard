@@ -95,7 +95,7 @@ export function validateUrl(raw: string): { ok: true; url: URL } | UrlRejection 
 }
 
 /** Resolves the hostname and rejects if ANY returned address is internal. */
-async function assertPublicHost(url: URL): Promise<UrlRejection | null> {
+export async function assertPublicHost(url: URL): Promise<UrlRejection | null> {
   if (privateNetworkAllowed()) return null;
 
   // URL.hostname keeps the brackets on IPv6 literals; DNS cannot resolve
