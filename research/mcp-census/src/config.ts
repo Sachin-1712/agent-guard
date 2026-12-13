@@ -1,7 +1,7 @@
 // Every knob that affects what the probe sends or how much, in one place, so
 // the method section of the report can quote it verbatim.
 
-export const PROBE_VERSION = "0.1.0";
+export const PROBE_VERSION = "0.2.0";
 
 export const REPO_URL = "https://github.com/Sachin-1712/agent-guard";
 
@@ -11,11 +11,16 @@ export const USER_AGENT = `AgentGuard-MCP-Census/${PROBE_VERSION} (+${REPO_URL};
 /** clientInfo sent in the MCP initialize request. */
 export const CLIENT_INFO = { name: "agentguard-mcp-census", version: PROBE_VERSION };
 
-/** Per HTTP request. */
-export const REQUEST_TIMEOUT_MS = 20_000;
+/**
+ * Per HTTP request. Matches the official SDK's default request timeout
+ * (DEFAULT_REQUEST_TIMEOUT_MSEC = 60000), so a server only counts as timed
+ * out if a stock MCP client would also have given up. Free-tier hosts that
+ * sleep and cold-start in under a minute are therefore NOT counted as down.
+ */
+export const REQUEST_TIMEOUT_MS = 60_000;
 
 /** Whole session with one server: connect + tools/list + close. */
-export const SERVER_DEADLINE_MS = 60_000;
+export const SERVER_DEADLINE_MS = 120_000;
 
 /** tools/list pages followed per server (cursor pagination). */
 export const MAX_TOOL_PAGES = 5;

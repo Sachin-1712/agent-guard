@@ -26,7 +26,10 @@ Selection funnel (exact counts for the current list are in `servers.meta.json`):
 7. seeded random sample of 200 (`seed` in `servers.meta.json`), so the list can be rebuilt exactly from the same registry snapshot
 
 Registry entries don't always declare auth. Servers whose **first** probe
-answers 401/403 are counted, then skipped on every later run. The study only
+answers 401/403 are counted, then skipped on every later run. A 403 that is a
+bot-protection challenge (`cf-mitigated: challenge`, or a "Just a moment…"
+interstitial) is recorded as `bot_challenge` instead, and the server stays in
+the sample. The study only
 covers servers that work without credentials. A server that *starts*
 requiring auth partway through stays in the sample and is reported as a change.
 
@@ -61,7 +64,7 @@ Politeness:
 - every request carries `User-Agent: AgentGuard-MCP-Census/<version> (+https://github.com/Sachin-1712/agent-guard; …)`
 - at most 6 hosts are probed in parallel
 - servers on the **same host** are probed one after another, 2 s apart
-- per-request timeout 20 s; whole-session deadline 60 s
+- per-request timeout 60 s, the official SDK's default, so a server only counts as timed out if a stock client would also give up. Whole-session deadline 120 s.
 
 All of these numbers live in `src/config.ts`.
 
@@ -76,7 +79,7 @@ All of these numbers live in `src/config.ts`.
 
 | field | meaning |
 |---|---|
-| `outcome` | `ok`, `auth_required`, `rate_limited`, `http_error`, `timeout`, `dns_error`, `tls_error`, `connection_error`, `blocked_address`, `protocol_error`, `tools_list_error` |
+| `outcome` | `ok`, `auth_required`, `bot_challenge`, `rate_limited`, `http_error`, `timeout`, `dns_error`, `tls_error`, `connection_error`, `blocked_address`, `protocol_error`, `tools_list_error` |
 | `stage` | furthest step reached: `connect` → `initialize` → `tools_list` → `done` |
 | `reachable` | got at least one HTTP response, of any status |
 | `initialized` | `initialize` completed |
@@ -86,7 +89,7 @@ All of these numbers live in `src/config.ts`.
 | `protocol_version` | version negotiated in the handshake |
 | `tools[]` | per tool: `name`, `tool_hash`, `input_schema_hash`, `description_hash`, `output_schema_hash`, `input_property_count` |
 | `tools_list_hash` | order-independent hash of the whole list |
-| `requests[]` | every request: method, status, timing. This is the audit trail for the request budget. |
+| `requests[]` | every request: method, status, timing, and an error code if no response arrived. This is the audit trail for the request budget. |
 
 `tool_hash` = sha256 of the canonical JSON of `{name, inputSchema}`.
 "Canonical" means object keys are sorted recursively, and the JSON Schema set

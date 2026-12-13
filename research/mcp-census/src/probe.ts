@@ -24,6 +24,7 @@ export type Transport_ = "streamable-http" | "sse";
 export type Outcome =
   | "ok"
   | "auth_required"
+  | "bot_challenge"
   | "rate_limited"
   | "http_error"
   | "timeout"
@@ -44,6 +45,10 @@ export type RequestLogEntry = {
   ms: number;
   /** true when the probe answered locally without sending anything */
   suppressed?: boolean;
+  /** set when the request was sent but no response arrived */
+  error?: string;
+  /** the response was a bot-protection challenge (e.g. cf-mitigated: challenge) */
+  challenge?: boolean;
 };
 
 export type ProbeResult = {
@@ -131,18 +136,33 @@ function instrumentedFetch(transport: Transport_, t0: number, log: RequestLogEnt
       if (init?.signal) signals.push(init.signal);
 
       const started = performance.now();
-      const response = await fetch(validated.url, {
-        ...init,
-        headers,
-        redirect: "manual",
-        signal: AbortSignal.any(signals),
-      });
-      log.push({
+      let response: Response;
+      try {
+        response = await fetch(validated.url, {
+          ...init,
+          headers,
+          redirect: "manual",
+          signal: AbortSignal.any(signals),
+        });
+      } catch (error) {
+        // Sent, but no response: still part of the audit trail.
+        log.push({
+          method,
+          status: null,
+          at_ms: Math.round(started - t0),
+          ms: Math.round(performance.now() - started),
+          error: errorCode(error) ?? (error instanceof Error ? error.name : "error"),
+        });
+        throw error;
+      }
+      const entry: RequestLogEntry = {
         method,
         status: response.status,
         at_ms: Math.round(started - t0),
         ms: Math.round(performance.now() - started),
-      });
+      };
+      if (response.headers.get("cf-mitigated") === "challenge") entry.challenge = true;
+      log.push(entry);
 
       const location = response.headers.get("location");
       const verb = (init?.method ?? "GET").toUpperCase();
@@ -179,8 +199,17 @@ function errorText(error: unknown): string {
 }
 
 const TLS_CODES = /^(CERT_|ERR_TLS|ERR_SSL|DEPTH_ZERO|SELF_SIGNED|UNABLE_TO_|HOSTNAME_MISMATCH|ERR_CERT)/;
+// Some transports wrap the TLS error in a message without keeping its code.
+const TLS_TEXT = /SSL routines|tlsv1 alert|certificate|altnames|ERR_SSL_/i;
+// Bot-protection interstitials, which are not an auth requirement.
+const CHALLENGE_TEXT = /<title>Just a moment\.\.\.<\/title>|challenge-platform|cf-chl-/i;
 
-export function classify(error: unknown, lastStatus: number | null, stage: ProbeResult["stage"]): Outcome {
+export function classify(
+  error: unknown,
+  lastStatus: number | null,
+  stage: ProbeResult["stage"],
+  challenged = false,
+): Outcome {
   if (error instanceof GuardError) return error.kind;
   const name = error instanceof Error ? error.name : "";
   const code = errorCode(error) ?? "";
@@ -188,11 +217,13 @@ export function classify(error: unknown, lastStatus: number | null, stage: Probe
     return "timeout";
   }
   if (code === "ENOTFOUND" || code === "EAI_AGAIN") return "dns_error";
-  if (TLS_CODES.test(code)) return "tls_error";
+  const text = errorText(error);
+  if (TLS_CODES.test(code) || (lastStatus === null && TLS_TEXT.test(text))) return "tls_error";
+  if (challenged || (lastStatus === 403 && CHALLENGE_TEXT.test(text))) return "bot_challenge";
   if (lastStatus === 401 || lastStatus === 403) return "auth_required";
   if (lastStatus === 429) return "rate_limited";
   if (lastStatus !== null && lastStatus >= 400) return stage === "tools_list" ? "tools_list_error" : "http_error";
-  if (/^(ECONN|EPIPE|EHOSTUNREACH|ENETUNREACH|UND_ERR)/.test(code) || /fetch failed/i.test(errorText(error))) {
+  if (/^(ECONN|EPIPE|EHOSTUNREACH|ENETUNREACH|UND_ERR)/.test(code) || /fetch failed/i.test(text)) {
     return "connection_error";
   }
   return stage === "tools_list" ? "tools_list_error" : "protocol_error";
@@ -310,9 +341,10 @@ export async function probeServer(url: string, transportType: Transport_): Promi
     result.stage = "done";
     result.outcome = "ok";
   } catch (error) {
-    const lastStatus = [...log].reverse().find((r) => !r.suppressed && r.status !== null)?.status ?? null;
+    const last = [...log].reverse().find((r) => !r.suppressed && r.status !== null);
+    const lastStatus = last?.status ?? null;
     result.http_status = lastStatus !== null && lastStatus >= 400 ? lastStatus : null;
-    result.outcome = classify(error, result.http_status, result.stage);
+    result.outcome = classify(error, result.http_status, result.stage, Boolean(last?.challenge));
     result.error = errorText(error);
   } finally {
     // Politely end the session (DELETE) if the server issued one.

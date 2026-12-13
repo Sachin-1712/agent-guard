@@ -58,6 +58,22 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
     res.writeHead(200, { "content-type": "text/html" }).end("<html>not mcp</html>");
     return;
   }
+  if (req.url === "/challenge") {
+    res.writeHead(403, { "content-type": "text/html", "cf-mitigated": "challenge" }).end("<html></html>");
+    return;
+  }
+  if (req.url === "/challenge-body") {
+    res.writeHead(403, { "content-type": "text/html" }).end("<!DOCTYPE html><html><head><title>Just a moment...</title></head></html>");
+    return;
+  }
+  if (req.url === "/forbidden") {
+    res.writeHead(403, { "content-type": "application/json" }).end('{"error":"forbidden"}');
+    return;
+  }
+  if (req.url === "/reset") {
+    req.socket.destroy();
+    return;
+  }
   if (req.url === "/slow") {
     return; // never answers
   }
@@ -160,4 +176,24 @@ test("SSRF guard: a private address is blocked before any request is sent", asyn
   } finally {
     process.env.ALLOW_PRIVATE_NETWORK_FETCH = "true";
   }
+});
+
+test("bot-protection challenges are bot_challenge, not auth_required", async () => {
+  const byHeader = await probeServer(`${base}/challenge`, "streamable-http");
+  assert.equal(byHeader.outcome, "bot_challenge");
+  assert.equal(byHeader.requests[0].challenge, true);
+  const byBody = await probeServer(`${base}/challenge-body`, "streamable-http");
+  assert.equal(byBody.outcome, "bot_challenge");
+  const plain403 = await probeServer(`${base}/forbidden`, "streamable-http");
+  assert.equal(plain403.outcome, "auth_required");
+});
+
+test("a request that gets no response is still in the audit log", async () => {
+  const r = await probeServer(`${base}/reset`, "streamable-http");
+  assert.equal(r.outcome, "connection_error");
+  assert.equal(r.reachable, false);
+  assert.equal(r.requests.length, 1);
+  assert.equal(r.requests[0].method, "initialize");
+  assert.equal(r.requests[0].status, null);
+  assert.ok(r.requests[0].error, "error code recorded");
 });
