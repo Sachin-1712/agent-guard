@@ -1,0 +1,1 @@
+{"properties":{"handle":{"type":"string"},"limit":{"default":50,"type":"integer"},"order_by":{"type":"string"},"sql":{"type":"string"},"where":{"type":"string"}},"required":["handle"],"type":"object"}

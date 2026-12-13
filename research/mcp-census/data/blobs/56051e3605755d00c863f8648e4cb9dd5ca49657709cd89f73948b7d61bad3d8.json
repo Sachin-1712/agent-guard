@@ -1,0 +1,1 @@
+"Shape of a stored result: row count and, per column, how many rows are filled, how many distinct values, min/max/mean where numeric and the commonest values where not. Read this before querying a frame."
