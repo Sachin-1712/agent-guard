@@ -1,7 +1,7 @@
 // Every knob that affects what the probe sends or how much, in one place, so
 // the method section of the report can quote it verbatim.
 
-export const PROBE_VERSION = "0.3.0";
+export const PROBE_VERSION = "0.4.0";
 
 export const REPO_URL = "https://github.com/Sachin-1712/agent-guard";
 
@@ -33,6 +33,16 @@ export const HOST_CONCURRENCY = 6;
 
 /** Pause between two servers that share a host. */
 export const SAME_HOST_GAP_MS = 2_000;
+
+/**
+ * Node's per-address connect attempt timeout when a host has several
+ * addresses ("happy eyeballs"). Node's default is 250 ms, and when every
+ * attempt exceeds it the connection fails with ETIMEDOUT in well under a
+ * second, even for a healthy server that is simply far away. A pilot run
+ * recorded exactly that, so the probe raises it. Undici's overall 10 s
+ * connect timeout still applies.
+ */
+export const CONNECT_ATTEMPT_TIMEOUT_MS = 5_000;
 
 /** Max characters of an error message kept in the dataset. */
 export const MAX_ERROR_CHARS = 300;

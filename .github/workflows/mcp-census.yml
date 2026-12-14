@@ -3,7 +3,8 @@ name: MCP census (daily probe)
 # Probes the servers in research/mcp-census/servers.csv once a day and commits
 # the results to research/mcp-census/data/.
 #
-# Study window: 14 scheduled runs, 2026-12-14 to 2026-12-27 (UTC).
+# Study window: the first 14 scheduled runs on probe v0.4.0 (from 2026-12-14).
+# GitHub can delay scheduled runs by hours, so runs are keyed by run_id.
 # To stop it: Actions tab -> this workflow -> "..." -> Disable workflow.
 
 on:

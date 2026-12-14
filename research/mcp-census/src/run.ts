@@ -1,9 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
 import { appendFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { HOST_CONCURRENCY, PROBE_VERSION, SAME_HOST_GAP_MS } from "./config.ts";
+import { CONNECT_ATTEMPT_TIMEOUT_MS, HOST_CONCURRENCY, PROBE_VERSION, SAME_HOST_GAP_MS } from "./config.ts";
 import { parseCsv } from "./csv.ts";
 import { canonicalJson, sha256, type Json } from "./hash.ts";
 import { probeServer, type ProbeResult, type Transport_ } from "./probe.ts";
@@ -81,6 +82,7 @@ async function storeToolBlobs(result: ProbeResult): Promise<void> {
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {
+  setDefaultAutoSelectFamilyAttemptTimeout(CONNECT_ATTEMPT_TIMEOUT_MS);
   const servers = await loadServers();
   const first = await firstOutcomes();
   const skipped = servers.filter((s) => first.get(s.server_id) === "auth_required");
@@ -117,6 +119,7 @@ async function main() {
           run_id: runId,
           probed_at: probedAt,
           probe_version: PROBE_VERSION,
+          runtime: process.version,
           sdk_version: sdk,
           server_id: server.server_id,
           url: server.url,
@@ -140,6 +143,8 @@ async function main() {
     started_at: startedAt.toISOString(),
     finished_at: new Date().toISOString(),
     probe_version: PROBE_VERSION,
+    runtime: process.version,
+    connect_attempt_timeout_ms: CONNECT_ATTEMPT_TIMEOUT_MS,
     sdk_version: sdk,
     servers_listed: servers.length,
     servers_probed: todo.length,

@@ -29,3 +29,24 @@ It also found one more bug: when the SDK's own 60 s request timeout fired
 
 Run 2 also served as a determinism check. All 116 servers that worked in
 both runs, 5 minutes apart, produced identical tool-list hashes.
+
+## Run 3 (`2026-12-13-run3.jsonl`, probe v0.3.0, first scheduled run)
+
+It fired at 22:58 UTC on 2026-12-13, not at the 07:23 UTC cron time.
+GitHub can delay scheduled runs heavily. The analysis therefore keys runs by
+`run_id` and `started_at`, not by file date.
+
+Review found a client-side artifact in the reachability metric. 3 servers
+failed with `ETIMEDOUT` in 0.5–0.8 s, and 2 of them had worked in run 2.
+The error had an empty inner message (Node's `AggregateError`) and took about
+2 × 250 ms. That matches Node's "happy eyeballs" behaviour: when a host has
+several addresses, each connection attempt gets 250 ms by default and is then
+abandoned. A healthy but distant server can fail that way. v0.4.0 raises the
+per-attempt timeout to 5 s (`CONNECT_ATTEMPT_TIMEOUT_MS`; undici's overall
+10 s connect timeout is unchanged) and records `runtime` (the Node version)
+on every line.
+
+It was also the first run to see real tool changes since run 2. One server
+added 3 tools; another changed one input schema (a non-breaking
+`other_changed`) and two descriptions. That shows the diff pipeline working
+on live data. Those changes are not counted in the study.
