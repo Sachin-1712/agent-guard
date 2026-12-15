@@ -1,0 +1,1 @@
+{"description":"Fields: spanne://docs/output-fields","properties":{"countries":{"description":"Account countries","items":{"type":"string"},"type":"array"},"message":{"description":"Summary message","type":"string"},"next":{"description":"Next step"},"status":{"description":"Status","type":"string"}},"required":["message","next","status"],"type":"object"}

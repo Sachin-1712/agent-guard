@@ -1,0 +1,1 @@
+{"description":"Fields: spanne://docs/output-fields","properties":{"downloads":{"description":"Download links"},"note":{"description":"Explanation note","type":"string"},"page":{"description":"Pagination"},"results":{"description":"Result rows"}},"required":["downloads","page","results"],"type":"object"}

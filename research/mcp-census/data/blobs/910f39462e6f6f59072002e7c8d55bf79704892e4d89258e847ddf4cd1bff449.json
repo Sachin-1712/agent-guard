@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"clientId":{"description":"Client ID.","minLength":1,"type":"string"},"clientSecret":{"description":"Client secret.","minLength":1,"type":"string"},"country":{"description":"Country code.","type":"string"},"label":{"description":"Store name.","minLength":1,"type":"string"}},"required":["clientId","clientSecret","label"],"type":"object"}

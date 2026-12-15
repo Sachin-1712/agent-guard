@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"http_only":{"type":"boolean"},"purpose":{"enum":["session","other","unknown"],"type":"string"},"same_site":{"enum":["strict","lax","none","not_supplied"],"type":"string"},"secure":{"type":"boolean"}},"required":["http_only","purpose","same_site","secure"],"type":"object"}

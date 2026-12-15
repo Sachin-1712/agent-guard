@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"check_id":{"type":"string"},"result":{"enum":["supplied_improvement","supplied_regression","supplied_unchanged","inconclusive"],"type":"string"},"scope":{"type":"string"}},"required":["check_id","result","scope"],"type":"object"}

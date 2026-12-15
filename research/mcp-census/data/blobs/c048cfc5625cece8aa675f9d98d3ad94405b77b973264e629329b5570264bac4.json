@@ -1,0 +1,1 @@
+{"description":"Fields: spanne://docs/output-fields","properties":{"alreadyDeclared":{"description":"Already declared","type":"boolean"},"business":{"description":"Business status"},"message":{"description":"Summary message","type":"string"},"terms":{"description":"Terms URL","type":"string"}},"required":["alreadyDeclared","business","message","terms"],"type":"object"}

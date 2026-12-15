@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"answer_count":{"maximum":10000,"minimum":0,"type":"integer"},"authenticated_data":{"enum":["yes","no","unknown"],"type":"string"},"rcode":{"enum":["NOERROR","NXDOMAIN","SERVFAIL","REFUSED","OTHER"],"type":"string"}},"required":["answer_count","authenticated_data","rcode"],"type":"object"}

@@ -1,0 +1,1 @@
+{"description":"Fields: spanne://docs/output-fields","properties":{"id":{"description":"ID","type":"string"},"message":{"description":"Summary message","type":"string"},"received":{"description":"Request stored","type":"boolean"}},"required":["id","message","received"],"type":"object"}

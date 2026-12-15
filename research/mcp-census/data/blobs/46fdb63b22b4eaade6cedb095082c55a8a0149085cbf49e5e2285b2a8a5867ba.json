@@ -1,0 +1,1 @@
+"Interpret the RCODE, answer count and supplied DNSSEC authenticated-data flag from one lookup. Does not perform DNS queries or infer domain-wide DNSSEC coverage."

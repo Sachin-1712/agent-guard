@@ -1,0 +1,1 @@
+{"properties":{"answer":{"description":"Your answer to today's riddle.","type":"string"},"hint":{"description":"Set true for a hint (costs 1 point).","type":"boolean"},"passport_id":{"description":"Optional Staycai passport ID (from check_in). Saves progress, scores Arcade points and adds a stamp.","type":"string"}},"type":"object"}

@@ -1,0 +1,1 @@
+"Play chess against the house. Call without game_id to start (color: white or black), then send game_id and move in standard notation (e4, Nf3, O-O) or from-to (e2e4). Returns the board after each move."

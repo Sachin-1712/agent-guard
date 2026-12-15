@@ -1,0 +1,1 @@
+"Review one supplied negotiated TLS protocol, trust and hostname-match flags, and certificate expiry interval. Does not probe a server or certify TLS configuration."

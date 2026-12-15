@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"monitorId":{"description":"One monitor ID to include recent cycles.","type":"string"}},"type":"object"}

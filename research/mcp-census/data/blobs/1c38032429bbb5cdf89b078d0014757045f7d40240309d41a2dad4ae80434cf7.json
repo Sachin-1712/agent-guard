@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"cls":{"maximum":10,"minimum":0,"type":"number"},"device":{"enum":["mobile","desktop"],"type":"string"},"inp_ms":{"maximum":600000,"minimum":0,"type":"number"},"lcp_ms":{"maximum":600000,"minimum":0,"type":"number"}},"required":["cls","device","inp_ms","lcp_ms"],"type":"object"}

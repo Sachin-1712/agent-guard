@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"after":{"enum":["pass","warn","fail","unknown"],"type":"string"},"before":{"enum":["pass","warn","fail","unknown"],"type":"string"},"check_id":{"pattern":"^[a-z][a-z0-9_.-]{0,63}$","type":"string"},"same_method_and_scope":{"type":"boolean"}},"required":["after","before","check_id","same_method_and_scope"],"type":"object"}

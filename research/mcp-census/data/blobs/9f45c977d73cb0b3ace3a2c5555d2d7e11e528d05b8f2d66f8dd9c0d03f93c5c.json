@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"runId":{"description":"Run ID.","type":"string"}},"required":["runId"],"type":"object"}

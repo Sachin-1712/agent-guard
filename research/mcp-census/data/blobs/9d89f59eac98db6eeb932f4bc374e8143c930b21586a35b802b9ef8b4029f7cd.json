@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"business":{"description":"true after user confirms B2B and terms.","type":"boolean"},"countries":{"description":"Country codes.","items":{"type":"string"},"type":"array"},"country":{"description":"Country code.","type":"string"}},"required":["business"],"type":"object"}

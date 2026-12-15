@@ -1,0 +1,1 @@
+{"description":"Fields: spanne://docs/output-fields","properties":{"cancelled":{"description":"Cancelled","type":"boolean"},"message":{"description":"Summary message","type":"string"},"next":{"description":"Next step","type":"string"},"subscription":{"description":"Subscription"}},"type":"object"}

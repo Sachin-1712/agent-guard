@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"document_css_px":{"maximum":100000,"minimum":1,"type":"integer"},"viewport_css_px":{"maximum":100000,"minimum":1,"type":"integer"}},"required":["document_css_px","viewport_css_px"],"type":"object"}

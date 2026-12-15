@@ -1,0 +1,1 @@
+"Get the SwapTitan daily market brief: BTC price, regime, fear & greed, long/short ratio, trading signal (stance + action), probability of a 5% BTC move within 3 days (from realized volatility), the live best swap offer for the signal pair, and the signal hit rate. Agents can subscribe to daily briefs and ±5% BTC alerts via POST /v1/brief/webhook."

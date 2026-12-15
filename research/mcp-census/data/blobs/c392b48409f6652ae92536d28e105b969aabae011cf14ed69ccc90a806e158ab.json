@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"authenticated_data":{"type":"string"},"lookup_status":{"enum":["answer_observed","no_answer_observed","name_error_observed","lookup_error"],"type":"string"},"scope":{"type":"string"}},"required":["authenticated_data","lookup_status","scope"],"type":"object"}

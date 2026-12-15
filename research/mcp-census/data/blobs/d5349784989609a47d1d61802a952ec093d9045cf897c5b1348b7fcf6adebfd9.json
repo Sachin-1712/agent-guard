@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"action":{"description":"subscribe or cancel.","enum":["subscribe","cancel"],"type":"string"},"plan":{"description":"Plan name from spanne_plans.","type":"string"}},"required":["action"],"type":"object"}

@@ -1,0 +1,1 @@
+{"description":"Fields: spanne://docs/output-fields","properties":{"heldRequest":{"description":"Test held request"},"next":{"description":"Next step","type":"string"},"topUp":{"description":"Top-up invoice"}},"required":["next","topUp"],"type":"object"}

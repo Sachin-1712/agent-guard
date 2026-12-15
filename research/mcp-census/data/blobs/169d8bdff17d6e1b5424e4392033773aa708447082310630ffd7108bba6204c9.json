@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"document_css_px":{"type":"integer"},"overflow_css_px":{"type":"integer"},"overflow_detected":{"type":"boolean"},"scope":{"type":"string"},"viewport_css_px":{"type":"integer"}},"required":["document_css_px","overflow_css_px","overflow_detected","scope","viewport_css_px"],"type":"object"}

@@ -1,0 +1,1 @@
+"Compare two supplied readings for one metric, one device class and one measurement method. Values are milliseconds except unitless CLS. Lower is better; repeated samples are needed for a trend."

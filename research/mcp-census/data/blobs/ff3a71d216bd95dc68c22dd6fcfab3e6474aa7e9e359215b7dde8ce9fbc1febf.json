@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"storeId":{"description":"Store ID.","type":"string"}},"required":["storeId"],"type":"object"}

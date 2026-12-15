@@ -1,0 +1,1 @@
+{"description":"Fields: spanne://docs/output-fields","properties":{"stores":{"description":"Account stores"}},"required":["stores"],"type":"object"}

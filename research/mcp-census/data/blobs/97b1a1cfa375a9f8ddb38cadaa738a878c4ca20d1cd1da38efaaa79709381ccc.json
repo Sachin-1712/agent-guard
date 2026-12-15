@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"change":{"enum":["improved","worsened","unchanged"],"type":"string"},"delta":{"type":"number"},"device":{"type":"string"},"method":{"type":"string"},"metric":{"type":"string"},"scope":{"type":"string"},"unit":{"type":"string"}},"required":["change","delta","device","method","metric","scope","unit"],"type":"object"}

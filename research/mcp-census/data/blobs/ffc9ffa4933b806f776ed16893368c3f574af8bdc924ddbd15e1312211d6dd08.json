@@ -1,0 +1,1 @@
+"Review five supplied response headers without requesting a URL. Identifies report-only CSP, warns on zero/absent HSTS max-age or invalid nosniff. Omitted headers are not independently confirmed missing."

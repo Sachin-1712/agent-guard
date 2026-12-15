@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"common_checks":{"type":"integer"},"scope":{"type":"string"},"scores":{"items":{"additionalProperties":false,"properties":{"id":{"type":"string"},"score":{"type":["null","number"]}},"required":["id","score"],"type":"object"},"type":"array"}},"required":["common_checks","scope","scores"],"type":"object"}

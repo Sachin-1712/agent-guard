@@ -1,0 +1,1 @@
+{"description":"Fields: spanne://docs/output-fields","properties":{"secret":{"description":"Signing secret (shown once)","type":"string"},"url":{"description":"URL","type":"string"}},"required":["secret","url"],"type":"object"}

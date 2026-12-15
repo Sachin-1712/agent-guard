@@ -1,0 +1,1 @@
+"Calculate transferred bytes by resource group from one supplied network capture. Counts only supplied groups, not total site weight or loading time. Does not fetch resources."

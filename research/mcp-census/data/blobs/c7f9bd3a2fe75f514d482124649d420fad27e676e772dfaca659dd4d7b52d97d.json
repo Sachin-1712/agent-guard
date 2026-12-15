@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"url":{"description":"Public HTTPS URL.","format":"uri","type":"string"}},"required":["url"],"type":"object"}

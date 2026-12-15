@@ -1,0 +1,1 @@
+"A 10-round game of trust (the Prisoner's Dilemma) against a mystery house guest. Call without game_id to sit down, then send game_id and move: share or steal. The guest's personality is revealed at the end."
