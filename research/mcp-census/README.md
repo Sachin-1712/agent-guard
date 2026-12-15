@@ -136,6 +136,21 @@ scheduled runs on probe v0.4.0, starting 2026-12-14. Runs are identified by
 `run_id` and `started_at`, not by file date. Three pilot runs on 2026-12-13
 were used to fix probe bugs and are excluded; see `data/pilot/README.md`.
 
+## Known data quirks (left unfixed during the study window)
+
+Changing the probe mid-window would split the data, so these are documented
+for the analysis to handle rather than fixed:
+
+- When a session fails, the SDK aborts its own transport. The probe's
+  follow-up `DELETE` then fails instantly with `AbortError` and `ms: 0`, and
+  is never actually sent. The analysis must exclude those entries when it
+  counts requests sent.
+- The pinned SDK (1.32.2) supports protocol versions up to `2025-11-25`. A
+  server that answers `initialize` with a newer version (for example
+  `2026-07-28`) is recorded as `protocol_error`, and the version appears only
+  in `error`. A stock client on this SDK fails the same way, so this is a
+  real compatibility result, not a probe failure.
+
 ## Known limitations
 
 - Sample size is 200, drawn from one registry (the official one). Servers
