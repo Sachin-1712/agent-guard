@@ -1,0 +1,1 @@
+{"description":"spanne://docs/output-fields","properties":{"run":{"description":"Catalogue run"}},"required":["run"],"type":"object"}

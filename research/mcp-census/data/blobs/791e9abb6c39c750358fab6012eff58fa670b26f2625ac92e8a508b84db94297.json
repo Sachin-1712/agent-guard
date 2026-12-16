@@ -1,0 +1,1 @@
+"Invoice company name, address, country, optional VAT ID (VIES/HMRC-checked). Needed to pay by invoice. Ask the user, never invent; again replaces all (confirm first)."

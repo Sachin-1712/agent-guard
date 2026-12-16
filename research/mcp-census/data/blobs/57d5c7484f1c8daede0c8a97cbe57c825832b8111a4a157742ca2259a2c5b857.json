@@ -1,0 +1,1 @@
+"Checks every 3, 4, 6, 12 or 24 h, 1 result each; pauses when the balance can’t cover a cycle. items carry your own ids into the CSV/feed. Read via spanne_monitor_results or webhooks. Data only. Needs business declaration."

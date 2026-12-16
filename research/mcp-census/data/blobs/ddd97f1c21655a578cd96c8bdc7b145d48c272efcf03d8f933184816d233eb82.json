@@ -1,0 +1,1 @@
+"Set public HTTPS URL for signed events (monitor.*, run.*, credits.low, billing). Returns HMAC secret once; again replaces both (confirm first). remove: true stops events. Test: spanne_webhook_deliveries."

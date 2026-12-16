@@ -1,0 +1,1 @@
+{"description":"spanne://docs/output-fields","properties":{"nextCursor":{"description":"Next page cursor","type":["null","string"]},"runs":{"description":"Catalogue runs"}},"required":["nextCursor","runs"],"type":"object"}

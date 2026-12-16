@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"interval":{"enum":["month","year","one_time"],"type":"string"},"plan":{"description":"plan name from list_pricing","type":"string"}},"type":"object"}

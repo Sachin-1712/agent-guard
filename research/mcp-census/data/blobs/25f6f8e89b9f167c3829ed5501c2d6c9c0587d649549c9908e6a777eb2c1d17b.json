@@ -1,0 +1,1 @@
+"Start a batch check (1 result/product, about 300/min). storeId: the store catalogue by EAN/SKU. No storeId: country plus productIds and/or eans, optional ownShopId for own rank. Poll idealo_catalogue_run_status (30–60 s) for short runs only; if estimatedFinishAt >10 min or phase is \"pulling_catalogue\", tell user, offer spanne_webhook_set, stop polling."

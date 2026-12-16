@@ -1,0 +1,1 @@
+"Only when the user asks to buy results. Card (Creem checkout, results in a minute) or invoice (bank transfer, needs invoice details), equal: call without method first (creates nothing, returns both), the user picks, call again with method. Needs the business declaration (business: true once the user confirms). Status: spanne_billing."

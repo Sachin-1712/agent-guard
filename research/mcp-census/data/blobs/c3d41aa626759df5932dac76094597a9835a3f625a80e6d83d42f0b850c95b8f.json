@@ -1,0 +1,1 @@
+"Only when the user asks (prepaid, no trial, needs declaration). subscribe: card or invoice, equal; no method returns both, creates nothing; user picks, call with method. cancel stops renewal. waitlist/unwait: fastPlans only."

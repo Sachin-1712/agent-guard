@@ -1,0 +1,1 @@
+{"description":"spanne://docs/output-fields","properties":{"admission":{"description":"Capacity check"},"changed":{"description":"Changed","type":"boolean"},"message":{"description":"Summary","type":"string"},"monitor":{"description":"Monitor details"}},"required":["message","monitor"],"type":"object"}

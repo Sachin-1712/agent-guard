@@ -1,0 +1,1 @@
+{"description":"spanne://docs/output-fields","properties":{"businessDetails":{"description":"Invoice details"},"message":{"description":"Summary","type":"string"},"replaced":{"description":"Replaced prior details","type":"boolean"}},"required":["businessDetails","message","replaced"],"type":"object"}

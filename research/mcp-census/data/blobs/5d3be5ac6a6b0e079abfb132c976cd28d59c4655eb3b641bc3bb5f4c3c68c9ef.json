@@ -1,0 +1,1 @@
+{"description":"spanne://docs/output-fields","properties":{"balance":{"description":"Credits left"},"next":{"description":"Next step","type":"string"},"partner":{"description":"Code, link"}},"type":"object"}

@@ -1,0 +1,1 @@
+{"description":"spanne://docs/output-fields","properties":{"downloads":{"description":"Downloads"},"page":{"description":"Pagination"},"rows":{"description":"Per product"},"spread":{"description":"id, status, countries, runs"},"spreads":{"description":"list: recent spreads"}},"type":"object"}

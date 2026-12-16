@@ -1,0 +1,1 @@
+{"description":"spanne://docs/output-fields","properties":{"key":{"description":"create"},"keys":{"description":"list: the active keys (never their"},"note":{"description":"Note","type":"string"},"revoked":{"description":"Feed revoked","type":"string"}},"type":"object"}

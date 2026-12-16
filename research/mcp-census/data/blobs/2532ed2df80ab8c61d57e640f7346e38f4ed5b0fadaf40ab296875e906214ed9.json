@@ -1,0 +1,1 @@
+"Only when the user asks. list, create (max 20 active; key shown once: user stores it as SPANNE_API_KEY, never repeat it in chat) or revoke keyId (confirm first; immediate)."

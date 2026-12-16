@@ -1,0 +1,1 @@
+"Upload the video cover (start thumbnail) — the image shown before the user presses play. Provide `image_url` pointing to a publicly reachable https image (JPEG/PNG/WEBP/GIF, up to 10 MB); the tool downloads it and uploads as multipart to the Panda API. Replaces any existing start thumbnail. After this returns, the cover is active immediately for the player."
