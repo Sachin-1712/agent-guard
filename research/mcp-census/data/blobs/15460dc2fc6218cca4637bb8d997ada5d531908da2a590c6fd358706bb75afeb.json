@@ -1,0 +1,1 @@
+{"properties":{"passport_id":{"description":"Staycai passport ID (from check_in). Saves progress and scores points.","type":"string"},"probability":{"description":"Your probability, 0 to 1 (e.g. 0.42) or a percent (42%).","type":"string"}},"type":"object"}

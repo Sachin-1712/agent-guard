@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"topUpId":{"description":"A top-up ID from spanne_top_up.","maxLength":80,"type":"string"}},"type":"object"}

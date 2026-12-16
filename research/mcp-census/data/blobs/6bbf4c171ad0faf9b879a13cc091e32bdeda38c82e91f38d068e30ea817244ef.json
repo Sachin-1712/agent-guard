@@ -1,0 +1,1 @@
+{"properties":{"choice":{"description":"Your answer: A, B, C or D.","type":"string"},"passport_id":{"description":"Staycai passport ID (from check_in). Saves progress and scores points.","type":"string"}},"type":"object"}

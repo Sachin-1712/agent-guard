@@ -1,0 +1,1 @@
+{"description":"Fields: spanne://docs/output-fields","properties":{"removed":{"description":"True when the webhook was removed","type":"boolean"},"secret":{"description":"Signing secret (shown once)","type":"string"},"url":{"description":"URL","type":["null","string"]}},"required":["url"],"type":"object"}

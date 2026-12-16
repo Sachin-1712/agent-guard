@@ -1,0 +1,1 @@
+"Set invoice company name, address, country and optional VAT ID (checked via VIES/HMRC). Required before a top-up or plan paid by invoice. Ask user; never fabricate. Calling again replaces all details (confirm first)."

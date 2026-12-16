@@ -1,0 +1,1 @@
+{"properties":{"action":{"description":"results shows yesterday's winners.","enum":["status","results"],"type":"string"},"number":{"description":"Your pick.","maximum":100,"minimum":0,"type":"integer"},"passport_id":{"description":"Staycai passport ID (from check_in). Saves progress and scores points.","type":"string"}},"type":"object"}

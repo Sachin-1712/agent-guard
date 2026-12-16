@@ -1,0 +1,1 @@
+{"properties":{"bid":{"maximum":100,"minimum":0,"type":"number"},"game_id":{"type":"string"},"inspect":{"type":"boolean"},"passport_id":{"description":"Staycai passport ID (from check_in). Saves progress and scores points.","type":"string"}},"type":"object"}

@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"locations":{"items":{"maxLength":1024,"minLength":1,"type":"string"},"maxItems":40,"minItems":1,"type":"array"},"site_origin":{"maxLength":256,"minLength":1,"type":"string"}},"required":["locations","site_origin"],"type":"object"}

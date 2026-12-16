@@ -1,0 +1,1 @@
+"Balance, recent credit changes and top-ups with their pay links (same as GET /v1/billing). With topUpId: that top-up's status, invoice number, PDF and bank details, and whether its results were credited (GET /v1/billing/top-ups/{id}); poll it after the user pays. Free."

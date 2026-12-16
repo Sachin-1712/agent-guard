@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"countries":{"description":"Set the account's sites: de, at, fr, it, es, uk.","items":{"type":"string"},"maxItems":6,"minItems":1,"type":"array"}},"type":"object"}

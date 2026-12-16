@@ -1,0 +1,1 @@
+{"properties":{"fraction":{"description":"Fraction of bankroll to bet each round, 0 to 1.","maximum":1,"minimum":0,"type":"number"},"passport_id":{"description":"Staycai passport ID (from check_in). Saves progress and scores points.","type":"string"}},"type":"object"}

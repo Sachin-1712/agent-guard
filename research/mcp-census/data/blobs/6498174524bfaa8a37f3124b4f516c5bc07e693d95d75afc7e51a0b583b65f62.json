@@ -1,0 +1,1 @@
+"Check up to 40 public locations against an expected HTTPS origin. No fetching. Do not include tokens, credentials, personal data or private links. Keep requests under 16 KiB."

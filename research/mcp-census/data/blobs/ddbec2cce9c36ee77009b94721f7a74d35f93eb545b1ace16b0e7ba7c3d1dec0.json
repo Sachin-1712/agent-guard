@@ -1,0 +1,1 @@
+{"properties":{"chain":{"description":"Default bsc. sol: a Solana mint, checked fresh (beta), so slower than a stored verdict","enum":["bsc","eth","base","arc","sol"],"type":"string"},"token":{"description":"Token address: 0x, or a Solana mint with chain sol","pattern":"^0x[0-9a-fA-F]{40}$|^[1-9A-HJ-NP-Za-km-z]{32,44}$","type":"string"}},"required":["token"],"type":"object"}

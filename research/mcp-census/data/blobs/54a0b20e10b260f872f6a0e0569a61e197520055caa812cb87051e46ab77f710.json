@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"remove":{"description":"true removes the webhook (confirm first).","type":"boolean"},"url":{"description":"Public HTTPS URL.","format":"uri","type":"string"}},"type":"object"}

@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"nodes":{"maximum":1000000000,"minimum":0,"type":"integer"},"parsed":{"type":"boolean"},"scope":{"type":"string"},"typed_nodes":{"maximum":1000000000,"minimum":0,"type":"integer"},"unsupported":{"maximum":1000000000,"minimum":0,"type":"integer"}},"required":["nodes","parsed","scope","typed_nodes","unsupported"],"type":"object"}

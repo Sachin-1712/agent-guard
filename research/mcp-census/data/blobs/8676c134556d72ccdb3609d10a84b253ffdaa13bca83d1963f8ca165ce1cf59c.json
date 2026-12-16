@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"json_ld":{"maxLength":6144,"minLength":1,"type":"string"}},"required":["json_ld"],"type":"object"}

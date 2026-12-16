@@ -1,0 +1,1 @@
+"Only when the user asks. The account's API keys, as /v1/keys and spanne keys: list (ID, name, prefix, created, last used), create (at most 20 active; the full key is in this result once, never again: tell the user to store it as SPANNE_API_KEY, never repeat it in chat) or revoke by keyId (confirm first; it stops working at once)."
