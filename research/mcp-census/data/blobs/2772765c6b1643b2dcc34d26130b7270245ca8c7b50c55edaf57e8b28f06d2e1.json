@@ -1,0 +1,1 @@
+"Free. Status, progress, phase, estimatedFinishAt. Poll (30–60 s) for short runs only; if estimatedFinishAt >10 min, phase \"pulling_catalogue\" or status \"deferred\" (resumes by itself at resumeAt), tell user, offer spanne_webhook_set, stop polling. Done: summary, changes, 1-h CSV/XLSX links."
