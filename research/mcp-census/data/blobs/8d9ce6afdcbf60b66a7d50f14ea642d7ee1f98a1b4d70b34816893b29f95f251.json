@@ -1,0 +1,1 @@
+"Website performance and light speed test: measures DNS lookup, connection, TLS handshake, and time to first byte (TTFB) for a URL, with redirect hops and response headers. Timings are sampled from the DotMoose diagnostic node; this is a network timing test, not a browser rendering benchmark."
