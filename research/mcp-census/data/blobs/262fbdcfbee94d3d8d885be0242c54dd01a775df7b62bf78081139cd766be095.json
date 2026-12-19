@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"remove":{"description":"Remove webhook","type":"boolean"},"url":{"description":"HTTPS URL","format":"uri","type":"string"}},"type":"object"}

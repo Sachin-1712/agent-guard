@@ -1,0 +1,1 @@
+"Public HTTPS URL for signed events (returns HMAC secret once; confirm before replace). remove: true stops events."

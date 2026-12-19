@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"clientId":{"description":"Client ID","minLength":1,"type":"string"},"clientSecret":{"description":"Secret","minLength":1,"type":"string"},"country":{"description":"Country","type":"string"},"label":{"description":"Name","minLength":1,"type":"string"}},"required":["clientId","clientSecret","label"],"type":"object"}

@@ -1,0 +1,1 @@
+"Batch check (1 result/product, <=10k): storeId or country + productIds/eans (+ownShopId). Poll status for short runs only; if estimatedFinishAt >10 min, pulling_catalogue or deferred, offer webhook and stop polling."

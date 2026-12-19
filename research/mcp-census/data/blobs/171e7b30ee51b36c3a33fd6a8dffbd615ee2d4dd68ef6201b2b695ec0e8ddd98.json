@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"business":{"description":"B2B confirmed","type":"boolean"},"countries":{"description":"Countries","items":{"type":"string"},"type":"array"},"country":{"description":"Country","type":"string"}},"required":["business"],"type":"object"}

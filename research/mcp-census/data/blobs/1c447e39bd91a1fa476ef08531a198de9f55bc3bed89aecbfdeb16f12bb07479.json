@@ -1,0 +1,1 @@
+"Scheduled checks (3/4/6/12/24 h, 1 result/check; pauses if balance low). items carry own ids to CSV/feed. Read via spanne_monitor_results/webhooks. Data only; needs business declaration."

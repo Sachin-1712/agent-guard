@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"country":{"description":"Country","type":"string"},"label":{"description":"Shop name","maxLength":100,"minLength":1,"type":"string"},"lang":{"description":"Language","enum":["en","de","fr","it","es"],"type":"string"}},"type":"object"}

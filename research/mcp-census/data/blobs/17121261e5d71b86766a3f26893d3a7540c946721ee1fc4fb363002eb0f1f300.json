@@ -1,0 +1,1 @@
+"Only when user asks. Call without method first (returns card and invoice options, creates nothing), then call with method. Needs B2B. Status: spanne_billing."

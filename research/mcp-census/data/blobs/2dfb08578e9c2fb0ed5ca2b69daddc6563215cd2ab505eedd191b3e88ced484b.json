@@ -1,0 +1,1 @@
+"Only when user asks (prepaid, needs B2B). subscribe: omit method for card/invoice options, then call with method. cancel; waitlist/unwait (fastPlans)."

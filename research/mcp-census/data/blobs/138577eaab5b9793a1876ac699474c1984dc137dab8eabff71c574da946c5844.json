@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"action":{"description":"rotate or revoke","enum":["rotate","revoke"],"type":"string"},"monitorId":{"description":"Monitor ID","type":"string"}},"required":["action","monitorId"],"type":"object"}

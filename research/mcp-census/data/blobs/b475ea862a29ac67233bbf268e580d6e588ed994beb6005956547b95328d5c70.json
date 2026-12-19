@@ -1,0 +1,1 @@
+{"description":"spanne://docs/output-fields","properties":{"downloads":{"description":"Downloads"},"estimate":{"description":"Estimate"},"list":{"description":"List"},"rows":{"description":"Rows"}},"type":"object"}

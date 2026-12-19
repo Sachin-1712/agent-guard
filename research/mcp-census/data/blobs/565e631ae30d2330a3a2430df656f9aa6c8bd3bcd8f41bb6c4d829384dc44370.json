@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"action":{"default":"list","description":"Action","enum":["list","create","revoke"],"type":"string"},"keyId":{"description":"Key ID","type":"string"},"name":{"description":"Key name","type":"string"}},"type":"object"}

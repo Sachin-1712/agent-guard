@@ -1,0 +1,1 @@
+"Connect via Business API clientId/secret (prefer spanne_store_connect_link). First shop unlocks 200 free results. If catalogue.status is \"pulling\", check spanne_stores instead of looping. Needs B2B."

@@ -1,0 +1,1 @@
+"Read a public renovation project with evidence and images. For similar projects use similar_limit. For a side-by-side comparison give compare_with as a comma-separated string of other project IDs found with get_realizations. Missing details stay unknown."

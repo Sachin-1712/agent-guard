@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"topUpId":{"description":"Top-up ID","maxLength":80,"type":"string"}},"type":"object"}
