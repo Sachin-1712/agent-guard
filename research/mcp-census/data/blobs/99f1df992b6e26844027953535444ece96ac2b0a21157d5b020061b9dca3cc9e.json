@@ -1,0 +1,1 @@
+"Solana DEX quote via RiftBeam aggregator — automatically picks best price across Raydium CLMM, Orca Whirlpool and Jupiter. Returns source field. 0.40% service fee, charged as a separate transfer inside the swap transaction (added on top of a SOL input, or taken from a SOL output); outAmount is shown before this fee."

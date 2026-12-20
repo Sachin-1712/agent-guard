@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"slug":{"description":"Brand slug, lowercase with hyphens — 'bitrix24', 'amocrm', 'yandex-cloud', 'gigachat', 'selectel', 'kontur-diadoc', 'kaiten'. Not the display name.","pattern":"^[a-z0-9-]{1,80}$","type":"string"}},"required":["slug"],"type":"object"}
