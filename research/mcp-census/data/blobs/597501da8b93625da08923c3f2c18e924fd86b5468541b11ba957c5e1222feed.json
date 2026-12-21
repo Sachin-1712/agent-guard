@@ -1,0 +1,1 @@
+{"properties":{"city":{"description":"One Latin American city: its name with or without accents (\"Bogotá\", \"Sao Paulo\", \"CDMX\", \"Lima, Peru\") or key \"cc/slug\" (\"co/bogota\", \"mx/ciudad-de-mexico\"). A country name alone uses its main city.","examples":["Bogotá","co/bogota","Lima, Peru","CDMX"],"type":"string"}},"required":["city"],"type":"object"}
