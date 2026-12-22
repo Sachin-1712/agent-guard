@@ -1,0 +1,1 @@
+{"additionalProperties":true,"properties":{"count":{"type":"integer"},"items":{"items":{"properties":{"canonical":{"type":"string"},"id":{"type":"integer"},"title":{"type":"string"}},"type":"object"},"type":"array"},"location":{"type":"string"},"query":{"type":"string"},"ranking":{"type":"object"}},"required":["count","items","query"],"type":"object"}

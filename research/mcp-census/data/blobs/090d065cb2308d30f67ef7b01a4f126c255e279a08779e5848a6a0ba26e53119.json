@@ -1,0 +1,1 @@
+{"additionalProperties":true,"properties":{"company_facts":{"type":"object"},"language":{"type":"string"},"machine_readable":{"type":"object"},"mcp":{"type":"object"},"site_name":{"type":"string"},"site_url":{"type":"string"},"structured_domain":{"type":"object"}},"required":["mcp","site_name","site_url"],"type":"object"}

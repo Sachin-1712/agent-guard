@@ -1,0 +1,1 @@
+{"additionalProperties":true,"properties":{"count":{"type":"integer"},"format":{"type":"string"},"items":{"items":{"type":"object"},"type":"array"},"photo_search":{"type":"object"},"version":{"type":"string"}},"required":["count","format","items","version"],"type":"object"}

@@ -1,0 +1,1 @@
+{"properties":{"disease":{"type":"string"},"gene_for_gene":{"default":false,"type":"boolean"},"host_gene":{"type":"string"},"limit":{"default":40,"type":"integer"},"on_crop_only":{"default":true,"type":"boolean"},"pathogen":{"type":"string"},"phenotype":{"type":"string"},"query":{"type":"string"}},"type":"object"}

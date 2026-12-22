@@ -1,0 +1,1 @@
+{"additionalProperties":false,"properties":{"limit":{"default":5,"description":"Maximum number of results in this response.","maximum":10,"minimum":1,"type":"integer"},"location":{"description":"Town or district to look up, for example Piaseczno.","maxLength":100,"minLength":2,"type":"string"}},"required":["location"],"type":"object"}

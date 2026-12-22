@@ -1,0 +1,1 @@
+{"properties":{"brand":{"description":"The brand or company name to watch, e.g. \"Mueller Design\". At least 4 letters or digits. Spaces, hyphens and umlauts are handled.","type":"string"},"days":{"default":30,"description":"Optional. How many past days to check (1–30, default 30).","maximum":30,"minimum":1,"type":"integer"}},"required":["brand"],"type":"object"}
