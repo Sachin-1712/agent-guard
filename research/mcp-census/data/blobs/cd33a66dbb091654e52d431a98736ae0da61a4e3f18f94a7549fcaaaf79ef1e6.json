@@ -1,0 +1,1 @@
+{"properties":{"chromosome":{"type":"string"},"limit":{"default":20,"type":"integer"},"min_lines":{"default":1,"type":"integer"},"min_studies":{"default":2,"type":"integer"},"species":{"type":"string"},"trait":{"type":"string"},"window_mb":{"default":5,"type":"integer"}},"required":["trait"],"type":"object"}

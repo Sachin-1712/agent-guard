@@ -1,0 +1,1 @@
+"Files an in-flight wifi report on the signed-in SeatWiFi account. Give flight_number, or airline when the flight number is unknown. Needs reports:write. This is not submit_feedback."
