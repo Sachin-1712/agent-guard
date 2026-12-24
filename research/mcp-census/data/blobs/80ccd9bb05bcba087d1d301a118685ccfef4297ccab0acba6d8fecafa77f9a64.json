@@ -1,0 +1,1 @@
+"Import CSV/rows (<=10k rows, keeps SKUs/leading zeros), preview/estimate free, resolve (~25s / <=200 uncached EANs; stoppedReason/remainingPending), update, run, export CSV."

@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"no":{"description":"지표 번호 — search_evaluation_indicators 결과의 no / Indicator number","maximum":60,"minimum":1,"type":"integer"},"svc":{"description":"급여종류 코드 또는 이름 — 04 방문요양 · 05 방문목욕 · 06 방문간호 · 07 주야간보호 / Service","maxLength":20,"minLength":2,"type":"string"}},"required":["no","svc"],"type":"object"}
