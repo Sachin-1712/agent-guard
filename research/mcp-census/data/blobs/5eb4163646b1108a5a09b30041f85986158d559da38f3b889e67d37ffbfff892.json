@@ -1,0 +1,1 @@
+{"properties":{"app_slug":{"type":"string"},"environment":{"enum":["production","preview","development"],"type":"string"}},"required":["app_slug"],"type":"object"}

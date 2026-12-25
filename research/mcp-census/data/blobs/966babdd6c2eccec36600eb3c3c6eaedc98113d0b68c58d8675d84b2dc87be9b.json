@@ -1,0 +1,1 @@
+"Run automated App Store & Google Play pre-flight checks (bundle IDs, app.json, opaque 1024x1024 icon, OTA readiness, and native fingerprint) before triggering builds."

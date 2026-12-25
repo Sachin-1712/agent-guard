@@ -1,0 +1,1 @@
+{"properties":{"app_slug":{"type":"string"},"channel":{"default":"preview","type":"string"},"git_ref":{"default":"main","type":"string"},"git_repo":{"type":"string"},"message":{"default":"","type":"string"}},"required":["app_slug"],"type":"object"}

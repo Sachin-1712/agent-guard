@@ -1,0 +1,1 @@
+{"properties":{"app_slug":{"type":"string"},"auto_deploy_enabled":{"type":"boolean"},"git_ref":{"default":"main","type":"string"},"git_repo":{"description":"GitHub repository in owner/repo format","type":"string"}},"required":["app_slug","git_repo"],"type":"object"}
