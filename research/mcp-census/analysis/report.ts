@@ -3,10 +3,11 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Json } from "../src/hash.ts";
 import { availabilityChart, caption, changeKindsChart, cumulativeChart, latencyChart } from "./charts.ts";
+import { applyReview, type Reviewed } from "./review.ts";
 import { analyse, type Rec, type Results, type Run, type Share } from "./metrics.ts";
 
 // Reads data/, writes results.json, summary.md and four SVG charts.
-// Until all 14 runs exist, output goes to analysis/interim/ (gitignored) and
+// Until the study window is full, output goes to analysis/interim/ (gitignored) and
 // every file says INTERIM. Missing runs are never filled in.
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -22,7 +23,7 @@ const blob = (hash: string) => JSON.parse(readFileSync(join(DATA, "blobs", `${ha
 
 const pct = (s: Share) => `${s.count} of ${s.of} (${s.pct}%, 95% CI ${s.ci95[0]}–${s.ci95[1]}%)`;
 
-function summary(r: Results): string {
+function summary(r: Results, reviewed: Reviewed): string {
   const a = r.availability;
   const c = r.changes;
   const ids = [...new Set(r.breaking_events.map((e) => e.server_id))];
@@ -77,20 +78,29 @@ Compared: ${c.comparable_servers} servers that worked on two or more runs.
 
 - Any change: ${pct(c.any_change)}
 - Tool list or input schema changed: ${pct(c.tool_list_or_input_schema_change)}
-- At least one breaking change: ${pct(c.breaking)}
+- Broke a call an agent would plausibly make (after reading each change): ${pct(reviewed.breaks)}
+- The same, plus edge cases: ${pct(reviewed.breaks_or_edge_case)}
+- Flagged as breaking by the diff rules alone: ${pct(c.breaking)}
 - One server made ${c.largest_share_from_one_server.count} of the ${c.total_changes} changes (${c.largest_share_from_one_server.pct}%), so quote servers, not raw change counts.
 
 | Kind | Changes | Servers |
 |---|---|---|
 ${Object.entries(c.by_kind).map(([k, v]) => `| ${k.replaceAll("_", " ")} | ${v.changes} | ${v.servers} |`).join("\n")}
 
-### Breaking changes
+### Flagged by the diff rules
 
 ${breaking.join("\n") || "None."}
 
-Another ${r.review_events.length} schema changes touch limits, patterns or combinators and are
-not classified automatically. They are in \`results.json\` under \`review_events\`
-and need a human read before the final count is quoted.
+Another ${r.review_events.length} schema changes touch limits, patterns or combinators, which the
+rules do not classify.
+
+### Verdict on each change
+
+${reviewed.unread.length ? `NOT YET READ: ${reviewed.unread.join("; ")}` : "Every flagged and unclassified change was read individually. Verdicts are in `analysis/review.ts`."}
+
+| Verdict | Day | Tools | Why |
+|---|---|---|---|
+${reviewed.entries.map((e) => `| ${e.verdict.replace("_", " ")} | ${e.day} | ${e.tools.map((t) => `\`${t}\``).join(", ")} | ${e.why} |`).join("\n")}
 `;
 }
 
@@ -101,14 +111,18 @@ const recs = readdirSync(DATA)
 const results = analyse(runs, recs, blob);
 if (results.window.runs === 0) throw new Error("No study runs found in data/runs.jsonl.");
 
+const reviewed = applyReview(results);
+if (results.status === "final" && reviewed.unread.length)
+  throw new Error(`Read these changes and add them to analysis/review.ts first: ${reviewed.unread.join("; ")}`);
+
 const out = join(HERE, results.status === "final" ? "results" : "interim");
 mkdirSync(out, { recursive: true });
 const files: Record<string, string> = {
-  "results.json": JSON.stringify(results, null, 2) + "\n",
-  "summary.md": summary(results),
+  "results.json": JSON.stringify({ ...results, reviewed }, null, 2) + "\n",
+  "summary.md": summary(results, reviewed),
   "1-availability.svg": availabilityChart(results),
   "2-latency.svg": latencyChart(results),
-  "3-change-kinds.svg": changeKindsChart(results),
+  "3-change-kinds.svg": changeKindsChart(results, reviewed.breaks.count),
   "4-servers-changed.svg": cumulativeChart(results),
 };
 for (const [name, content] of Object.entries(files)) writeFileSync(join(out, name), content);

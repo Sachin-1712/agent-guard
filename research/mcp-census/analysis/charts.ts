@@ -23,7 +23,8 @@ const line = (x1: number, y1: number, x2: number, y2: number, stroke: string, ex
 export function caption(r: Results, sample: string): string {
   const day = (iso: string | null) => (iso ?? "").slice(0, 10);
   const draft = r.status === "interim" ? `INTERIM, ${r.window.runs} of ${r.window.planned_runs} runs. ` : "";
-  return `${draft}${sample}. ${r.window.runs} runs, ${day(r.window.first_run)} to ${day(r.window.last_run)} (UTC).`;
+  const planned = r.status === "final" && r.window.runs < r.window.planned_runs ? ` (${r.window.planned_runs} planned)` : "";
+  return `${draft}${sample}. ${r.window.runs} runs${planned}, ${day(r.window.first_run)} to ${day(r.window.last_run)} (UTC).`;
 }
 
 function frame(height: number, title: string, subtitle: string, foot: string, body: string): string {
@@ -122,7 +123,8 @@ export function latencyChart(r: Results): string {
   return frame(base + 80, "How long the MCP handshake takes", "Number of servers, in 100 ms bins", caption(r, `n = ${r.latency.servers} servers that worked at least once`), body.join("\n"));
 }
 
-export function changeKindsChart(r: Results): string {
+/** `broke` is the count after the manual read; without it, the automatic one. */
+export function changeKindsChart(r: Results, broke = r.changes.breaking.count): string {
   const k = r.changes.by_kind;
   return bars(
     "What changed in the tools, and on how many servers",
@@ -135,7 +137,7 @@ export function changeKindsChart(r: Results): string {
       ["Tool added", k.added.servers],
       ["Tool removed", k.removed.servers],
       ["Tool renamed", k.renamed.servers],
-      ["Any breaking change", r.changes.breaking.count],
+      ["Broke a plausible old call", broke],
     ],
   );
 }

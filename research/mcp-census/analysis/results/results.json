@@ -1,0 +1,1057 @@
+{
+  "status": "final",
+  "window": {
+    "runs": 13,
+    "planned_runs": 14,
+    "first_run": "2026-12-15T03:52:18.660Z",
+    "last_run": "2026-12-26T14:18:45.948Z"
+  },
+  "sample": {
+    "listed": 200,
+    "login_required_on_first_run": 59,
+    "followed": 141,
+    "with_measurable_runs": 137
+  },
+  "availability": {
+    "unreachable_at_least_once": {
+      "count": 9,
+      "of": 141,
+      "pct": 6.4,
+      "ci95": [
+        3.4,
+        11.7
+      ]
+    },
+    "unreachable_on_two_or_more_runs": {
+      "count": 5,
+      "of": 141,
+      "pct": 3.5,
+      "ci95": [
+        1.5,
+        8
+      ]
+    },
+    "unreachable_every_run": {
+      "count": 5,
+      "of": 141,
+      "pct": 3.5,
+      "ci95": [
+        1.5,
+        8
+      ]
+    },
+    "worked_every_measurable_run": {
+      "count": 105,
+      "of": 137,
+      "pct": 76.6,
+      "ci95": [
+        68.9,
+        82.9
+      ]
+    },
+    "worked_sometimes": {
+      "count": 8,
+      "of": 137,
+      "pct": 5.8,
+      "ci95": [
+        3,
+        11.1
+      ]
+    },
+    "never_worked": {
+      "count": 24,
+      "of": 137,
+      "pct": 17.5,
+      "ci95": [
+        12.1,
+        24.7
+      ]
+    },
+    "never_worked_reasons": {
+      "HTTP 404": 13,
+      "tls_error": 2,
+      "timeout": 2,
+      "HTTP 503": 1,
+      "HTTP 530": 1,
+      "HTTP 402": 1,
+      "dns_error": 1,
+      "protocol_error": 1,
+      "HTTP 400": 1,
+      "HTTP 410": 1
+    },
+    "never_measurable": {
+      "count": 4,
+      "of": 141,
+      "pct": 2.8,
+      "ci95": [
+        1.1,
+        7.1
+      ]
+    }
+  },
+  "per_run": [
+    {
+      "started_at": "2026-12-15T03:52:18.660Z",
+      "probed": 141,
+      "working": 111,
+      "failing": 20,
+      "unreachable": 5,
+      "not_measurable": 5,
+      "unreachable_but_worked_on_another_run": []
+    },
+    {
+      "started_at": "2026-12-16T03:00:26.591Z",
+      "probed": 141,
+      "working": 111,
+      "failing": 19,
+      "unreachable": 5,
+      "not_measurable": 6,
+      "unreachable_but_worked_on_another_run": []
+    },
+    {
+      "started_at": "2026-12-16T18:08:29.765Z",
+      "probed": 141,
+      "working": 111,
+      "failing": 19,
+      "unreachable": 5,
+      "not_measurable": 6,
+      "unreachable_but_worked_on_another_run": []
+    },
+    {
+      "started_at": "2026-12-17T14:29:08.846Z",
+      "probed": 141,
+      "working": 110,
+      "failing": 19,
+      "unreachable": 5,
+      "not_measurable": 7,
+      "unreachable_but_worked_on_another_run": []
+    },
+    {
+      "started_at": "2026-12-18T14:05:24.988Z",
+      "probed": 141,
+      "working": 111,
+      "failing": 19,
+      "unreachable": 5,
+      "not_measurable": 6,
+      "unreachable_but_worked_on_another_run": []
+    },
+    {
+      "started_at": "2026-12-19T13:24:31.640Z",
+      "probed": 141,
+      "working": 110,
+      "failing": 19,
+      "unreachable": 5,
+      "not_measurable": 7,
+      "unreachable_but_worked_on_another_run": []
+    },
+    {
+      "started_at": "2026-12-20T13:34:48.923Z",
+      "probed": 141,
+      "working": 109,
+      "failing": 20,
+      "unreachable": 5,
+      "not_measurable": 7,
+      "unreachable_but_worked_on_another_run": []
+    },
+    {
+      "started_at": "2026-12-21T16:59:13.309Z",
+      "probed": 141,
+      "working": 105,
+      "failing": 19,
+      "unreachable": 8,
+      "not_measurable": 9,
+      "unreachable_but_worked_on_another_run": [
+        "io.github.epistemedeus/neomorphic-commons",
+        "space.lsna/mall",
+        "pl.oleba/remonty"
+      ]
+    },
+    {
+      "started_at": "2026-12-22T15:08:10.508Z",
+      "probed": 141,
+      "working": 110,
+      "failing": 19,
+      "unreachable": 5,
+      "not_measurable": 7,
+      "unreachable_but_worked_on_another_run": []
+    },
+    {
+      "started_at": "2026-12-23T14:59:29.777Z",
+      "probed": 141,
+      "working": 109,
+      "failing": 20,
+      "unreachable": 5,
+      "not_measurable": 7,
+      "unreachable_but_worked_on_another_run": []
+    },
+    {
+      "started_at": "2026-12-24T14:56:45.882Z",
+      "probed": 141,
+      "working": 108,
+      "failing": 21,
+      "unreachable": 6,
+      "not_measurable": 6,
+      "unreachable_but_worked_on_another_run": [
+        "com.mycardfolio/cards"
+      ]
+    },
+    {
+      "started_at": "2026-12-25T14:55:33.524Z",
+      "probed": 141,
+      "working": 109,
+      "failing": 22,
+      "unreachable": 5,
+      "not_measurable": 5,
+      "unreachable_but_worked_on_another_run": []
+    },
+    {
+      "started_at": "2026-12-26T14:18:45.948Z",
+      "probed": 141,
+      "working": 108,
+      "failing": 23,
+      "unreachable": 5,
+      "not_measurable": 5,
+      "unreachable_but_worked_on_another_run": []
+    }
+  ],
+  "latency": {
+    "servers": 113,
+    "median_ms": 279,
+    "p95_ms": 1011,
+    "handshakes": 1422,
+    "all_handshakes_median_ms": 286,
+    "all_handshakes_p95_ms": 1143,
+    "server_medians_ms": [
+      82,
+      89,
+      90,
+      94,
+      98,
+      104,
+      106,
+      107,
+      109,
+      117,
+      122,
+      132,
+      133,
+      133,
+      136,
+      137,
+      140,
+      141,
+      145,
+      148,
+      152,
+      166,
+      168,
+      168,
+      171,
+      173,
+      181,
+      186,
+      192,
+      199,
+      199,
+      202,
+      204,
+      207,
+      211,
+      211,
+      212,
+      218,
+      220,
+      222,
+      224,
+      225,
+      227,
+      228,
+      230,
+      230,
+      236.5,
+      240,
+      241,
+      246,
+      247,
+      251,
+      254,
+      261,
+      262,
+      270,
+      279,
+      281,
+      284,
+      289,
+      290,
+      292,
+      292,
+      293,
+      293,
+      299,
+      303,
+      304,
+      306,
+      319,
+      320,
+      340,
+      346,
+      357,
+      380,
+      394,
+      405,
+      409,
+      417,
+      465,
+      471.5,
+      473,
+      475,
+      493,
+      501.5,
+      504,
+      510,
+      524,
+      555.5,
+      556,
+      580,
+      590,
+      619,
+      637,
+      674,
+      688,
+      697,
+      745,
+      752,
+      786,
+      832,
+      857,
+      884,
+      897,
+      907,
+      918,
+      990,
+      1042,
+      1066,
+      1100,
+      1151.5,
+      1431,
+      1560
+    ]
+  },
+  "changes": {
+    "comparable_servers": 112,
+    "any_change": {
+      "count": 33,
+      "of": 112,
+      "pct": 29.5,
+      "ci95": [
+        21.8,
+        38.5
+      ]
+    },
+    "tool_list_or_input_schema_change": {
+      "count": 29,
+      "of": 112,
+      "pct": 25.9,
+      "ci95": [
+        18.7,
+        34.7
+      ]
+    },
+    "breaking": {
+      "count": 3,
+      "of": 112,
+      "pct": 2.7,
+      "ci95": [
+        0.9,
+        7.6
+      ]
+    },
+    "by_kind": {
+      "added": {
+        "changes": 48,
+        "servers": 12
+      },
+      "removed": {
+        "changes": 6,
+        "servers": 1
+      },
+      "renamed": {
+        "changes": 0,
+        "servers": 0
+      },
+      "input_schema_changed": {
+        "changes": 104,
+        "servers": 20
+      },
+      "output_schema_changed": {
+        "changes": 92,
+        "servers": 7
+      },
+      "description_changed": {
+        "changes": 123,
+        "servers": 20
+      }
+    },
+    "breaking_changes": 8,
+    "total_changes": 373,
+    "largest_share_from_one_server": {
+      "count": 160,
+      "of": 373,
+      "pct": 42.9,
+      "ci95": [
+        38,
+        48
+      ]
+    },
+    "cumulative_servers_changed": [
+      0,
+      6,
+      9,
+      10,
+      13,
+      14,
+      15,
+      18,
+      21,
+      25,
+      28,
+      29,
+      29
+    ]
+  },
+  "breaking_events": [
+    {
+      "server_id": "com.nightmarquee/studio",
+      "seen_at": "2026-12-19T13:24:31.640Z",
+      "run_index": 5,
+      "change": {
+        "kind": "removed",
+        "tool": "add_photo_from_url"
+      },
+      "breaking": true
+    },
+    {
+      "server_id": "com.nightmarquee/studio",
+      "seen_at": "2026-12-19T13:24:31.640Z",
+      "run_index": 5,
+      "change": {
+        "kind": "removed",
+        "tool": "confirm_spend"
+      },
+      "breaking": true
+    },
+    {
+      "server_id": "com.nightmarquee/studio",
+      "seen_at": "2026-12-19T13:24:31.640Z",
+      "run_index": 5,
+      "change": {
+        "kind": "removed",
+        "tool": "create_scene"
+      },
+      "breaking": true
+    },
+    {
+      "server_id": "com.nightmarquee/studio",
+      "seen_at": "2026-12-19T13:24:31.640Z",
+      "run_index": 5,
+      "change": {
+        "kind": "removed",
+        "tool": "pick_take"
+      },
+      "breaking": true
+    },
+    {
+      "server_id": "com.nightmarquee/studio",
+      "seen_at": "2026-12-19T13:24:31.640Z",
+      "run_index": 5,
+      "change": {
+        "kind": "removed",
+        "tool": "quote"
+      },
+      "breaking": true
+    },
+    {
+      "server_id": "com.nightmarquee/studio",
+      "seen_at": "2026-12-19T13:24:31.640Z",
+      "run_index": 5,
+      "change": {
+        "kind": "removed",
+        "tool": "start_photo_upload"
+      },
+      "breaking": true
+    },
+    {
+      "server_id": "io.fixmyplant/fixmyplant",
+      "seen_at": "2026-12-16T18:08:29.765Z",
+      "run_index": 2,
+      "change": {
+        "kind": "input_schema_changed",
+        "tool": "get_checkout_link",
+        "before": "f8cc21f69a5c4c1aec60cb254bf0a457d3edc3e10a4cd0f831108bcd54bebb1f",
+        "after": "dbe2f8d1504fca1ad9ebb818a594e673a0fc494e120b7a8379f69a5badd594d8"
+      },
+      "detail": [
+        {
+          "path": "accept_terms",
+          "kind": "property_removed",
+          "breaking": true,
+          "before": {
+            "description": "ONLY where the site requires the buyer to accept its Terms/refund policy before checkout: set true only after the human buyer has read and accepted the policy links the tool lists. Never set it on your own.",
+            "type": "boolean"
+          }
+        },
+        {
+          "path": "buyer_email",
+          "kind": "property_removed",
+          "breaking": true,
+          "before": {
+            "description": "only for sites that need the buyer's email or store handle before checkout: the human buyer's own receipt email",
+            "type": "string"
+          }
+        },
+        {
+          "path": "store_handle",
+          "kind": "property_removed",
+          "breaking": true,
+          "before": {
+            "description": "only where the site asks for it (StoreForge): the store handle the buyer chose, 3+ chars a-z 0-9 -",
+            "type": "string"
+          }
+        }
+      ],
+      "breaking": true
+    },
+    {
+      "server_id": "io.github.kingsleyonoh/spanne",
+      "seen_at": "2026-12-24T14:56:45.882Z",
+      "run_index": 10,
+      "change": {
+        "kind": "input_schema_changed",
+        "tool": "spanne_plan",
+        "before": "74f39a6e5444e4f40ad81ec73fd48daa1cef530e6fa404ecd0cd811ecceec738",
+        "after": "c859f07955a9996000477d1e2be959a87199e00a080fb15b50922b8387827d36"
+      },
+      "detail": [
+        {
+          "path": "method",
+          "kind": "annotation_changed",
+          "breaking": false
+        },
+        {
+          "path": "plan",
+          "kind": "annotation_changed",
+          "breaking": false
+        },
+        {
+          "path": "products",
+          "kind": "type_changed",
+          "breaking": true,
+          "before": "number",
+          "after": "integer"
+        },
+        {
+          "path": "intervalMinutes",
+          "kind": "property_added_optional",
+          "breaking": false,
+          "after": {
+            "description": "Minutes",
+            "type": "integer"
+          }
+        },
+        {
+          "path": "quoteId",
+          "kind": "property_added_optional",
+          "breaking": false,
+          "after": {
+            "description": "Quote ID",
+            "type": "string"
+          }
+        }
+      ],
+      "breaking": true
+    }
+  ],
+  "review_events": [
+    {
+      "server_id": "com.chaink9/chaink9",
+      "seen_at": "2026-12-16T03:00:26.591Z",
+      "run_index": 1,
+      "change": {
+        "kind": "input_schema_changed",
+        "tool": "verdict",
+        "before": "6174ef12f347ced260e30d7020ad85fb53736d310a616c38ac8bb44d8d2b3fc2",
+        "after": "ddbec2cce9c36ee77009b94721f7a74d35f93eb545b1ace16b0e7ba7c3d1dec0"
+      },
+      "detail": [
+        {
+          "path": "token",
+          "kind": "other_changed",
+          "breaking": false
+        }
+      ],
+      "breaking": false
+    },
+    {
+      "server_id": "com.musicbun/ai-song-lyrics-generator",
+      "seen_at": "2026-12-16T03:00:26.591Z",
+      "run_index": 1,
+      "change": {
+        "kind": "input_schema_changed",
+        "tool": "create_song",
+        "before": "612231f4a7dd26a007f96791e9f1312b71de18c2602ddf67ab828aef3a1d68f5",
+        "after": "a419c2642eb52350cbf6e55580c0aab6959004cd97302fb7b8fd043ec55cea9d"
+      },
+      "detail": [
+        {
+          "path": "lyrics",
+          "kind": "other_changed",
+          "breaking": false
+        },
+        {
+          "path": "style",
+          "kind": "other_changed",
+          "breaking": false
+        },
+        {
+          "path": "title",
+          "kind": "other_changed",
+          "breaking": false
+        }
+      ],
+      "breaking": false
+    },
+    {
+      "server_id": "io.github.kingsleyonoh/spanne",
+      "seen_at": "2026-12-17T14:29:08.846Z",
+      "run_index": 3,
+      "change": {
+        "kind": "input_schema_changed",
+        "tool": "idealo_catalogue_run_results",
+        "before": "550cffe1024438620fd98d50acccdd71e4db44e72d206e34c54cee63952858f4",
+        "after": "80e749528b3fb264ba893a400c9b624642f0a1be014407af57bbc0c31f0c4092"
+      },
+      "detail": [
+        {
+          "path": "minGapCents",
+          "kind": "other_changed",
+          "breaking": false
+        },
+        {
+          "path": "offset",
+          "kind": "other_changed",
+          "breaking": false
+        },
+        {
+          "path": "status",
+          "kind": "other_changed",
+          "breaking": false
+        }
+      ],
+      "breaking": false
+    },
+    {
+      "server_id": "io.github.kingsleyonoh/spanne",
+      "seen_at": "2026-12-17T14:29:08.846Z",
+      "run_index": 3,
+      "change": {
+        "kind": "input_schema_changed",
+        "tool": "idealo_catalogue_run_start",
+        "before": "aa1c0c8f339924abb34e1e8746e2d41d2936fa5d85fe3076d30c4e745cb95d1a",
+        "after": "905f9ed46c0b73e4ce3e11c383677bb3605a7ecaf7b991581a959008ca099780"
+      },
+      "detail": [
+        {
+          "path": "depth",
+          "kind": "other_changed",
+          "breaking": false
+        },
+        {
+          "path": "maxAgeSeconds",
+          "kind": "other_changed",
+          "breaking": false
+        }
+      ],
+      "breaking": false
+    },
+    {
+      "server_id": "io.github.kingsleyonoh/spanne",
+      "seen_at": "2026-12-17T14:29:08.846Z",
+      "run_index": 3,
+      "change": {
+        "kind": "input_schema_changed",
+        "tool": "idealo_offers",
+        "before": "7565ac0f75cc5b91d5f4bebc5b9ecc8393780a817f23273691f7294cbf576961",
+        "after": "7cf703406485d6617af6b692888ee0112a499bad7ea4acbeb2e943978b6cc811"
+      },
+      "detail": [
+        {
+          "path": "depth",
+          "kind": "other_changed",
+          "breaking": false
+        },
+        {
+          "path": "maxAgeSeconds",
+          "kind": "other_changed",
+          "breaking": false
+        }
+      ],
+      "breaking": false
+    },
+    {
+      "server_id": "io.github.kingsleyonoh/spanne",
+      "seen_at": "2026-12-17T14:29:08.846Z",
+      "run_index": 3,
+      "change": {
+        "kind": "input_schema_changed",
+        "tool": "spanne_monitor_create",
+        "before": "53d51e887079aff0eb2f57598e94e6a34ed6478d172742cbcf6efd8ad15b07ca",
+        "after": "a895c503071e0813a6ab741b9729435e4dfce6d8fbe97a2b21f2d784761a4c5b"
+      },
+      "detail": [
+        {
+          "path": "alerts.gapCrossesCents",
+          "kind": "other_changed",
+          "breaking": false
+        },
+        {
+          "path": "depth",
+          "kind": "other_changed",
+          "breaking": false
+        }
+      ],
+      "breaking": false
+    },
+    {
+      "server_id": "io.github.kingsleyonoh/spanne",
+      "seen_at": "2026-12-17T14:29:08.846Z",
+      "run_index": 3,
+      "change": {
+        "kind": "input_schema_changed",
+        "tool": "spanne_monitor_update",
+        "before": "2f4bb2b6f7df18e3c71cbd4fc5ac3c74fef855e17abe2633516d59db64b86bfe",
+        "after": "c61d9b4f40f2fa97888524d20014939e56cd08c55b2fc9ac5381cf8949570422"
+      },
+      "detail": [
+        {
+          "path": "alerts",
+          "kind": "other_changed",
+          "breaking": false
+        },
+        {
+          "path": "depth",
+          "kind": "other_changed",
+          "breaking": false
+        }
+      ],
+      "breaking": false
+    },
+    {
+      "server_id": "io.github.kingsleyonoh/spanne",
+      "seen_at": "2026-12-17T14:29:08.846Z",
+      "run_index": 3,
+      "change": {
+        "kind": "input_schema_changed",
+        "tool": "spanne_store_catalogue",
+        "before": "314ebeabc945dd261950d0b1ab1f39cf2c9549aeb6d1c371d41be9cacbfac3f5",
+        "after": "29466c9760412124ac11fe5c3a9a751f373c2e48da3b1f6e2b8d9e6ffff6e8a5"
+      },
+      "detail": [
+        {
+          "path": "offset",
+          "kind": "other_changed",
+          "breaking": false
+        }
+      ],
+      "breaking": false
+    },
+    {
+      "server_id": "io.github.kingsleyonoh/spanne",
+      "seen_at": "2026-12-19T13:24:31.640Z",
+      "run_index": 5,
+      "change": {
+        "kind": "input_schema_changed",
+        "tool": "spanne_monitor_create",
+        "before": "a895c503071e0813a6ab741b9729435e4dfce6d8fbe97a2b21f2d784761a4c5b",
+        "after": "5bbcecb0dcd5b647db6253528dfbd4eb32ad269752450efe2ec4a9f587585634"
+      },
+      "detail": [
+        {
+          "path": "delivery.email.dailyReport",
+          "kind": "other_changed",
+          "breaking": false
+        }
+      ],
+      "breaking": false
+    },
+    {
+      "server_id": "io.github.kingsleyonoh/spanne",
+      "seen_at": "2026-12-19T13:24:31.640Z",
+      "run_index": 5,
+      "change": {
+        "kind": "input_schema_changed",
+        "tool": "spanne_monitor_update",
+        "before": "c61d9b4f40f2fa97888524d20014939e56cd08c55b2fc9ac5381cf8949570422",
+        "after": "401c79a425c02f62fd119014e53f1361b3e821b6ede181062aeac48ff57d6df2"
+      },
+      "detail": [
+        {
+          "path": "alerts",
+          "kind": "other_changed",
+          "breaking": false
+        },
+        {
+          "path": "delivery",
+          "kind": "other_changed",
+          "breaking": false
+        }
+      ],
+      "breaking": false
+    },
+    {
+      "server_id": "io.github.kingsleyonoh/spanne",
+      "seen_at": "2026-12-24T14:56:45.882Z",
+      "run_index": 10,
+      "change": {
+        "kind": "input_schema_changed",
+        "tool": "spanne_monitor_create",
+        "before": "5bbcecb0dcd5b647db6253528dfbd4eb32ad269752450efe2ec4a9f587585634",
+        "after": "910d096788ac09fc4c66d6742a987e842d4c256d8eefae260566e43e71559b4a"
+      },
+      "detail": [
+        {
+          "path": "highPriorityProducts",
+          "kind": "other_changed",
+          "breaking": false
+        },
+        {
+          "path": "selection.eans",
+          "kind": "other_changed",
+          "breaking": false
+        },
+        {
+          "path": "selection.productIds",
+          "kind": "other_changed",
+          "breaking": false
+        },
+        {
+          "path": "selection.skus",
+          "kind": "other_changed",
+          "breaking": false
+        }
+      ],
+      "breaking": false
+    },
+    {
+      "server_id": "io.github.kingsleyonoh/spanne",
+      "seen_at": "2026-12-24T14:56:45.882Z",
+      "run_index": 10,
+      "change": {
+        "kind": "input_schema_changed",
+        "tool": "spanne_monitor_update",
+        "before": "401c79a425c02f62fd119014e53f1361b3e821b6ede181062aeac48ff57d6df2",
+        "after": "e691b8268e055df899d83f548e27736bb2d2528b5a48fc4929cf7e541e996aec"
+      },
+      "detail": [
+        {
+          "path": "add.eans",
+          "kind": "other_changed",
+          "breaking": false
+        },
+        {
+          "path": "add.productIds",
+          "kind": "other_changed",
+          "breaking": false
+        },
+        {
+          "path": "add.skus",
+          "kind": "other_changed",
+          "breaking": false
+        },
+        {
+          "path": "highPriorityProducts",
+          "kind": "other_changed",
+          "breaking": false
+        },
+        {
+          "path": "remove.eans",
+          "kind": "other_changed",
+          "breaking": false
+        },
+        {
+          "path": "remove.productIds",
+          "kind": "other_changed",
+          "breaking": false
+        },
+        {
+          "path": "remove.skus",
+          "kind": "other_changed",
+          "breaking": false
+        }
+      ],
+      "breaking": false
+    },
+    {
+      "server_id": "org.r3js/r3",
+      "seen_at": "2026-12-21T16:59:13.309Z",
+      "run_index": 7,
+      "change": {
+        "kind": "input_schema_changed",
+        "tool": "r3_publish_settings_set",
+        "before": "537117e7bddf41091ebc1ce64680c437ccea864be8589a5a12266fea69ae1fc9",
+        "after": "30d6cb90b758209320a63dee62650dd1a416c0d6e86a7594982974bf26af2c32"
+      },
+      "detail": [
+        {
+          "path": "settings.multiplayer",
+          "kind": "other_changed",
+          "breaking": false
+        }
+      ],
+      "breaking": false
+    },
+    {
+      "server_id": "pl.oleba/remonty",
+      "seen_at": "2026-12-19T13:24:31.640Z",
+      "run_index": 5,
+      "change": {
+        "kind": "input_schema_changed",
+        "tool": "ask_oleba",
+        "before": "590b3c8adc29a7f541fc9a65f448f91c9fae5cda74efb6ed6acd5729d502013b",
+        "after": "21fce54645a7e2e614f87f2f72408814aebc4a4afcf496c455a7fba91d1b068d"
+      },
+      "detail": [
+        {
+          "path": "",
+          "kind": "other_changed",
+          "breaking": false
+        }
+      ],
+      "breaking": false
+    }
+  ],
+  "reviewed": {
+    "breaks": {
+      "count": 3,
+      "of": 112,
+      "pct": 2.7,
+      "ci95": [
+        0.9,
+        7.6
+      ]
+    },
+    "breaks_or_edge_case": {
+      "count": 5,
+      "of": 112,
+      "pct": 4.5,
+      "ci95": [
+        1.9,
+        10
+      ]
+    },
+    "unread": [],
+    "entries": [
+      {
+        "server_id": "com.nightmarquee/studio",
+        "day": "2026-12-19",
+        "tools": [
+          "add_photo_from_url",
+          "confirm_spend",
+          "create_scene",
+          "pick_take",
+          "quote",
+          "start_photo_upload"
+        ],
+        "verdict": "breaks",
+        "why": "12 tools became 6. The description says scenes are now made on the website instead."
+      },
+      {
+        "server_id": "io.fixmyplant/fixmyplant",
+        "day": "2026-12-16",
+        "tools": [
+          "get_checkout_link"
+        ],
+        "verdict": "breaks",
+        "why": "Three optional arguments removed while additionalProperties is false, so a call that sends one is refused."
+      },
+      {
+        "server_id": "org.r3js/r3",
+        "day": "2026-12-21",
+        "tools": [
+          "r3_publish_settings_set"
+        ],
+        "verdict": "breaks",
+        "why": "settings.multiplayer lost all its type rules, which looks looser, but its new description says naming it is refused."
+      },
+      {
+        "server_id": "io.github.kingsleyonoh/spanne",
+        "day": "2026-12-24",
+        "tools": [
+          "spanne_plan"
+        ],
+        "verdict": "edge_case",
+        "why": "products went from number to integer from 1 to 1,000,000. Only a fractional or out-of-range product count is refused."
+      },
+      {
+        "server_id": "pl.oleba/remonty",
+        "day": "2026-12-19",
+        "tools": [
+          "ask_oleba"
+        ],
+        "verdict": "edge_case",
+        "why": "minProperties 1 added. Only a call with no arguments at all is refused."
+      },
+      {
+        "server_id": "com.chaink9/chaink9",
+        "day": "2026-12-16",
+        "tools": [
+          "verdict"
+        ],
+        "verdict": "harmless",
+        "why": "The token pattern accepts a second address format as well as the old one."
+      },
+      {
+        "server_id": "com.musicbun/ai-song-lyrics-generator",
+        "day": "2026-12-16",
+        "tools": [
+          "create_song"
+        ],
+        "verdict": "harmless",
+        "why": "Length limits and an enum dropped, and one argument became optional."
+      },
+      {
+        "server_id": "io.github.kingsleyonoh/spanne",
+        "day": "2026-12-17",
+        "tools": [
+          "idealo_catalogue_run_results",
+          "idealo_catalogue_run_start",
+          "idealo_offers",
+          "spanne_monitor_create",
+          "spanne_monitor_update",
+          "spanne_store_catalogue"
+        ],
+        "verdict": "harmless",
+        "why": "Number limits of 2^53 - 1 dropped, and one more status value allowed."
+      },
+      {
+        "server_id": "io.github.kingsleyonoh/spanne",
+        "day": "2026-12-19",
+        "tools": [
+          "spanne_monitor_create",
+          "spanne_monitor_update"
+        ],
+        "verdict": "harmless",
+        "why": "New optional alert settings and shorter descriptions."
+      },
+      {
+        "server_id": "io.github.kingsleyonoh/spanne",
+        "day": "2026-12-24",
+        "tools": [
+          "spanne_monitor_create",
+          "spanne_monitor_update"
+        ],
+        "verdict": "harmless",
+        "why": "List length limits dropped and new optional arguments."
+      }
+    ]
+  }
+}

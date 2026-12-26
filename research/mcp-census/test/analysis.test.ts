@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { availabilityChart, changeKindsChart, cumulativeChart, latencyChart } from "../analysis/charts.ts";
 import { analyse, quantile, selectWindow, share, stateOf, type Rec, type Run } from "../analysis/metrics.ts";
+import { applyReview } from "../analysis/review.ts";
 import { fingerprintTool, type Json, type ToolDefinition } from "../src/hash.ts";
 
 const run = (i: number, probe_version = "0.4.0"): Run => ({
@@ -27,12 +28,12 @@ const down: Partial<Rec> = { outcome: "timeout", reachable: false, tools: null, 
 const notFound: Partial<Rec> = { outcome: "http_error", http_status: 404, tools: null, init_ms: null };
 const noBlobs = (): Json => assert.fail("no blob expected");
 
-test("the window is the first 14 runs on the study probe, in time order", () => {
+test("the window is the first 13 runs on the study probe, in time order", () => {
   const runs = [run(20), run(1, "0.3.0"), ...Array.from({ length: 15 }, (_, i) => run(16 - i))];
   const w = selectWindow(runs);
-  assert.equal(w.length, 14);
+  assert.equal(w.length, 13);
   assert.equal(w[0].run_id, "r2");
-  assert.equal(w[13].run_id, "r15");
+  assert.equal(w[12].run_id, "r14");
 });
 
 test("bot protection and rate limits are not measurable, a real 401 is failing", () => {
@@ -115,4 +116,30 @@ test("changes are found across a gap, classified, and counted per server", () =>
     assert.match(svg, /n = \d+ servers/);
     assert.doesNotMatch(svg, /NaN|undefined|Infinity/);
   }
+});
+
+test("a change nobody has read is reported, and verdicts are counted per server", () => {
+  const run: Run = { run_id: "r", started_at: "2026-12-15T00:00:00Z", probe_version: "0.4.0" };
+  const empty = analyse([run], [], () => null);
+  const removed = (server_id: string) => ({
+    server_id,
+    seen_at: "2026-12-16T00:00:00Z",
+    run_index: 1,
+    change: { kind: "removed" as const, tool: "t" },
+    breaking: true,
+  });
+  const results = {
+    ...empty,
+    changes: { ...empty.changes, comparable_servers: 10 },
+    breaking_events: [removed("read"), removed("unread")],
+  };
+  const entry = { day: "2026-12-16", tools: ["t"], why: "" };
+  const r = applyReview(results, [
+    { ...entry, server_id: "read", verdict: "breaks" },
+    { ...entry, server_id: "read", verdict: "harmless" },
+    { ...entry, server_id: "other", verdict: "edge_case" },
+  ]);
+  assert.deepEqual(r.unread, ["unread 2026-12-16 t"]);
+  assert.equal(r.breaks.count, 1);
+  assert.equal(r.breaks_or_edge_case.count, 2);
 });

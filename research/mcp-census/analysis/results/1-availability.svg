@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 238" width="760" height="238" role="img" aria-label="Did the server give a client its tool list?" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect width="760" height="238" fill="#ffffff"/>
+<text x="24" y="34" font-size="18" fill="#191919" text-anchor="start" font-weight="600">Did the server give a client its tool list?</text>
+<text x="24" y="56" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Number of servers. Bot challenges and rate limits are left out, not counted as down.</text>
+<text x="280" y="99" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Every measurable run</text><path d="M292 84h394a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-394z" fill="#257de0"/><text x="698" y="99" font-size="13" fill="#191919" text-anchor="start" font-weight="600">105</text>
+<text x="280" y="137" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Some runs</text><path d="M292 122h26.323809523809526a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-26.323809523809526z" fill="#257de0"/><text x="330.32380952380953" y="137" font-size="13" fill="#191919" text-anchor="start" font-weight="600">8</text>
+<text x="280" y="175" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Never</text><path d="M292 160h86.97142857142858a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-86.97142857142858z" fill="#257de0"/><text x="390.9714285714286" y="175" font-size="13" fill="#191919" text-anchor="start" font-weight="600">24</text>
+<line x1="292" y1="76" x2="292" y2="190" stroke="#c2c2c2" />
+<text x="24" y="222" font-size="12" fill="#666666" text-anchor="start" font-weight="400">n = 137 servers with a measurable run. 13 runs (14 planned), 2026-12-15 to 2026-12-26 (UTC).</text>
+</svg>

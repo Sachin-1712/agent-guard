@@ -32,14 +32,20 @@ measurement of MCP servers or of public APIs.
   URL now redirects to an unrelated article, so it can't be checked.
 - Per the hard rules, this figure stays out of the report.
 
-## Prior work to read and cite in the post (not yet verified)
+## Prior work cited in the report (read at the source, 2026-12-26)
 
-These surfaced while searching. They are one-shot or registry-wide checks.
-None of their numbers have been read at the source yet, so none may be quoted
-until they have been:
+- [Digital Applied, November 2026](https://www.digitalapplied.com/blog/mcp-remote-server-health-census-november-2026):
+  1,000 registry endpoints, two rounds on 2026-11-05. 112 failures in round 1,
+  338 asked for credentials.
+- [The Ops Log](https://dev.to/theopslog/i-checked-every-mcp-server-in-the-official-registry-about-1-in-10-is-broken-1ehj):
+  corrected to 10,716 endpoints, "Unusable: 23-25%". The "1 in 10" in the URL is
+  the author's retracted first figure, so don't quote it.
+- [MCP spec, tools page](https://modelcontextprotocol.io/specification/latest/server/tools):
+  has `notifications/tools/list_changed`; no per-tool version or deprecation field
+  on that page.
 
-- dev.to, "I checked every MCP server in the official registry: about 1 in 10 is broken"
-- digitalapplied.com, "MCP remote server health census, November 2026"
-- arXiv 2605.22333 (authentication on live remote MCP servers)
+Read but not cited:
 
-This session's network couldn't reach these hosts. Reading them is a Phase 4 task.
+- [mcpindex.ai](https://mcpindex.ai/guides/how-many-mcp-servers-change-their-tools-after-publishing)
+  also tracks live tool changes over time (40 days), so this study must not claim
+  to be the first. It gives no rate for changes that break a call.

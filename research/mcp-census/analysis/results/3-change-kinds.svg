@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390" role="img" aria-label="What changed in the tools, and on how many servers" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect width="760" height="390" fill="#ffffff"/>
+<text x="24" y="34" font-size="18" fill="#191919" text-anchor="start" font-weight="600">What changed in the tools, and on how many servers</text>
+<text x="24" y="56" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Number of servers with at least one change of each kind. A server can appear in several rows.</text>
+<text x="280" y="99" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Tool description reworded</text><path d="M292 84h394a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-394z" fill="#257de0"/><text x="698" y="99" font-size="13" fill="#191919" text-anchor="start" font-weight="600">20</text>
+<text x="280" y="137" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Input schema changed</text><path d="M292 122h394a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-394z" fill="#257de0"/><text x="698" y="137" font-size="13" fill="#191919" text-anchor="start" font-weight="600">20</text>
+<text x="280" y="175" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Output schema changed</text><path d="M292 160h135.29999999999998a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-135.29999999999998z" fill="#257de0"/><text x="439.29999999999995" y="175" font-size="13" fill="#191919" text-anchor="start" font-weight="600">7</text>
+<text x="280" y="213" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Tool added</text><path d="M292 198h234.79999999999998a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-234.79999999999998z" fill="#257de0"/><text x="538.8" y="213" font-size="13" fill="#191919" text-anchor="start" font-weight="600">12</text>
+<text x="280" y="251" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Tool removed</text><path d="M292 236h15.900000000000002a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-15.900000000000002z" fill="#257de0"/><text x="319.9" y="251" font-size="13" fill="#191919" text-anchor="start" font-weight="600">1</text>
+<text x="280" y="289" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Tool renamed</text><text x="300" y="289" font-size="13" fill="#191919" text-anchor="start" font-weight="600">0</text>
+<text x="280" y="327" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Broke a plausible old call</text><path d="M292 312h55.699999999999996a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-55.699999999999996z" fill="#257de0"/><text x="359.7" y="327" font-size="13" fill="#191919" text-anchor="start" font-weight="600">3</text>
+<line x1="292" y1="76" x2="292" y2="342" stroke="#c2c2c2" />
+<text x="24" y="374" font-size="12" fill="#666666" text-anchor="start" font-weight="400">n = 112 servers that worked on two or more runs. 13 runs (14 planned), 2026-12-15 to 2026-12-26 (UTC).</text>
+</svg>

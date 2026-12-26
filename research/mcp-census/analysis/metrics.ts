@@ -4,7 +4,10 @@ import type { Json, ToolFingerprint } from "../src/hash.ts";
 // Every number in the report is computed here, from recorded probes only.
 // Pure functions: no file access, so the definitions can be tested directly.
 
-export const WINDOW_RUNS = 14;
+// 14 runs were planned. Collection was stopped by hand on 2026-12-26 after 13,
+// so the window is frozen there. Every output states both numbers.
+export const PLANNED_RUNS = 14;
+export const WINDOW_RUNS = 13;
 export const STUDY_PROBE_VERSION = "0.4.0";
 
 export type Run = { run_id: string; started_at: string; probe_version: string };
@@ -23,7 +26,7 @@ export type Rec = {
 
 export type State = "working" | "unreachable" | "failing" | "not_measurable";
 
-/** The study window: the first 14 runs on the study's probe version. */
+/** The study window: the first 13 runs on the study's probe version. */
 export function selectWindow(runs: Run[]): Run[] {
   return runs
     .filter((r) => r.probe_version === STUDY_PROBE_VERSION)
@@ -219,7 +222,7 @@ export function analyse(allRuns: Run[], allRecs: Rec[], blob: (hash: string) => 
     status: window.length === WINDOW_RUNS ? ("final" as const) : ("interim" as const),
     window: {
       runs: window.length,
-      planned_runs: WINDOW_RUNS,
+      planned_runs: PLANNED_RUNS,
       first_run: window[0]?.started_at ?? null,
       last_run: window.at(-1)?.started_at ?? null,
     },

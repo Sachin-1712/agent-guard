@@ -2,7 +2,9 @@
 
 A small, reproducible study: **do the remote MCP servers that agents depend on
 stay up, and do their tools stay the same?** One read-only probe per server
-per day, for 14 days, against a random sample of the official MCP Registry.
+per day against a random sample of the official MCP Registry. 14 runs were
+planned; 13 were made, from 2026-12-15 to 2026-12-26, before collection was
+stopped. **The write-up is in [`report.md`](report.md).**
 
 This directory is self-contained (its own `package.json`, tests and data) and
 is separate from the AgentGuard app. It reuses one file from the app:
@@ -125,9 +127,13 @@ change can still be shown in full.
 `npm run analyze` reads `data/` and writes `results.json`, `summary.md` and
 four SVG charts. The definitions are in `analysis/metrics.ts`:
 
-- **Window:** the first 14 runs on probe v0.4.0. With fewer runs, output goes to
-  `analysis/interim/` (gitignored) and is marked INTERIM. With all 14 it goes to
-  `analysis/results/`.
+- **Window:** the first 13 runs on probe v0.4.0, out of 14 planned. The window is
+  frozen, so later runs cannot change the results, which are in
+  `analysis/results/`. With fewer runs, output goes to `analysis/interim/`
+  (gitignored) and is marked INTERIM.
+- **Breaking changes:** the diff rules flag some and cannot classify others. Both
+  groups were read one by one, and the verdicts are in `analysis/review.ts`. The
+  analysis refuses to finish while any of them is unread.
 - **Followed servers:** those that did not ask for a login on the first run.
 - **Unreachable:** no HTTP response at all. A 404 is reachable, but such a
   server is still counted under "never gave its tool list".
@@ -153,9 +159,9 @@ npm run analyze     # results and charts from data/
 `CENSUS_DIR=/some/dir npm run probe` reads `servers.csv` from that directory
 and writes `data/` there instead. Use it for dry runs.
 
-The daily run is `.github/workflows/mcp-census.yml` (cron 07:23 UTC, though
-GitHub can delay scheduled runs by hours). The study window is the first 14
-scheduled runs on probe v0.4.0, starting 2026-12-14. Runs are identified by
+The daily run was `.github/workflows/mcp-census.yml` (cron 07:23 UTC, though
+GitHub can delay scheduled runs by hours). It was disabled on 2026-12-26. The
+study window is the 13 scheduled runs on probe v0.4.0 up to that day. Runs are identified by
 `run_id` and `started_at`, not by file date. Three pilot runs on 2026-12-13
 were used to fix probe bugs and are excluded; see `data/pilot/README.md`.
 
