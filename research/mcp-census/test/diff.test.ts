@@ -130,10 +130,49 @@ test("enum values removed is breaking, added is not", () => {
   assert.deepEqual(kinds(e(["asc"]), e(["asc", "desc"])), ["sort:enum_values_added:false"]);
 });
 
-test("unhandled keyword changes surface as other_changed instead of vanishing", () => {
+test("dropping an enum loosens the schema, introducing one tightens it", () => {
+  const open = obj({ voice: { type: "string" } });
+  const closed = obj({ voice: { type: "string", enum: ["low", "high"] } });
+  assert.deepEqual(kinds(closed, open), ["voice:enum_dropped:false"]);
+  assert.deepEqual(kinds(open, closed), ["voice:enum_introduced:true"]);
+});
+
+test("widening a type is non-breaking, narrowing it is breaking", () => {
+  const t = (type: Json) => obj({ n: { type } });
+  assert.deepEqual(kinds(t("string"), t(["string", "null"])), ["n:type_widened:false"]);
+  assert.deepEqual(kinds(t("integer"), t("number")), ["n:type_widened:false"]);
+  assert.deepEqual(kinds(t(["string", "null"]), t("string")), ["n:type_changed:true"]);
+  assert.deepEqual(kinds(t("number"), t("integer")), ["n:type_changed:true"]);
+});
+
+test("an inline type replaced by an equivalent local $ref is not a change", () => {
+  const first = { type: "string", maxLength: 80 };
+  const before = obj({ first, last: { type: "string", maxLength: 80 } });
+  const after = obj({ first, last: { $ref: "#/properties/first" } });
+  assert.deepEqual(kinds(before, after), []);
+});
+
+test("a $ref to a different type is still caught", () => {
+  const before = obj({ n: { type: "integer" }, id: { type: "string" } });
+  const after = obj({ n: { type: "integer" }, id: { $ref: "#/properties/n" } });
+  assert.deepEqual(kinds(before, after), ["id:type_changed:true"]);
+});
+
+test("recursive schemas terminate", () => {
+  const node = (description: string): Json => ({
+    type: "object",
+    description,
+    properties: { child: { $ref: "#" }, next: { $ref: "#/properties/next" } },
+  });
+  assert.deepEqual(kinds(node("old"), node("new")), [":annotation_changed:false"]);
+});
+
+test("wording changes are annotations; other keywords surface as other_changed", () => {
   const before = obj({ q: { type: "string", description: "old" } });
-  const after = obj({ q: { type: "string", description: "new" } });
-  assert.deepEqual(kinds(before, after), ["q:other_changed:false"]);
+  assert.deepEqual(kinds(before, obj({ q: { type: "string", description: "new" } })), ["q:annotation_changed:false"]);
+  assert.deepEqual(kinds(before, obj({ q: { type: "string", description: "old", minLength: 3 } })), [
+    "q:other_changed:false",
+  ]);
 });
 
 test("identical schemas produce no changes, regardless of key order", () => {

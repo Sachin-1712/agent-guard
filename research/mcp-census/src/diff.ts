@@ -79,8 +79,12 @@ export type SchemaChangeKind =
   | "became_required"
   | "became_optional"
   | "type_changed"
+  | "type_widened"
   | "enum_values_removed"
   | "enum_values_added"
+  | "enum_introduced"
+  | "enum_dropped"
+  | "annotation_changed"
   | "other_changed";
 
 export type SchemaChange = {
@@ -105,8 +109,12 @@ const BREAKING: Record<SchemaChangeKind, boolean> = {
   became_required: true,
   became_optional: false,
   type_changed: true,
+  type_widened: false,
   enum_values_removed: true,
   enum_values_added: false,
+  enum_introduced: true, // any value was allowed before, now only a few are
+  enum_dropped: false, // the restriction is gone, so every old value still fits
+  annotation_changed: false,
   other_changed: false,
 };
 
@@ -139,14 +147,61 @@ function push(out: SchemaChange[], path: string, kind: SchemaChangeKind, before?
 }
 
 // Keywords this diff understands structurally. Anything else that differs
-// (descriptions, formats, combinators, $refs…) is reported once per path as
-// other_changed so nothing is silently dropped.
+// (limits, patterns, combinators, remote $refs…) is reported once per path as
+// other_changed so nothing is silently dropped. other_changed is NOT proof of
+// compatibility: a new minLength lands there too, so the report lists those
+// separately for a human to read.
 const HANDLED = new Set(["type", "properties", "required", "enum", "items"]);
 
-export function diffInputSchemas(before: Json, after: Json, path = ""): SchemaChange[] {
+/** Text for the reader. Cannot make a previously valid call invalid. */
+const ANNOTATIONS = new Set(["title", "description", "examples", "$comment"]);
+
+const MAX_REF_HOPS = 10;
+
+/** Follows local refs ("#/…"). Sibling keywords, such as a description, win. */
+function resolveRef(schema: Json, root: Json): Json {
+  let current = schema;
+  for (let hop = 0; hop < MAX_REF_HOPS; hop++) {
+    const obj = asObj(current);
+    if (!obj || typeof obj.$ref !== "string" || !obj.$ref.startsWith("#/")) return current;
+    let target: Json | undefined = root;
+    for (const part of obj.$ref.slice(2).split("/")) {
+      target = asObj(target)?.[decodeURIComponent(part).replaceAll("~1", "/").replaceAll("~0", "~")];
+    }
+    const found = asObj(target);
+    if (!found) return current;
+    const { $ref: _ref, ...siblings } = obj;
+    void _ref;
+    current = { ...found, ...siblings };
+  }
+  return current;
+}
+
+function typeSet(schema: Obj): Set<string> {
+  return typeof schema.type === "string" ? new Set([schema.type]) : stringSet(schema.type);
+}
+
+/** True when every value the old type allowed is still allowed. */
+function typeWidened(a: Obj, b: Obj): boolean {
+  if (b.type === undefined) return true;
+  if (a.type === undefined) return false;
+  const next = typeSet(b);
+  return [...typeSet(a)].every((t) => next.has(t) || (t === "integer" && next.has("number")));
+}
+
+export function diffInputSchemas(
+  before: Json,
+  after: Json,
+  path = "",
+  rootBefore: Json = before,
+  rootAfter: Json = after,
+): SchemaChange[] {
   const out: SchemaChange[] = [];
-  const a = asObj(before);
-  const b = asObj(after);
+  // An inline type swapped for an equivalent $ref is not a change for callers.
+  // Identical refs stay unresolved, which also stops recursive schemas looping.
+  const sameRef = asObj(before)?.$ref !== undefined && asObj(before)?.$ref === asObj(after)?.$ref;
+  const a = asObj(sameRef ? before : resolveRef(before, rootBefore));
+  const b = asObj(sameRef ? after : resolveRef(after, rootAfter));
 
   if (!a || !b) {
     if (canonicalJson(before) !== canonicalJson(after)) push(out, path, "other_changed", before, after);
@@ -157,13 +212,17 @@ export function diffInputSchemas(before: Json, after: Json, path = ""): SchemaCh
   const tb = typeOf(b);
   if (ta !== tb) {
     // A type change makes deeper comparisons meaningless; report it alone.
-    push(out, path, "type_changed", a.type ?? null, b.type ?? null);
+    push(out, path, typeWidened(a, b) ? "type_widened" : "type_changed", a.type ?? null, b.type ?? null);
     return out;
   }
 
   const ea = stringSet(a.enum);
   const eb = stringSet(b.enum);
-  if (a.enum !== undefined || b.enum !== undefined) {
+  if (a.enum !== undefined && b.enum === undefined) {
+    push(out, path, "enum_dropped", a.enum, undefined);
+  } else if (a.enum === undefined && b.enum !== undefined) {
+    push(out, path, "enum_introduced", undefined, b.enum);
+  } else if (a.enum !== undefined && b.enum !== undefined) {
     const lost = [...ea].filter((x) => !eb.has(x));
     const gained = [...eb].filter((x) => !ea.has(x));
     if (lost.length) push(out, path, "enum_values_removed", lost, undefined);
@@ -183,7 +242,7 @@ export function diffInputSchemas(before: Json, after: Json, path = ""): SchemaCh
     }
     if (!ra.has(key) && rb.has(key)) push(out, p, "became_required");
     if (ra.has(key) && !rb.has(key)) push(out, p, "became_optional");
-    out.push(...diffInputSchemas(pa[key], pb[key], p));
+    out.push(...diffInputSchemas(pa[key], pb[key], p, rootBefore, rootAfter));
   }
   for (const key of Object.keys(pb).sort()) {
     if (key in pa) continue;
@@ -191,12 +250,16 @@ export function diffInputSchemas(before: Json, after: Json, path = ""): SchemaCh
   }
 
   if (a.items !== undefined || b.items !== undefined) {
-    out.push(...diffInputSchemas(a.items ?? null, b.items ?? null, `${path}[]`));
+    out.push(...diffInputSchemas(a.items ?? null, b.items ?? null, `${path}[]`, rootBefore, rootAfter));
   }
 
   const otherKeys = new Set([...Object.keys(a), ...Object.keys(b)].filter((k) => !HANDLED.has(k)));
-  const rest = (o: Obj) => Object.fromEntries([...otherKeys].filter((k) => k in o).map((k) => [k, o[k]]));
-  if (canonicalJson(rest(a)) !== canonicalJson(rest(b))) push(out, path, "other_changed");
+  const differs = (keys: string[]) => {
+    const pick = (o: Obj) => Object.fromEntries(keys.filter((k) => k in o).map((k) => [k, o[k]]));
+    return canonicalJson(pick(a)) !== canonicalJson(pick(b));
+  };
+  if (differs([...otherKeys].filter((k) => ANNOTATIONS.has(k)))) push(out, path, "annotation_changed");
+  if (differs([...otherKeys].filter((k) => !ANNOTATIONS.has(k)))) push(out, path, "other_changed");
 
   return out;
 }

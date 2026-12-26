@@ -114,7 +114,29 @@ change can still be shown in full.
 - `diffInputSchemas` compares two schemas property by property and classifies
   each change. `breaking: true` means a caller still sending arguments shaped
   for the old schema would be rejected or misread. Examples: a new required
-  property, a removed property, a type change, a removed enum value.
+  property, a removed property, a narrowed type, a removed enum value.
+  Loosening (a wider type, an enum dropped altogether) is not breaking, and
+  local `$ref`s are resolved first. Wording changes are `annotation_changed`.
+  Limits, patterns and combinators are `other_changed`: not auto-classified,
+  so they need a human read.
+
+## Analysis
+
+`npm run analyze` reads `data/` and writes `results.json`, `summary.md` and
+four SVG charts. The definitions are in `analysis/metrics.ts`:
+
+- **Window:** the first 14 runs on probe v0.4.0. With fewer runs, output goes to
+  `analysis/interim/` (gitignored) and is marked INTERIM. With all 14 it goes to
+  `analysis/results/`.
+- **Followed servers:** those that did not ask for a login on the first run.
+- **Unreachable:** no HTTP response at all. A 404 is reachable, but such a
+  server is still counted under "never gave its tool list".
+- **Not measurable:** bot challenges and rate limits. They are left out of the
+  working/not-working shares, not counted as down.
+- **Tool changes:** each working run is compared with the same server's previous
+  working run. Shares are per server, because one server can make many changes.
+- **Latency:** the median of each server's own runs, then median and p95 across
+  servers.
 
 ## Running it
 
@@ -125,6 +147,7 @@ npm test            # unit tests + end-to-end tests against local MCP servers
 npm run typecheck
 npm run build-list  # refresh servers.csv from the registry (changes the sample!)
 npm run probe       # one run, appends to data/
+npm run analyze     # results and charts from data/
 ```
 
 `CENSUS_DIR=/some/dir npm run probe` reads `servers.csv` from that directory
@@ -150,6 +173,15 @@ for the analysis to handle rather than fixed:
   `2026-07-28`) is recorded as `protocol_error`, and the version appears only
   in `error`. A stock client on this SDK fails the same way, so this is a
   real compatibility result, not a probe failure.
+- Imunify360 bot protection answers with a JSON 403, which the probe records as
+  `auth_required`. The analysis moves those records to "not measurable". It
+  affected 2 servers on 2026-12-21; neither was dropped from the sample.
+- On 2026-12-21, 3 servers that worked on every other run failed at the
+  connection step. 2 of the 3 are on one hosting network (AS47583), as are 5 of
+  the 7 servers that timed out in pilot run 3. That suggests a network path
+  problem from GitHub's runner rather than separate outages, but it is not
+  proven. The report should give "unreachable on two or more runs" alongside
+  "at least once". (Network owners looked up by DNS on 2026-12-24.)
 
 ## Known limitations
 

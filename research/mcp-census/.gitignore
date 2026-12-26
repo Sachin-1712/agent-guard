@@ -1,1 +1,3 @@
 node_modules/
+# Output of `npm run analyze` before all 14 runs exist. Not for quoting.
+analysis/interim/
