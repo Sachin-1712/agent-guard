@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/auth/actions";
+import { Logo } from "@/components/logo";
 
 export default async function DashboardLayout({
   children,
@@ -18,25 +19,23 @@ export default async function DashboardLayout({
 
   return (
     <>
-      <header className="border-b border-zinc-900">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-4">
+      <header className="on-navy bg-navy text-white">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-2.5 sm:px-8">
           <div className="flex items-center gap-6">
+            <Logo href="/dashboard" />
             <Link
-              href="/dashboard"
-              className="font-mono text-sm font-semibold tracking-tight text-zinc-100"
+              href="/health-check"
+              className="hidden min-h-11 items-center text-sm text-navy-muted hover:text-white sm:inline-flex"
             >
-              agent<span className="text-emerald-400">guard</span>
-            </Link>
-            <Link href="/health-check" className="text-sm text-zinc-400 hover:text-zinc-100">
-              Health check
+              Check an API
             </Link>
           </div>
           <div className="flex items-center gap-4">
-            <span className="hidden text-sm text-zinc-500 sm:inline">{user.email}</span>
+            <span className="hidden text-sm text-navy-muted sm:inline">{user.email}</span>
             <form action={signOut}>
               <button
                 type="submit"
-                className="text-sm text-zinc-400 transition-colors hover:text-zinc-100"
+                className="min-h-11 cursor-pointer text-sm font-medium transition-colors hover:text-citron"
               >
                 Sign out
               </button>

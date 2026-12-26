@@ -14,11 +14,11 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   );
 
   return (
-    <div className="mx-auto w-full max-w-sm px-6 py-24">
-      <h1 className="text-2xl font-bold tracking-tight text-zinc-50">
+    <div className="panel mx-auto my-14 w-full max-w-md p-7 sm:my-20 sm:p-9">
+      <h1 className="text-3xl font-semibold tracking-tight">
         {isSignup ? "Create an account" : "Sign in"}
       </h1>
-      <p className="mt-2 text-sm text-zinc-400">
+      <p className="mt-2 text-sm text-muted">
         {isSignup
           ? "Start monitoring the APIs and MCP servers your agents depend on."
           : "Welcome back."}
@@ -26,7 +26,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
       <form action={formAction} className="mt-8 flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="email" className="text-sm font-medium text-zinc-300">
+          <label htmlFor="email" className="text-sm font-medium text-ink">
             Email
           </label>
           <input
@@ -35,12 +35,12 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             type="email"
             required
             autoComplete="email"
-            className="rounded-md border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+            className="field"
             placeholder="you@company.com"
           />
         </div>
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="password" className="text-sm font-medium text-zinc-300">
+          <label htmlFor="password" className="text-sm font-medium text-ink">
             Password
           </label>
           <input
@@ -50,15 +50,15 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             required
             minLength={isSignup ? 8 : undefined}
             autoComplete={isSignup ? "new-password" : "current-password"}
-            className="rounded-md border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
+            className="field"
           />
           {isSignup ? (
-            <p className="text-xs text-zinc-500">At least 8 characters.</p>
+            <p className="text-xs text-muted">At least 8 characters.</p>
           ) : null}
         </div>
 
         {state.status === "error" ? (
-          <p role="alert" className="text-sm text-red-400">
+          <p role="alert" className="text-sm text-breaking">
             {state.message}
           </p>
         ) : null}
@@ -66,17 +66,17 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         <button
           type="submit"
           disabled={pending}
-          className="rounded-md bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400 disabled:opacity-60"
+          className="btn btn-navy"
         >
           {pending ? "Working…" : isSignup ? "Create account" : "Sign in"}
         </button>
       </form>
 
-      <p className="mt-6 text-sm text-zinc-500">
+      <p className="mt-6 text-sm text-muted">
         {isSignup ? "Already have an account? " : "No account yet? "}
         <Link
           href={isSignup ? "/login" : "/signup"}
-          className="text-emerald-400 hover:text-emerald-300"
+          className="font-medium text-info underline underline-offset-2 hover:text-ink"
         >
           {isSignup ? "Sign in" : "Sign up"}
         </Link>

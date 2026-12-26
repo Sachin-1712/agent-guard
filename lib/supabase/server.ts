@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 /**
  * Request-scoped Supabase client carrying the signed-in user's session, so
  * every query runs under RLS. This is the client the dashboard uses — the
- * service-role client in lib/supabase.ts stays scoped to the waitlist.
+ * service-role client in lib/supabase.ts stays scoped to the demo endpoint.
  */
 export async function createClient() {
   const cookieStore = await cookies();

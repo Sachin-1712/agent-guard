@@ -10,6 +10,9 @@ schema, run a check, and see classified drift. Checks are run manually; there
 is no scheduler yet. See `CLAUDE.md` for scope and `docs/product-context.md`
 for product context.
 
+**Research:** [I checked the same 200 MCP servers for 12 days](research/mcp-census/report.md),
+with the data and code behind it in `research/mcp-census`.
+
 ## Setup
 
 1. Run `supabase/schema.sql` in the Supabase dashboard (SQL Editor). The
@@ -30,6 +33,7 @@ npm run dev
 - **`/health-check`** — paste any public JSON URL. No signup. Returns
   reachability, latency, status code, schema fingerprint and every detected
   field path.
+- **`/blog/agent-tools-change`** — the story of the project.
 - **`/signup`** → **`/dashboard`** — create a monitor, run a check to capture
   a baseline, run it again to compare.
 

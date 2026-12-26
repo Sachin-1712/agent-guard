@@ -22,14 +22,15 @@ See `docs/product-context.md` for the full product context.
 
 ## Current phase: PHASE 2 — WORKING PROTOTYPE
 
-Phase 1 (landing page + fake-door waitlist) shipped and stays live. Phase 2
-turns the fake door into a working demo: authenticated users register REST
+Phase 1 was a landing page with a fake-door waitlist and pricing. Both were
+removed on 2026-12-26, when the project became a portfolio piece built around
+the MCP census (`research/mcp-census`). Phase 2 is a working demo: authenticated users register REST
 dependencies, AgentGuard learns a baseline schema and diffs later checks
 against it. Checks are run manually — there is no scheduler yet.
 
 ### In scope for Phase 2
 
-- Everything from Phase 1, unchanged (landing page, waitlist, fake-door pricing)
+- Landing page and blog post (no waitlist, no pricing)
 - Supabase Auth (email + password) and a logged-in dashboard
 - Monitors with name, type (`rest` / `mcp`), URL and check interval
 - Full REST JSON monitoring: fetch, normalize, fingerprint, baseline, diff
@@ -59,8 +60,7 @@ building it.
 ## Architecture notes
 
 - **Two Supabase clients, deliberately.** `lib/supabase.ts` uses the
-  service-role key and is limited to the waitlist insert and the public demo
-  endpoint lookup. Everything user-facing goes through `lib/supabase/server.ts`
+  service-role key and is limited to the public demo endpoint lookup. Everything user-facing goes through `lib/supabase/server.ts`
   (or `client.ts`), which carries the user's session so RLS is the isolation
   boundary. Never widen the service-role client's usage to dashboard queries.
 - **Next.js 16 renamed middleware to `proxy.ts`** (nodejs runtime, no edge).

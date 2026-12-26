@@ -1,20 +1,139 @@
 @import "tailwindcss";
 
-/* Single deliberate dark look — this is a dev-tool landing page. */
-:root {
-  --background: #09090b;
-  --foreground: #e4e4e7;
+/* Navy bands on neutral paper, with citron for actions. Coral, amber and blue
+   are kept for severity, so colour always means something. */
+@theme inline {
+  --color-navy: #151a36;
+  --color-navy-raised: #20264a;
+  --color-navy-line: #454c78;
+  --color-navy-muted: #b4b9d6;
+  --color-paper: #f1f1ee;
+  --color-panel: #ffffff;
+  --color-line: #cfcfca;
+  --color-ink: #151a36;
+  --color-muted: #575b70;
+  --color-citron: #d9f24f;
+  --color-citron-soft: #e9f8a0;
+  --color-coral: #ff8a75;
+  --color-breaking: #b02a18;
+  --color-breaking-soft: #fde4df;
+  --color-warning: #7d5200;
+  --color-warning-soft: #fbedc8;
+  --color-info: #2a49b8;
+  --color-info-soft: #e2e8fc;
+  --color-ok: #1c6b45;
+  --color-ok-soft: #dcf1e4;
+  --font-sans: var(--font-hanken);
+  --font-mono: var(--font-plex-mono);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-hanken), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-info);
+  outline-offset: 2px;
+}
+
+.on-navy :focus-visible {
+  outline-color: var(--color-citron);
+}
+
+@layer components {
+  /* Pointed ends echo the arrows in the hero diagram. */
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center px-6 text-sm font-semibold transition-colors disabled:cursor-default disabled:opacity-60;
+    clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 9px 100%, 0 50%);
+  }
+  /* clip-path would cut off an outline, so focus is drawn inside the shape. */
+  .btn:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 3px var(--color-info);
+  }
+  .btn-citron {
+    @apply bg-citron text-navy hover:bg-citron-soft;
+  }
+  .btn-navy {
+    @apply bg-navy text-white hover:bg-navy-line;
+  }
+  .btn-navy:focus-visible {
+    box-shadow: inset 0 0 0 3px var(--color-citron);
+  }
+  .btn-quiet {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center border border-line bg-panel px-4 text-sm font-medium text-ink transition-colors hover:border-ink;
+  }
+  .field {
+    @apply min-h-11 w-full border border-line bg-panel px-3 text-base text-ink placeholder:text-muted focus:border-ink focus:outline-2 focus:outline-offset-0 focus:outline-info sm:text-sm;
+  }
+  .panel {
+    @apply border border-line bg-panel;
+  }
+  .wrap {
+    @apply relative mx-auto w-full max-w-6xl px-5 sm:px-10;
+  }
+  /* Dashed guide lines down each side of a band, on screens with room. */
+  .rails::before,
+  .rails::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    border-left: 1px dashed currentColor;
+    opacity: 0.28;
+    pointer-events: none;
+  }
+  .rails::before {
+    left: 1rem;
+  }
+  .rails::after {
+    right: 1rem;
+  }
+  /* Long-form text. Only the blog uses it. */
+  .prose-post {
+    @apply text-lg leading-relaxed;
+  }
+  .prose-post > p,
+  .prose-post > ul {
+    @apply mb-5;
+  }
+  .prose-post > h2 {
+    @apply mt-12 mb-4 text-3xl leading-tight font-semibold tracking-tight text-balance;
+  }
+  .prose-post > blockquote {
+    @apply my-8 bg-citron px-6 py-7 text-2xl leading-snug font-semibold sm:text-3xl;
+  }
+  .prose-post > ul {
+    @apply list-disc space-y-3 pl-5;
+  }
+  .prose-post code {
+    @apply bg-panel px-1.5 py-0.5 font-mono text-base;
+  }
+  .prose-post > p a {
+    @apply font-medium text-info underline underline-offset-4 hover:text-ink;
+  }
+  .hatch {
+    background-image: repeating-linear-gradient(135deg, var(--color-navy-line) 0 1px, transparent 1px 5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow {
+    animation: flow 2.4s linear infinite;
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -32;
+    }
+  }
 }

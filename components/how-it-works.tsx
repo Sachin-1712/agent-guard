@@ -1,53 +1,37 @@
 const STEPS = [
   {
-    name: "Baseline",
+    name: "Save a baseline",
     description:
-      "Register a REST endpoint or MCP server URL. AgentGuard samples it and learns a baseline schema fingerprint.",
+      "Add a REST endpoint or an MCP server. The first check records its structure: every field and its type, but none of your data.",
   },
   {
-    name: "Poll",
+    name: "Check it again",
     description:
-      "We re-check your dependency on a schedule — from daily down to every five minutes.",
+      "Run a check whenever you want one. This is a prototype, so you start each check yourself.",
   },
   {
-    name: "Diff",
+    name: "See what changed",
     description:
-      "Every change is diffed against the baseline and classified as breaking, warning, or info.",
-  },
-  {
-    name: "Alert",
-    description:
-      "You get the exact field path that changed — before your agent starts answering wrong.",
+      "Each difference is listed by its exact path and marked as breaking, a warning or for information.",
   },
 ] as const;
 
 export function HowItWorks() {
   return (
-    <section className="border-y border-zinc-900 bg-zinc-950/60">
-      <div className="mx-auto w-full max-w-5xl px-6 py-20">
-        <h2 className="text-center text-3xl font-bold tracking-tight text-zinc-50">
-          How it works
-        </h2>
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map((step, index) => (
-            <div key={step.name} className="relative">
-              <div className="mb-3 flex items-center gap-3">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full border border-emerald-500/40 bg-emerald-500/10 font-mono text-xs text-emerald-400">
-                  {index + 1}
-                </span>
-                <h3 className="font-semibold text-zinc-100">{step.name}</h3>
-              </div>
-              <p className="text-sm leading-relaxed text-zinc-400">
-                {step.description}
-              </p>
-            </div>
+    <section className="rails relative">
+      <div className="wrap py-16 sm:py-24">
+        <h2 className="text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">How it works</h2>
+        <ol className="mt-10 border-t border-dashed border-muted/50">
+          {STEPS.map((step) => (
+            <li
+              key={step.name}
+              className="grid gap-2 border-b border-dashed border-muted/50 py-7 md:grid-cols-2 md:items-baseline md:gap-14"
+            >
+              <h3 className="text-2xl font-semibold tracking-tight">{step.name}</h3>
+              <p className="max-w-xl leading-relaxed text-muted">{step.description}</p>
+            </li>
           ))}
-        </div>
-        <pre className="mx-auto mt-12 w-fit max-w-full overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-900/70 px-5 py-4 font-mono text-xs leading-relaxed text-zinc-300">
-          <code>{`severity: breaking
-path:     tools.refund.inputSchema.amount.type
-change:   number → integer`}</code>
-        </pre>
+        </ol>
       </div>
     </section>
   );
